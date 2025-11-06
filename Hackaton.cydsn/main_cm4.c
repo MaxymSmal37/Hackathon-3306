@@ -67,8 +67,8 @@ int main(void)
     Music_FurElise();
 
     Sound_Play(440u,1000u);
-   
-    Motor_Move(2000, 2000, 2000, 2000);     //go forward
+   /*
+   Motor_Move(2000, 2000, 2000, 2000);     //go forward
     CyDelay(1000);
     Motor_Move(0, 0, 0, 0);                 //stop
     CyDelay(1000);
@@ -85,7 +85,7 @@ int main(void)
     CyDelay(750);
     Motor_Move(0, 0, 0, 0);                 //stop
     CyDelay(1000);   
-
+*/
     uint32_t timeout = Timing_GetMillisecongs();
     uint32_t cycle = 0;
 
