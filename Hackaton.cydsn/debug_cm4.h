@@ -14,7 +14,7 @@
 #define DEBUG_CM4_H
 
 // Please do not use debug on both cores simultaneously!
-#define DEBUG_UART_ENABLED 0
+#define DEBUG_UART_ENABLED 1
     
 // Override the standard printf without retarget-io
 #include <stdio.h>

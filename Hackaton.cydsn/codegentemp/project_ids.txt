@@ -1,0 +1,6 @@
+C:\Hackaton\DemoProject\Hackaton.cydsn\Hackaton.cyprj|4c13228e-51cc-411c-bfc0-0621e75188b1
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\default\CyAnnotationLibrary\CyAnnotationLibrary.cylib\CyAnnotationLibrary.cyprj|7098fab8-cadd-4707-bbb9-d0307ea79466
+C:\Users\Max\Documents\PSoC Creator\4.4\Downloads ( 4.4).cylib\Downloads ( 4.4).cyprj|64bd6ec8-24dc-4f17-b121-6bebd491d5b8
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cycomponentlibraryupdates\CyComponentLibraryUpdates.cylib\CyComponentLibraryUpdates.cyprj|4045bac7-52eb-46c2-a209-25ab9f6794dd
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cycomponentlibrary\CyComponentLibrary.cylib\CyComponentLibrary.cyprj|aa9f88a1-7242-4875-be3f-8c3a9ec136f2
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cyprimitives\CyPrimitives.cylib\CyPrimitives.cyprj|d1ea786b-996b-4e8d-aa43-dca946549d14

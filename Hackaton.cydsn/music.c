@@ -28,25 +28,39 @@
 
 void Music_FurElise(void)
 {
-    Sound_Play(E5, E);
-    Sound_Play(Eb5, E);
-    Sound_Play(E5, E);
-    Sound_Play(Eb5, E);
-    Sound_Play(E5, E);
-    Sound_Play(B4, E);
-    Sound_Play(D5, E);
-    Sound_Play(C5, E);
+Sound_Play(C4, Q);
+    Sound_Play(E4, E);
+    Sound_Play(E4, E);
+    Sound_Play(G4, Q);
     Sound_Play(A4, Q);
 
-    Sound_Play(C4, E);
-    Sound_Play(E4, E);
+    // куплет — спокійний рух, м’який мотив
     Sound_Play(A4, E);
-    Sound_Play(B4, Q);
+    Sound_Play(G4, E);
+    Sound_Play(E4, Q);
+    Sound_Play(C4, Q);
+    Sound_Play(C4, Q);
 
+    // підйом — “світліше небо”
     Sound_Play(E4, E);
-    Sound_Play(Ab4, E);
-    Sound_Play(B4, E);
-    Sound_Play(C5, Q);
+    Sound_Play(E4, E);
+    Sound_Play(G4, Q);
+    Sound_Play(A4, Q);
+    Sound_Play(G4, H);
+
+    // приспів — плавний емоційний підйом
+    Sound_Play(E4, Q);
+    Sound_Play(E4, E);
+    Sound_Play(G4, E);
+    Sound_Play(A4, Q);
+    Sound_Play(G4, Q);
+    Sound_Play(E4, Q);
+
+    // завершення — м’яке затухання
+    Sound_Play(C4, Q);
+    Sound_Play(C4, H);
+    Sound_Play(C4, H);
+  
 }
 
 void Music_ViennaWaltz(void)

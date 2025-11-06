@@ -2,6 +2,7 @@
 #include "car.h"
 #include "music.h"
 #include "cm4_common.h"
+#include "motor_lib.h"
 
 /* Implement ISR for I2C_1 */
 void I2C_1_Isr(void)
@@ -24,6 +25,7 @@ ipc_msg_t ipcMsgForCM0 = {               /* IPC structure to be sent to CM0 */
 static void processIncomingIPCMessage(ipc_msg_t* msg);
 static void processCM4Command(enum cm4CommandList cmd);
 
+void app(void);
 
 int main(void)
 {    
@@ -63,12 +65,12 @@ int main(void)
     // Turn on LEDs on PSoC6 board
     Cy_GPIO_Clr(LEDG_0_PORT, LEDG_0_NUM); //green LED
     Cy_GPIO_Clr(LEDR_0_PORT, LEDR_0_NUM); //red LED
-    
+   /*
     Music_FurElise();
 
     Sound_Play(440u,1000u);
-   
-    Motor_Move(2000, 2000, 2000, 2000);     //go forward
+  
+   Motor_Move(2000, 2000, 2000, 2000);     //go forward
     CyDelay(1000);
     Motor_Move(0, 0, 0, 0);                 //stop
     CyDelay(1000);
@@ -85,7 +87,9 @@ int main(void)
     CyDelay(750);
     Motor_Move(0, 0, 0, 0);                 //stop
     CyDelay(1000);   
+*/
 
+    main_app_init();
     uint32_t timeout = Timing_GetMillisecongs();
     uint32_t cycle = 0;
 
@@ -101,6 +105,7 @@ int main(void)
             processIncomingIPCMessage(CM4_GetCM0Message());
         }
        
+        
         // Blink Reg and blue LEDs based on timer
         if((Timing_GetMillisecongs() - timeout) > 1000u)
         {
@@ -119,17 +124,45 @@ int main(void)
             timeout = Timing_GetMillisecongs();
         }
         
+        /*
         // Duplicate track sensor on Smart LEDs
         uint8_t track = Track_Read();
         for (uint8_t i=0; i<7u; i++)
         {
             Leds_PutPixel(i,track & 0x01u ? 0x55u : 0x00u, 0x00u, 0x00u);
             track = track >> 1;
-        }    
+        }   
 
         Leds_Update();
-       
-        CyDelay(50);
+   
+        
+        
+        motor_stop();
+        motor_forward();
+        
+        CyDelay(2000);
+        motor_stop();
+        motor_right();
+        
+        CyDelay(500);
+
+        motor_stop();
+        motor_forward();
+        
+        CyDelay(2000);
+
+        motor_stop();
+        motor_left();
+        CyDelay(500);
+        
+        motor_stop();
+        motor_backward();
+        CyDelay(2000);
+            */
+        
+        main_app();
+      
+        
     }
 }
 

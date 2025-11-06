@@ -1,0 +1,4831 @@
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 1
+
+
+   1              		.syntax unified
+   2              		.cpu cortex-m4
+   3              		.eabi_attribute 27, 1
+   4              		.fpu fpv4-sp-d16
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.thumb
+  15              		.syntax unified
+  16              		.file	"motor_lib.c"
+  17              		.text
+  18              	.Ltext0:
+  19              		.cfi_sections	.debug_frame
+  20              		.section	.text.motor_smooth_run,"ax",%progbits
+  21              		.align	2
+  22              		.global	motor_smooth_run
+  23              		.thumb
+  24              		.thumb_func
+  25              		.type	motor_smooth_run, %function
+  26              	motor_smooth_run:
+  27              	.LFB756:
+  28              		.file 1 "motor_lib.c"
+   1:motor_lib.c   **** /* ========================================
+   2:motor_lib.c   ****  *
+   3:motor_lib.c   ****  * Copyright YOUR COMPANY, THE YEAR
+   4:motor_lib.c   ****  * All Rights Reserved
+   5:motor_lib.c   ****  * UNPUBLISHED, LICENSED SOFTWARE.
+   6:motor_lib.c   ****  *
+   7:motor_lib.c   ****  * CONFIDENTIAL AND PROPRIETARY INFORMATION
+   8:motor_lib.c   ****  * WHICH IS THE PROPERTY OF your company.
+   9:motor_lib.c   ****  *
+  10:motor_lib.c   ****  * ========================================
+  11:motor_lib.c   **** */
+  12:motor_lib.c   **** #include "motor_lib.h"
+  13:motor_lib.c   **** #include "car.h"
+  14:motor_lib.c   **** #include "cm4_common.h"
+  15:motor_lib.c   **** 
+  16:motor_lib.c   **** void motor_smooth_run(int m1_speed, int m2_speed, int m3_speed, int m4_speed)
+  17:motor_lib.c   **** {
+  29              		.loc 1 17 0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              	.LVL0:
+  34 0000 08B5     		push	{r3, lr}
+  35              		.cfi_def_cfa_offset 8
+  36              		.cfi_offset 3, -8
+  37              		.cfi_offset 14, -4
+  18:motor_lib.c   ****     Motor_Move( m1_speed, m2_speed, m3_speed, m4_speed);
+  38              		.loc 1 18 0
+  39 0002 FFF7FEFF 		bl	Motor_Move
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 2
+
+
+  40              	.LVL1:
+  41 0006 08BD     		pop	{r3, pc}
+  42              		.cfi_endproc
+  43              	.LFE756:
+  44              		.size	motor_smooth_run, .-motor_smooth_run
+  45              		.section	.text.motor_forward,"ax",%progbits
+  46              		.align	2
+  47              		.global	motor_forward
+  48              		.thumb
+  49              		.thumb_func
+  50              		.type	motor_forward, %function
+  51              	motor_forward:
+  52              	.LFB757:
+  19:motor_lib.c   **** }
+  20:motor_lib.c   **** 
+  21:motor_lib.c   **** 
+  22:motor_lib.c   **** void motor_forward(void)
+  23:motor_lib.c   **** {
+  53              		.loc 1 23 0
+  54              		.cfi_startproc
+  55              		@ args = 0, pretend = 0, frame = 0
+  56              		@ frame_needed = 0, uses_anonymous_args = 0
+  57 0000 08B5     		push	{r3, lr}
+  58              		.cfi_def_cfa_offset 8
+  59              		.cfi_offset 3, -8
+  60              		.cfi_offset 14, -4
+  24:motor_lib.c   ****     Motor_Move(-2000, -2000, -2000, -2000);    //go forward
+  61              		.loc 1 24 0
+  62 0002 0948     		ldr	r0, .L5
+  63 0004 0346     		mov	r3, r0
+  64 0006 0246     		mov	r2, r0
+  65 0008 0146     		mov	r1, r0
+  66 000a FFF7FEFF 		bl	Motor_Move
+  67              	.LVL2:
+  25:motor_lib.c   ****     CyDelay(100);
+  68              		.loc 1 25 0
+  69 000e 6420     		movs	r0, #100
+  70 0010 FFF7FEFF 		bl	Cy_SysLib_Delay
+  71              	.LVL3:
+  26:motor_lib.c   ****     Motor_Move(0, 0, 0, 0);                 //stop
+  72              		.loc 1 26 0
+  73 0014 0023     		movs	r3, #0
+  74 0016 1A46     		mov	r2, r3
+  75 0018 1946     		mov	r1, r3
+  76 001a 1846     		mov	r0, r3
+  77 001c FFF7FEFF 		bl	Motor_Move
+  78              	.LVL4:
+  27:motor_lib.c   ****     CyDelay(10);
+  79              		.loc 1 27 0
+  80 0020 0A20     		movs	r0, #10
+  81 0022 FFF7FEFF 		bl	Cy_SysLib_Delay
+  82              	.LVL5:
+  83 0026 08BD     		pop	{r3, pc}
+  84              	.L6:
+  85              		.align	2
+  86              	.L5:
+  87 0028 30F8FFFF 		.word	-2000
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 3
+
+
+  88              		.cfi_endproc
+  89              	.LFE757:
+  90              		.size	motor_forward, .-motor_forward
+  91              		.section	.text.motor_backward,"ax",%progbits
+  92              		.align	2
+  93              		.global	motor_backward
+  94              		.thumb
+  95              		.thumb_func
+  96              		.type	motor_backward, %function
+  97              	motor_backward:
+  98              	.LFB758:
+  28:motor_lib.c   ****     
+  29:motor_lib.c   **** }
+  30:motor_lib.c   **** 
+  31:motor_lib.c   **** void motor_backward(void)
+  32:motor_lib.c   **** {
+  99              		.loc 1 32 0
+ 100              		.cfi_startproc
+ 101              		@ args = 0, pretend = 0, frame = 0
+ 102              		@ frame_needed = 0, uses_anonymous_args = 0
+ 103 0000 08B5     		push	{r3, lr}
+ 104              		.cfi_def_cfa_offset 8
+ 105              		.cfi_offset 3, -8
+ 106              		.cfi_offset 14, -4
+  33:motor_lib.c   ****     Motor_Move(2000, 2000, 2000, 2000);    //go forward
+ 107              		.loc 1 33 0
+ 108 0002 4FF4FA63 		mov	r3, #2000
+ 109 0006 1A46     		mov	r2, r3
+ 110 0008 1946     		mov	r1, r3
+ 111 000a 1846     		mov	r0, r3
+ 112 000c FFF7FEFF 		bl	Motor_Move
+ 113              	.LVL6:
+  34:motor_lib.c   ****     CyDelay(100);
+ 114              		.loc 1 34 0
+ 115 0010 6420     		movs	r0, #100
+ 116 0012 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 117              	.LVL7:
+  35:motor_lib.c   ****     Motor_Move(0, 0, 0, 0);                 //stop
+ 118              		.loc 1 35 0
+ 119 0016 0023     		movs	r3, #0
+ 120 0018 1A46     		mov	r2, r3
+ 121 001a 1946     		mov	r1, r3
+ 122 001c 1846     		mov	r0, r3
+ 123 001e FFF7FEFF 		bl	Motor_Move
+ 124              	.LVL8:
+  36:motor_lib.c   ****     CyDelay(10);
+ 125              		.loc 1 36 0
+ 126 0022 0A20     		movs	r0, #10
+ 127 0024 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 128              	.LVL9:
+ 129 0028 08BD     		pop	{r3, pc}
+ 130              		.cfi_endproc
+ 131              	.LFE758:
+ 132              		.size	motor_backward, .-motor_backward
+ 133 002a 00BF     		.section	.text.motor_stop,"ax",%progbits
+ 134              		.align	2
+ 135              		.global	motor_stop
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 4
+
+
+ 136              		.thumb
+ 137              		.thumb_func
+ 138              		.type	motor_stop, %function
+ 139              	motor_stop:
+ 140              	.LFB759:
+  37:motor_lib.c   ****     
+  38:motor_lib.c   **** }
+  39:motor_lib.c   **** 
+  40:motor_lib.c   **** void motor_stop(void)
+  41:motor_lib.c   **** {
+ 141              		.loc 1 41 0
+ 142              		.cfi_startproc
+ 143              		@ args = 0, pretend = 0, frame = 0
+ 144              		@ frame_needed = 0, uses_anonymous_args = 0
+ 145 0000 08B5     		push	{r3, lr}
+ 146              		.cfi_def_cfa_offset 8
+ 147              		.cfi_offset 3, -8
+ 148              		.cfi_offset 14, -4
+  42:motor_lib.c   ****     Motor_Move(0, 0, 0, 0);                 //stop
+ 149              		.loc 1 42 0
+ 150 0002 0023     		movs	r3, #0
+ 151 0004 1A46     		mov	r2, r3
+ 152 0006 1946     		mov	r1, r3
+ 153 0008 1846     		mov	r0, r3
+ 154 000a FFF7FEFF 		bl	Motor_Move
+ 155              	.LVL10:
+  43:motor_lib.c   ****     CyDelay(10);
+ 156              		.loc 1 43 0
+ 157 000e 0A20     		movs	r0, #10
+ 158 0010 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 159              	.LVL11:
+ 160 0014 08BD     		pop	{r3, pc}
+ 161              		.cfi_endproc
+ 162              	.LFE759:
+ 163              		.size	motor_stop, .-motor_stop
+ 164 0016 00BF     		.section	.text.motor_strong_right,"ax",%progbits
+ 165              		.align	2
+ 166              		.global	motor_strong_right
+ 167              		.thumb
+ 168              		.thumb_func
+ 169              		.type	motor_strong_right, %function
+ 170              	motor_strong_right:
+ 171              	.LFB760:
+  44:motor_lib.c   ****     
+  45:motor_lib.c   **** }
+  46:motor_lib.c   **** 
+  47:motor_lib.c   **** void motor_strong_right(void)
+  48:motor_lib.c   **** {
+ 172              		.loc 1 48 0
+ 173              		.cfi_startproc
+ 174              		@ args = 0, pretend = 0, frame = 0
+ 175              		@ frame_needed = 0, uses_anonymous_args = 0
+ 176 0000 08B5     		push	{r3, lr}
+ 177              		.cfi_def_cfa_offset 8
+ 178              		.cfi_offset 3, -8
+ 179              		.cfi_offset 14, -4
+  49:motor_lib.c   ****     Motor_Move(-1000, -1000, 1000, 1000);    //go forward
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 5
+
+
+ 180              		.loc 1 49 0
+ 181 0002 0A48     		ldr	r0, .L13
+ 182 0004 4FF47A73 		mov	r3, #1000
+ 183 0008 1A46     		mov	r2, r3
+ 184 000a 0146     		mov	r1, r0
+ 185 000c FFF7FEFF 		bl	Motor_Move
+ 186              	.LVL12:
+  50:motor_lib.c   ****     CyDelay(250);
+ 187              		.loc 1 50 0
+ 188 0010 FA20     		movs	r0, #250
+ 189 0012 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 190              	.LVL13:
+  51:motor_lib.c   ****     Motor_Move(0, 0, 0, 0);                 //stop
+ 191              		.loc 1 51 0
+ 192 0016 0023     		movs	r3, #0
+ 193 0018 1A46     		mov	r2, r3
+ 194 001a 1946     		mov	r1, r3
+ 195 001c 1846     		mov	r0, r3
+ 196 001e FFF7FEFF 		bl	Motor_Move
+ 197              	.LVL14:
+  52:motor_lib.c   ****     CyDelay(10);
+ 198              		.loc 1 52 0
+ 199 0022 0A20     		movs	r0, #10
+ 200 0024 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 201              	.LVL15:
+ 202 0028 08BD     		pop	{r3, pc}
+ 203              	.L14:
+ 204 002a 00BF     		.align	2
+ 205              	.L13:
+ 206 002c 18FCFFFF 		.word	-1000
+ 207              		.cfi_endproc
+ 208              	.LFE760:
+ 209              		.size	motor_strong_right, .-motor_strong_right
+ 210              		.section	.text.motor_lite_right,"ax",%progbits
+ 211              		.align	2
+ 212              		.global	motor_lite_right
+ 213              		.thumb
+ 214              		.thumb_func
+ 215              		.type	motor_lite_right, %function
+ 216              	motor_lite_right:
+ 217              	.LFB761:
+  53:motor_lib.c   ****     
+  54:motor_lib.c   **** }
+  55:motor_lib.c   **** 
+  56:motor_lib.c   **** void motor_lite_right(void)
+  57:motor_lib.c   **** {
+ 218              		.loc 1 57 0
+ 219              		.cfi_startproc
+ 220              		@ args = 0, pretend = 0, frame = 0
+ 221              		@ frame_needed = 0, uses_anonymous_args = 0
+ 222 0000 08B5     		push	{r3, lr}
+ 223              		.cfi_def_cfa_offset 8
+ 224              		.cfi_offset 3, -8
+ 225              		.cfi_offset 14, -4
+  58:motor_lib.c   ****     Motor_Move(-1000, -1000, 1000, 1000);    //go forward
+ 226              		.loc 1 58 0
+ 227 0002 0A48     		ldr	r0, .L17
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 6
+
+
+ 228 0004 4FF47A73 		mov	r3, #1000
+ 229 0008 1A46     		mov	r2, r3
+ 230 000a 0146     		mov	r1, r0
+ 231 000c FFF7FEFF 		bl	Motor_Move
+ 232              	.LVL16:
+  59:motor_lib.c   ****     CyDelay(250);
+ 233              		.loc 1 59 0
+ 234 0010 FA20     		movs	r0, #250
+ 235 0012 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 236              	.LVL17:
+  60:motor_lib.c   ****     Motor_Move(0, 0, 0, 0);                 //stop
+ 237              		.loc 1 60 0
+ 238 0016 0023     		movs	r3, #0
+ 239 0018 1A46     		mov	r2, r3
+ 240 001a 1946     		mov	r1, r3
+ 241 001c 1846     		mov	r0, r3
+ 242 001e FFF7FEFF 		bl	Motor_Move
+ 243              	.LVL18:
+  61:motor_lib.c   ****     CyDelay(10);
+ 244              		.loc 1 61 0
+ 245 0022 0A20     		movs	r0, #10
+ 246 0024 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 247              	.LVL19:
+ 248 0028 08BD     		pop	{r3, pc}
+ 249              	.L18:
+ 250 002a 00BF     		.align	2
+ 251              	.L17:
+ 252 002c 18FCFFFF 		.word	-1000
+ 253              		.cfi_endproc
+ 254              	.LFE761:
+ 255              		.size	motor_lite_right, .-motor_lite_right
+ 256              		.section	.text.motor_strong_left,"ax",%progbits
+ 257              		.align	2
+ 258              		.global	motor_strong_left
+ 259              		.thumb
+ 260              		.thumb_func
+ 261              		.type	motor_strong_left, %function
+ 262              	motor_strong_left:
+ 263              	.LFB762:
+  62:motor_lib.c   ****     
+  63:motor_lib.c   **** }
+  64:motor_lib.c   **** 
+  65:motor_lib.c   **** void motor_strong_left(void)
+  66:motor_lib.c   **** {
+ 264              		.loc 1 66 0
+ 265              		.cfi_startproc
+ 266              		@ args = 0, pretend = 0, frame = 0
+ 267              		@ frame_needed = 0, uses_anonymous_args = 0
+ 268 0000 08B5     		push	{r3, lr}
+ 269              		.cfi_def_cfa_offset 8
+ 270              		.cfi_offset 3, -8
+ 271              		.cfi_offset 14, -4
+  67:motor_lib.c   ****     Motor_Move(-1000, -1000, 1000, 1000);    //go forward
+ 272              		.loc 1 67 0
+ 273 0002 0A48     		ldr	r0, .L21
+ 274 0004 4FF47A73 		mov	r3, #1000
+ 275 0008 1A46     		mov	r2, r3
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 7
+
+
+ 276 000a 0146     		mov	r1, r0
+ 277 000c FFF7FEFF 		bl	Motor_Move
+ 278              	.LVL20:
+  68:motor_lib.c   ****     CyDelay(250);
+ 279              		.loc 1 68 0
+ 280 0010 FA20     		movs	r0, #250
+ 281 0012 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 282              	.LVL21:
+  69:motor_lib.c   ****     Motor_Move(0, 0, 0, 0);                 //stop
+ 283              		.loc 1 69 0
+ 284 0016 0023     		movs	r3, #0
+ 285 0018 1A46     		mov	r2, r3
+ 286 001a 1946     		mov	r1, r3
+ 287 001c 1846     		mov	r0, r3
+ 288 001e FFF7FEFF 		bl	Motor_Move
+ 289              	.LVL22:
+  70:motor_lib.c   ****     CyDelay(10);
+ 290              		.loc 1 70 0
+ 291 0022 0A20     		movs	r0, #10
+ 292 0024 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 293              	.LVL23:
+ 294 0028 08BD     		pop	{r3, pc}
+ 295              	.L22:
+ 296 002a 00BF     		.align	2
+ 297              	.L21:
+ 298 002c 18FCFFFF 		.word	-1000
+ 299              		.cfi_endproc
+ 300              	.LFE762:
+ 301              		.size	motor_strong_left, .-motor_strong_left
+ 302              		.section	.text.motor_lite_left,"ax",%progbits
+ 303              		.align	2
+ 304              		.global	motor_lite_left
+ 305              		.thumb
+ 306              		.thumb_func
+ 307              		.type	motor_lite_left, %function
+ 308              	motor_lite_left:
+ 309              	.LFB763:
+  71:motor_lib.c   ****     
+  72:motor_lib.c   **** }
+  73:motor_lib.c   **** 
+  74:motor_lib.c   **** void motor_lite_left(void)
+  75:motor_lib.c   **** {
+ 310              		.loc 1 75 0
+ 311              		.cfi_startproc
+ 312              		@ args = 0, pretend = 0, frame = 0
+ 313              		@ frame_needed = 0, uses_anonymous_args = 0
+ 314 0000 08B5     		push	{r3, lr}
+ 315              		.cfi_def_cfa_offset 8
+ 316              		.cfi_offset 3, -8
+ 317              		.cfi_offset 14, -4
+  76:motor_lib.c   ****     Motor_Move(-1000, -1000, 1000, 1000);    //go forward
+ 318              		.loc 1 76 0
+ 319 0002 0A48     		ldr	r0, .L25
+ 320 0004 4FF47A73 		mov	r3, #1000
+ 321 0008 1A46     		mov	r2, r3
+ 322 000a 0146     		mov	r1, r0
+ 323 000c FFF7FEFF 		bl	Motor_Move
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 8
+
+
+ 324              	.LVL24:
+  77:motor_lib.c   ****     CyDelay(250);
+ 325              		.loc 1 77 0
+ 326 0010 FA20     		movs	r0, #250
+ 327 0012 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 328              	.LVL25:
+  78:motor_lib.c   ****     Motor_Move(0, 0, 0, 0);                 //stop
+ 329              		.loc 1 78 0
+ 330 0016 0023     		movs	r3, #0
+ 331 0018 1A46     		mov	r2, r3
+ 332 001a 1946     		mov	r1, r3
+ 333 001c 1846     		mov	r0, r3
+ 334 001e FFF7FEFF 		bl	Motor_Move
+ 335              	.LVL26:
+  79:motor_lib.c   ****     CyDelay(10);
+ 336              		.loc 1 79 0
+ 337 0022 0A20     		movs	r0, #10
+ 338 0024 FFF7FEFF 		bl	Cy_SysLib_Delay
+ 339              	.LVL27:
+ 340 0028 08BD     		pop	{r3, pc}
+ 341              	.L26:
+ 342 002a 00BF     		.align	2
+ 343              	.L25:
+ 344 002c 18FCFFFF 		.word	-1000
+ 345              		.cfi_endproc
+ 346              	.LFE763:
+ 347              		.size	motor_lite_left, .-motor_lite_left
+ 348              		.section	.text.motor_SetSpeed,"ax",%progbits
+ 349              		.align	2
+ 350              		.global	motor_SetSpeed
+ 351              		.thumb
+ 352              		.thumb_func
+ 353              		.type	motor_SetSpeed, %function
+ 354              	motor_SetSpeed:
+ 355              	.LFB764:
+  80:motor_lib.c   **** }
+  81:motor_lib.c   **** 
+  82:motor_lib.c   **** void motor_SetSpeed(int left, int right)
+  83:motor_lib.c   **** {
+ 356              		.loc 1 83 0
+ 357              		.cfi_startproc
+ 358              		@ args = 0, pretend = 0, frame = 0
+ 359              		@ frame_needed = 0, uses_anonymous_args = 0
+ 360              	.LVL28:
+ 361 0000 08B5     		push	{r3, lr}
+ 362              		.cfi_def_cfa_offset 8
+ 363              		.cfi_offset 3, -8
+ 364              		.cfi_offset 14, -4
+ 365 0002 0A46     		mov	r2, r1
+  84:motor_lib.c   ****   Motor_Move(left, left, right, right);     
+ 366              		.loc 1 84 0
+ 367 0004 0B46     		mov	r3, r1
+ 368 0006 0146     		mov	r1, r0
+ 369              	.LVL29:
+ 370 0008 FFF7FEFF 		bl	Motor_Move
+ 371              	.LVL30:
+ 372 000c 08BD     		pop	{r3, pc}
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 9
+
+
+ 373              		.cfi_endproc
+ 374              	.LFE764:
+ 375              		.size	motor_SetSpeed, .-motor_SetSpeed
+ 376              		.comm	ledColorObj,3,4
+ 377 000e 00BF     		.text
+ 378              	.Letext0:
+ 379              		.file 2 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.
+ 380              		.file 3 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.
+ 381              		.file 4 "Generated_Source\\PSoC6\\pdl\\drivers/peripheral/device/cy_device.h"
+ 382              		.file 5 "Generated_Source\\PSoC6\\pdl\\drivers/peripheral/sar/cy_sar.h"
+ 383              		.file 6 "Generated_Source\\PSoC6\\pdl\\drivers/peripheral/scb/cy_scb_i2c.h"
+ 384              		.file 7 "Generated_Source\\PSoC6\\pdl\\drivers/peripheral/scb/cy_scb_spi.h"
+ 385              		.file 8 "Generated_Source\\PSoC6\\pdl\\drivers/peripheral/scb/cy_scb_uart.h"
+ 386              		.file 9 "Generated_Source\\PSoC6\\pdl\\drivers/peripheral/tcpwm/cy_tcpwm_counter.h"
+ 387              		.file 10 "Generated_Source\\PSoC6\\pdl\\drivers/peripheral/tcpwm/cy_tcpwm_pwm.h"
+ 388              		.file 11 "Generated_Source\\PSoC6/ADC.h"
+ 389              		.file 12 "ledctrl.h"
+ 390              		.file 13 "Generated_Source\\PSoC6\\pdl\\cmsis/include/core_cm4.h"
+ 391              		.file 14 "Generated_Source\\PSoC6/I2C_Main.h"
+ 392              		.file 15 "Generated_Source\\PSoC6/UART_Debug.h"
+ 393              		.file 16 "Generated_Source\\PSoC6/PWM_Trig.h"
+ 394              		.file 17 "Generated_Source\\PSoC6/Counter_Echo.h"
+ 395              		.file 18 "Generated_Source\\PSoC6/IR.h"
+ 396              		.file 19 "Generated_Source\\PSoC6/PWM_Buz.h"
+ 397              		.file 20 "Generated_Source\\PSoC6/SPI_LEDCTRL.h"
+ 398              		.file 21 "car.h"
+ 399              		.file 22 "Generated_Source\\PSoC6\\pdl\\drivers/peripheral/syslib/cy_syslib.h"
+ 400              		.section	.debug_info,"",%progbits
+ 401              	.Ldebug_info0:
+ 402 0000 24110000 		.4byte	0x1124
+ 403 0004 0400     		.2byte	0x4
+ 404 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 405 000a 04       		.byte	0x4
+ 406 000b 01       		.uleb128 0x1
+ 407 000c B1020000 		.4byte	.LASF254
+ 408 0010 0C       		.byte	0xc
+ 409 0011 1C0D0000 		.4byte	.LASF255
+ 410 0015 FA0B0000 		.4byte	.LASF256
+ 411 0019 00000000 		.4byte	.Ldebug_ranges0+0
+ 412 001d 00000000 		.4byte	0
+ 413 0021 00000000 		.4byte	.Ldebug_line0
+ 414 0025 02       		.uleb128 0x2
+ 415 0026 01       		.byte	0x1
+ 416 0027 06       		.byte	0x6
+ 417 0028 120E0000 		.4byte	.LASF0
+ 418 002c 03       		.uleb128 0x3
+ 419 002d 4C0C0000 		.4byte	.LASF2
+ 420 0031 02       		.byte	0x2
+ 421 0032 1D       		.byte	0x1d
+ 422 0033 37000000 		.4byte	0x37
+ 423 0037 02       		.uleb128 0x2
+ 424 0038 01       		.byte	0x1
+ 425 0039 08       		.byte	0x8
+ 426 003a 590D0000 		.4byte	.LASF1
+ 427 003e 03       		.uleb128 0x3
+ 428 003f B9080000 		.4byte	.LASF3
+ 429 0043 02       		.byte	0x2
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 10
+
+
+ 430 0044 29       		.byte	0x29
+ 431 0045 49000000 		.4byte	0x49
+ 432 0049 02       		.uleb128 0x2
+ 433 004a 02       		.byte	0x2
+ 434 004b 05       		.byte	0x5
+ 435 004c 430B0000 		.4byte	.LASF4
+ 436 0050 03       		.uleb128 0x3
+ 437 0051 C7060000 		.4byte	.LASF5
+ 438 0055 02       		.byte	0x2
+ 439 0056 2B       		.byte	0x2b
+ 440 0057 5B000000 		.4byte	0x5b
+ 441 005b 02       		.uleb128 0x2
+ 442 005c 02       		.byte	0x2
+ 443 005d 07       		.byte	0x7
+ 444 005e 110A0000 		.4byte	.LASF6
+ 445 0062 03       		.uleb128 0x3
+ 446 0063 7E010000 		.4byte	.LASF7
+ 447 0067 02       		.byte	0x2
+ 448 0068 3F       		.byte	0x3f
+ 449 0069 6D000000 		.4byte	0x6d
+ 450 006d 02       		.uleb128 0x2
+ 451 006e 04       		.byte	0x4
+ 452 006f 05       		.byte	0x5
+ 453 0070 880B0000 		.4byte	.LASF8
+ 454 0074 03       		.uleb128 0x3
+ 455 0075 670D0000 		.4byte	.LASF9
+ 456 0079 02       		.byte	0x2
+ 457 007a 41       		.byte	0x41
+ 458 007b 7F000000 		.4byte	0x7f
+ 459 007f 02       		.uleb128 0x2
+ 460 0080 04       		.byte	0x4
+ 461 0081 07       		.byte	0x7
+ 462 0082 FE0C0000 		.4byte	.LASF10
+ 463 0086 02       		.uleb128 0x2
+ 464 0087 08       		.byte	0x8
+ 465 0088 05       		.byte	0x5
+ 466 0089 44080000 		.4byte	.LASF11
+ 467 008d 02       		.uleb128 0x2
+ 468 008e 08       		.byte	0x8
+ 469 008f 07       		.byte	0x7
+ 470 0090 E7040000 		.4byte	.LASF12
+ 471 0094 04       		.uleb128 0x4
+ 472 0095 04       		.byte	0x4
+ 473 0096 05       		.byte	0x5
+ 474 0097 696E7400 		.ascii	"int\000"
+ 475 009b 02       		.uleb128 0x2
+ 476 009c 04       		.byte	0x4
+ 477 009d 07       		.byte	0x7
+ 478 009e F1000000 		.4byte	.LASF13
+ 479 00a2 03       		.uleb128 0x3
+ 480 00a3 9B070000 		.4byte	.LASF14
+ 481 00a7 03       		.byte	0x3
+ 482 00a8 18       		.byte	0x18
+ 483 00a9 2C000000 		.4byte	0x2c
+ 484 00ad 03       		.uleb128 0x3
+ 485 00ae C0040000 		.4byte	.LASF15
+ 486 00b2 03       		.byte	0x3
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 11
+
+
+ 487 00b3 20       		.byte	0x20
+ 488 00b4 3E000000 		.4byte	0x3e
+ 489 00b8 03       		.uleb128 0x3
+ 490 00b9 3A0A0000 		.4byte	.LASF16
+ 491 00bd 03       		.byte	0x3
+ 492 00be 24       		.byte	0x24
+ 493 00bf 50000000 		.4byte	0x50
+ 494 00c3 03       		.uleb128 0x3
+ 495 00c4 280D0000 		.4byte	.LASF17
+ 496 00c8 03       		.byte	0x3
+ 497 00c9 2C       		.byte	0x2c
+ 498 00ca 62000000 		.4byte	0x62
+ 499 00ce 03       		.uleb128 0x3
+ 500 00cf 2C040000 		.4byte	.LASF18
+ 501 00d3 03       		.byte	0x3
+ 502 00d4 30       		.byte	0x30
+ 503 00d5 74000000 		.4byte	0x74
+ 504 00d9 02       		.uleb128 0x2
+ 505 00da 08       		.byte	0x8
+ 506 00db 04       		.byte	0x4
+ 507 00dc 2E0A0000 		.4byte	.LASF19
+ 508 00e0 02       		.uleb128 0x2
+ 509 00e1 08       		.byte	0x8
+ 510 00e2 04       		.byte	0x4
+ 511 00e3 2F060000 		.4byte	.LASF20
+ 512 00e7 02       		.uleb128 0x2
+ 513 00e8 04       		.byte	0x4
+ 514 00e9 07       		.byte	0x7
+ 515 00ea F70A0000 		.4byte	.LASF21
+ 516 00ee 05       		.uleb128 0x5
+ 517 00ef CE000000 		.4byte	0xce
+ 518 00f3 06       		.uleb128 0x6
+ 519 00f4 B8       		.byte	0xb8
+ 520 00f5 04       		.byte	0x4
+ 521 00f6 34       		.byte	0x34
+ 522 00f7 04050000 		.4byte	0x504
+ 523 00fb 07       		.uleb128 0x7
+ 524 00fc 97010000 		.4byte	.LASF22
+ 525 0100 04       		.byte	0x4
+ 526 0101 37       		.byte	0x37
+ 527 0102 CE000000 		.4byte	0xce
+ 528 0106 00       		.byte	0
+ 529 0107 07       		.uleb128 0x7
+ 530 0108 9E000000 		.4byte	.LASF23
+ 531 010c 04       		.byte	0x4
+ 532 010d 38       		.byte	0x38
+ 533 010e CE000000 		.4byte	0xce
+ 534 0112 04       		.byte	0x4
+ 535 0113 07       		.uleb128 0x7
+ 536 0114 82000000 		.4byte	.LASF24
+ 537 0118 04       		.byte	0x4
+ 538 0119 39       		.byte	0x39
+ 539 011a CE000000 		.4byte	0xce
+ 540 011e 08       		.byte	0x8
+ 541 011f 07       		.uleb128 0x7
+ 542 0120 43050000 		.4byte	.LASF25
+ 543 0124 04       		.byte	0x4
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 12
+
+
+ 544 0125 3A       		.byte	0x3a
+ 545 0126 CE000000 		.4byte	0xce
+ 546 012a 0C       		.byte	0xc
+ 547 012b 07       		.uleb128 0x7
+ 548 012c E20B0000 		.4byte	.LASF26
+ 549 0130 04       		.byte	0x4
+ 550 0131 3B       		.byte	0x3b
+ 551 0132 CE000000 		.4byte	0xce
+ 552 0136 10       		.byte	0x10
+ 553 0137 07       		.uleb128 0x7
+ 554 0138 CF080000 		.4byte	.LASF27
+ 555 013c 04       		.byte	0x4
+ 556 013d 3C       		.byte	0x3c
+ 557 013e CE000000 		.4byte	0xce
+ 558 0142 14       		.byte	0x14
+ 559 0143 07       		.uleb128 0x7
+ 560 0144 64060000 		.4byte	.LASF28
+ 561 0148 04       		.byte	0x4
+ 562 0149 3D       		.byte	0x3d
+ 563 014a CE000000 		.4byte	0xce
+ 564 014e 18       		.byte	0x18
+ 565 014f 07       		.uleb128 0x7
+ 566 0150 AE0E0000 		.4byte	.LASF29
+ 567 0154 04       		.byte	0x4
+ 568 0155 3E       		.byte	0x3e
+ 569 0156 CE000000 		.4byte	0xce
+ 570 015a 1C       		.byte	0x1c
+ 571 015b 07       		.uleb128 0x7
+ 572 015c 52080000 		.4byte	.LASF30
+ 573 0160 04       		.byte	0x4
+ 574 0161 3F       		.byte	0x3f
+ 575 0162 CE000000 		.4byte	0xce
+ 576 0166 20       		.byte	0x20
+ 577 0167 07       		.uleb128 0x7
+ 578 0168 DE060000 		.4byte	.LASF31
+ 579 016c 04       		.byte	0x4
+ 580 016d 40       		.byte	0x40
+ 581 016e CE000000 		.4byte	0xce
+ 582 0172 24       		.byte	0x24
+ 583 0173 07       		.uleb128 0x7
+ 584 0174 CD050000 		.4byte	.LASF32
+ 585 0178 04       		.byte	0x4
+ 586 0179 43       		.byte	0x43
+ 587 017a A2000000 		.4byte	0xa2
+ 588 017e 28       		.byte	0x28
+ 589 017f 07       		.uleb128 0x7
+ 590 0180 4F040000 		.4byte	.LASF33
+ 591 0184 04       		.byte	0x4
+ 592 0185 44       		.byte	0x44
+ 593 0186 A2000000 		.4byte	0xa2
+ 594 018a 29       		.byte	0x29
+ 595 018b 07       		.uleb128 0x7
+ 596 018c 8B060000 		.4byte	.LASF34
+ 597 0190 04       		.byte	0x4
+ 598 0191 45       		.byte	0x45
+ 599 0192 A2000000 		.4byte	0xa2
+ 600 0196 2A       		.byte	0x2a
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 13
+
+
+ 601 0197 07       		.uleb128 0x7
+ 602 0198 C20B0000 		.4byte	.LASF35
+ 603 019c 04       		.byte	0x4
+ 604 019d 46       		.byte	0x46
+ 605 019e A2000000 		.4byte	0xa2
+ 606 01a2 2B       		.byte	0x2b
+ 607 01a3 07       		.uleb128 0x7
+ 608 01a4 B60B0000 		.4byte	.LASF36
+ 609 01a8 04       		.byte	0x4
+ 610 01a9 47       		.byte	0x47
+ 611 01aa A2000000 		.4byte	0xa2
+ 612 01ae 2C       		.byte	0x2c
+ 613 01af 07       		.uleb128 0x7
+ 614 01b0 F10C0000 		.4byte	.LASF37
+ 615 01b4 04       		.byte	0x4
+ 616 01b5 48       		.byte	0x48
+ 617 01b6 A2000000 		.4byte	0xa2
+ 618 01ba 2D       		.byte	0x2d
+ 619 01bb 07       		.uleb128 0x7
+ 620 01bc 420F0000 		.4byte	.LASF38
+ 621 01c0 04       		.byte	0x4
+ 622 01c1 49       		.byte	0x49
+ 623 01c2 A2000000 		.4byte	0xa2
+ 624 01c6 2E       		.byte	0x2e
+ 625 01c7 07       		.uleb128 0x7
+ 626 01c8 940E0000 		.4byte	.LASF39
+ 627 01cc 04       		.byte	0x4
+ 628 01cd 4A       		.byte	0x4a
+ 629 01ce A2000000 		.4byte	0xa2
+ 630 01d2 2F       		.byte	0x2f
+ 631 01d3 07       		.uleb128 0x7
+ 632 01d4 64030000 		.4byte	.LASF40
+ 633 01d8 04       		.byte	0x4
+ 634 01d9 4B       		.byte	0x4b
+ 635 01da A2000000 		.4byte	0xa2
+ 636 01de 30       		.byte	0x30
+ 637 01df 07       		.uleb128 0x7
+ 638 01e0 61090000 		.4byte	.LASF41
+ 639 01e4 04       		.byte	0x4
+ 640 01e5 4E       		.byte	0x4e
+ 641 01e6 A2000000 		.4byte	0xa2
+ 642 01ea 31       		.byte	0x31
+ 643 01eb 07       		.uleb128 0x7
+ 644 01ec 300E0000 		.4byte	.LASF42
+ 645 01f0 04       		.byte	0x4
+ 646 01f1 4F       		.byte	0x4f
+ 647 01f2 A2000000 		.4byte	0xa2
+ 648 01f6 32       		.byte	0x32
+ 649 01f7 07       		.uleb128 0x7
+ 650 01f8 30090000 		.4byte	.LASF43
+ 651 01fc 04       		.byte	0x4
+ 652 01fd 50       		.byte	0x50
+ 653 01fe A2000000 		.4byte	0xa2
+ 654 0202 33       		.byte	0x33
+ 655 0203 07       		.uleb128 0x7
+ 656 0204 F8060000 		.4byte	.LASF44
+ 657 0208 04       		.byte	0x4
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 14
+
+
+ 658 0209 51       		.byte	0x51
+ 659 020a A2000000 		.4byte	0xa2
+ 660 020e 34       		.byte	0x34
+ 661 020f 07       		.uleb128 0x7
+ 662 0210 D8070000 		.4byte	.LASF45
+ 663 0214 04       		.byte	0x4
+ 664 0215 52       		.byte	0x52
+ 665 0216 AD000000 		.4byte	0xad
+ 666 021a 36       		.byte	0x36
+ 667 021b 07       		.uleb128 0x7
+ 668 021c BB010000 		.4byte	.LASF46
+ 669 0220 04       		.byte	0x4
+ 670 0221 53       		.byte	0x53
+ 671 0222 AD000000 		.4byte	0xad
+ 672 0226 38       		.byte	0x38
+ 673 0227 07       		.uleb128 0x7
+ 674 0228 F4080000 		.4byte	.LASF47
+ 675 022c 04       		.byte	0x4
+ 676 022d 54       		.byte	0x54
+ 677 022e AD000000 		.4byte	0xad
+ 678 0232 3A       		.byte	0x3a
+ 679 0233 07       		.uleb128 0x7
+ 680 0234 88010000 		.4byte	.LASF48
+ 681 0238 04       		.byte	0x4
+ 682 0239 55       		.byte	0x55
+ 683 023a A2000000 		.4byte	0xa2
+ 684 023e 3C       		.byte	0x3c
+ 685 023f 07       		.uleb128 0x7
+ 686 0240 FD050000 		.4byte	.LASF49
+ 687 0244 04       		.byte	0x4
+ 688 0245 56       		.byte	0x56
+ 689 0246 A2000000 		.4byte	0xa2
+ 690 024a 3D       		.byte	0x3d
+ 691 024b 07       		.uleb128 0x7
+ 692 024c 9D0A0000 		.4byte	.LASF50
+ 693 0250 04       		.byte	0x4
+ 694 0251 57       		.byte	0x57
+ 695 0252 A2000000 		.4byte	0xa2
+ 696 0256 3E       		.byte	0x3e
+ 697 0257 07       		.uleb128 0x7
+ 698 0258 C3080000 		.4byte	.LASF51
+ 699 025c 04       		.byte	0x4
+ 700 025d 58       		.byte	0x58
+ 701 025e A2000000 		.4byte	0xa2
+ 702 0262 3F       		.byte	0x3f
+ 703 0263 07       		.uleb128 0x7
+ 704 0264 2C010000 		.4byte	.LASF52
+ 705 0268 04       		.byte	0x4
+ 706 0269 59       		.byte	0x59
+ 707 026a A2000000 		.4byte	0xa2
+ 708 026e 40       		.byte	0x40
+ 709 026f 07       		.uleb128 0x7
+ 710 0270 81090000 		.4byte	.LASF53
+ 711 0274 04       		.byte	0x4
+ 712 0275 5A       		.byte	0x5a
+ 713 0276 A2000000 		.4byte	0xa2
+ 714 027a 41       		.byte	0x41
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 15
+
+
+ 715 027b 07       		.uleb128 0x7
+ 716 027c 77040000 		.4byte	.LASF54
+ 717 0280 04       		.byte	0x4
+ 718 0281 5B       		.byte	0x5b
+ 719 0282 A2000000 		.4byte	0xa2
+ 720 0286 42       		.byte	0x42
+ 721 0287 07       		.uleb128 0x7
+ 722 0288 AB060000 		.4byte	.LASF55
+ 723 028c 04       		.byte	0x4
+ 724 028d 5C       		.byte	0x5c
+ 725 028e A2000000 		.4byte	0xa2
+ 726 0292 43       		.byte	0x43
+ 727 0293 07       		.uleb128 0x7
+ 728 0294 48070000 		.4byte	.LASF56
+ 729 0298 04       		.byte	0x4
+ 730 0299 5D       		.byte	0x5d
+ 731 029a A2000000 		.4byte	0xa2
+ 732 029e 44       		.byte	0x44
+ 733 029f 07       		.uleb128 0x7
+ 734 02a0 D00B0000 		.4byte	.LASF57
+ 735 02a4 04       		.byte	0x4
+ 736 02a5 5E       		.byte	0x5e
+ 737 02a6 CE000000 		.4byte	0xce
+ 738 02aa 48       		.byte	0x48
+ 739 02ab 07       		.uleb128 0x7
+ 740 02ac 3E020000 		.4byte	.LASF58
+ 741 02b0 04       		.byte	0x4
+ 742 02b1 5F       		.byte	0x5f
+ 743 02b2 CE000000 		.4byte	0xce
+ 744 02b6 4C       		.byte	0x4c
+ 745 02b7 07       		.uleb128 0x7
+ 746 02b8 DC0D0000 		.4byte	.LASF59
+ 747 02bc 04       		.byte	0x4
+ 748 02bd 60       		.byte	0x60
+ 749 02be A2000000 		.4byte	0xa2
+ 750 02c2 50       		.byte	0x50
+ 751 02c3 07       		.uleb128 0x7
+ 752 02c4 14060000 		.4byte	.LASF60
+ 753 02c8 04       		.byte	0x4
+ 754 02c9 61       		.byte	0x61
+ 755 02ca A2000000 		.4byte	0xa2
+ 756 02ce 51       		.byte	0x51
+ 757 02cf 07       		.uleb128 0x7
+ 758 02d0 97080000 		.4byte	.LASF61
+ 759 02d4 04       		.byte	0x4
+ 760 02d5 62       		.byte	0x62
+ 761 02d6 A2000000 		.4byte	0xa2
+ 762 02da 52       		.byte	0x52
+ 763 02db 07       		.uleb128 0x7
+ 764 02dc CD090000 		.4byte	.LASF62
+ 765 02e0 04       		.byte	0x4
+ 766 02e1 63       		.byte	0x63
+ 767 02e2 A2000000 		.4byte	0xa2
+ 768 02e6 53       		.byte	0x53
+ 769 02e7 07       		.uleb128 0x7
+ 770 02e8 A90D0000 		.4byte	.LASF63
+ 771 02ec 04       		.byte	0x4
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 16
+
+
+ 772 02ed 64       		.byte	0x64
+ 773 02ee A2000000 		.4byte	0xa2
+ 774 02f2 54       		.byte	0x54
+ 775 02f3 07       		.uleb128 0x7
+ 776 02f4 3C060000 		.4byte	.LASF64
+ 777 02f8 04       		.byte	0x4
+ 778 02f9 65       		.byte	0x65
+ 779 02fa A2000000 		.4byte	0xa2
+ 780 02fe 55       		.byte	0x55
+ 781 02ff 07       		.uleb128 0x7
+ 782 0300 FE0D0000 		.4byte	.LASF65
+ 783 0304 04       		.byte	0x4
+ 784 0305 66       		.byte	0x66
+ 785 0306 A2000000 		.4byte	0xa2
+ 786 030a 56       		.byte	0x56
+ 787 030b 07       		.uleb128 0x7
+ 788 030c E30A0000 		.4byte	.LASF66
+ 789 0310 04       		.byte	0x4
+ 790 0311 67       		.byte	0x67
+ 791 0312 A2000000 		.4byte	0xa2
+ 792 0316 57       		.byte	0x57
+ 793 0317 07       		.uleb128 0x7
+ 794 0318 E9050000 		.4byte	.LASF67
+ 795 031c 04       		.byte	0x4
+ 796 031d 68       		.byte	0x68
+ 797 031e A2000000 		.4byte	0xa2
+ 798 0322 58       		.byte	0x58
+ 799 0323 07       		.uleb128 0x7
+ 800 0324 E50E0000 		.4byte	.LASF68
+ 801 0328 04       		.byte	0x4
+ 802 0329 69       		.byte	0x69
+ 803 032a A2000000 		.4byte	0xa2
+ 804 032e 59       		.byte	0x59
+ 805 032f 07       		.uleb128 0x7
+ 806 0330 250E0000 		.4byte	.LASF69
+ 807 0334 04       		.byte	0x4
+ 808 0335 6E       		.byte	0x6e
+ 809 0336 B8000000 		.4byte	0xb8
+ 810 033a 5A       		.byte	0x5a
+ 811 033b 07       		.uleb128 0x7
+ 812 033c CB000000 		.4byte	.LASF70
+ 813 0340 04       		.byte	0x4
+ 814 0341 6F       		.byte	0x6f
+ 815 0342 B8000000 		.4byte	0xb8
+ 816 0346 5C       		.byte	0x5c
+ 817 0347 07       		.uleb128 0x7
+ 818 0348 5A080000 		.4byte	.LASF71
+ 819 034c 04       		.byte	0x4
+ 820 034d 70       		.byte	0x70
+ 821 034e A2000000 		.4byte	0xa2
+ 822 0352 5E       		.byte	0x5e
+ 823 0353 07       		.uleb128 0x7
+ 824 0354 5A0E0000 		.4byte	.LASF72
+ 825 0358 04       		.byte	0x4
+ 826 0359 71       		.byte	0x71
+ 827 035a A2000000 		.4byte	0xa2
+ 828 035e 5F       		.byte	0x5f
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 17
+
+
+ 829 035f 07       		.uleb128 0x7
+ 830 0360 B6060000 		.4byte	.LASF73
+ 831 0364 04       		.byte	0x4
+ 832 0365 72       		.byte	0x72
+ 833 0366 A2000000 		.4byte	0xa2
+ 834 036a 60       		.byte	0x60
+ 835 036b 07       		.uleb128 0x7
+ 836 036c 8A070000 		.4byte	.LASF74
+ 837 0370 04       		.byte	0x4
+ 838 0371 73       		.byte	0x73
+ 839 0372 CE000000 		.4byte	0xce
+ 840 0376 64       		.byte	0x64
+ 841 0377 07       		.uleb128 0x7
+ 842 0378 560F0000 		.4byte	.LASF75
+ 843 037c 04       		.byte	0x4
+ 844 037d 76       		.byte	0x76
+ 845 037e B8000000 		.4byte	0xb8
+ 846 0382 68       		.byte	0x68
+ 847 0383 07       		.uleb128 0x7
+ 848 0384 650A0000 		.4byte	.LASF76
+ 849 0388 04       		.byte	0x4
+ 850 0389 77       		.byte	0x77
+ 851 038a B8000000 		.4byte	0xb8
+ 852 038e 6A       		.byte	0x6a
+ 853 038f 07       		.uleb128 0x7
+ 854 0390 E5080000 		.4byte	.LASF77
+ 855 0394 04       		.byte	0x4
+ 856 0395 78       		.byte	0x78
+ 857 0396 B8000000 		.4byte	0xb8
+ 858 039a 6C       		.byte	0x6c
+ 859 039b 07       		.uleb128 0x7
+ 860 039c 1B020000 		.4byte	.LASF78
+ 861 03a0 04       		.byte	0x4
+ 862 03a1 79       		.byte	0x79
+ 863 03a2 B8000000 		.4byte	0xb8
+ 864 03a6 6E       		.byte	0x6e
+ 865 03a7 07       		.uleb128 0x7
+ 866 03a8 C4070000 		.4byte	.LASF79
+ 867 03ac 04       		.byte	0x4
+ 868 03ad 7B       		.byte	0x7b
+ 869 03ae A2000000 		.4byte	0xa2
+ 870 03b2 70       		.byte	0x70
+ 871 03b3 07       		.uleb128 0x7
+ 872 03b4 BF030000 		.4byte	.LASF80
+ 873 03b8 04       		.byte	0x4
+ 874 03b9 7C       		.byte	0x7c
+ 875 03ba A2000000 		.4byte	0xa2
+ 876 03be 71       		.byte	0x71
+ 877 03bf 07       		.uleb128 0x7
+ 878 03c0 28020000 		.4byte	.LASF81
+ 879 03c4 04       		.byte	0x4
+ 880 03c5 7D       		.byte	0x7d
+ 881 03c6 A2000000 		.4byte	0xa2
+ 882 03ca 72       		.byte	0x72
+ 883 03cb 07       		.uleb128 0x7
+ 884 03cc 53010000 		.4byte	.LASF82
+ 885 03d0 04       		.byte	0x4
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 18
+
+
+ 886 03d1 7E       		.byte	0x7e
+ 887 03d2 A2000000 		.4byte	0xa2
+ 888 03d6 73       		.byte	0x73
+ 889 03d7 07       		.uleb128 0x7
+ 890 03d8 260B0000 		.4byte	.LASF83
+ 891 03dc 04       		.byte	0x4
+ 892 03dd 80       		.byte	0x80
+ 893 03de B8000000 		.4byte	0xb8
+ 894 03e2 74       		.byte	0x74
+ 895 03e3 07       		.uleb128 0x7
+ 896 03e4 DF090000 		.4byte	.LASF84
+ 897 03e8 04       		.byte	0x4
+ 898 03e9 81       		.byte	0x81
+ 899 03ea B8000000 		.4byte	0xb8
+ 900 03ee 76       		.byte	0x76
+ 901 03ef 07       		.uleb128 0x7
+ 902 03f0 B70E0000 		.4byte	.LASF85
+ 903 03f4 04       		.byte	0x4
+ 904 03f5 82       		.byte	0x82
+ 905 03f6 B8000000 		.4byte	0xb8
+ 906 03fa 78       		.byte	0x78
+ 907 03fb 07       		.uleb128 0x7
+ 908 03fc FE040000 		.4byte	.LASF86
+ 909 0400 04       		.byte	0x4
+ 910 0401 83       		.byte	0x83
+ 911 0402 B8000000 		.4byte	0xb8
+ 912 0406 7A       		.byte	0x7a
+ 913 0407 07       		.uleb128 0x7
+ 914 0408 610C0000 		.4byte	.LASF87
+ 915 040c 04       		.byte	0x4
+ 916 040d 86       		.byte	0x86
+ 917 040e A2000000 		.4byte	0xa2
+ 918 0412 7C       		.byte	0x7c
+ 919 0413 07       		.uleb128 0x7
+ 920 0414 ED0D0000 		.4byte	.LASF88
+ 921 0418 04       		.byte	0x4
+ 922 0419 87       		.byte	0x87
+ 923 041a A2000000 		.4byte	0xa2
+ 924 041e 7D       		.byte	0x7d
+ 925 041f 07       		.uleb128 0x7
+ 926 0420 C8040000 		.4byte	.LASF89
+ 927 0424 04       		.byte	0x4
+ 928 0425 88       		.byte	0x88
+ 929 0426 A2000000 		.4byte	0xa2
+ 930 042a 7E       		.byte	0x7e
+ 931 042b 07       		.uleb128 0x7
+ 932 042c 35040000 		.4byte	.LASF90
+ 933 0430 04       		.byte	0x4
+ 934 0431 89       		.byte	0x89
+ 935 0432 A2000000 		.4byte	0xa2
+ 936 0436 7F       		.byte	0x7f
+ 937 0437 07       		.uleb128 0x7
+ 938 0438 13050000 		.4byte	.LASF91
+ 939 043c 04       		.byte	0x4
+ 940 043d 8A       		.byte	0x8a
+ 941 043e A2000000 		.4byte	0xa2
+ 942 0442 80       		.byte	0x80
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 19
+
+
+ 943 0443 07       		.uleb128 0x7
+ 944 0444 36000000 		.4byte	.LASF92
+ 945 0448 04       		.byte	0x4
+ 946 0449 8D       		.byte	0x8d
+ 947 044a CE000000 		.4byte	0xce
+ 948 044e 84       		.byte	0x84
+ 949 044f 07       		.uleb128 0x7
+ 950 0450 760C0000 		.4byte	.LASF93
+ 951 0454 04       		.byte	0x4
+ 952 0455 8E       		.byte	0x8e
+ 953 0456 CE000000 		.4byte	0xce
+ 954 045a 88       		.byte	0x88
+ 955 045b 07       		.uleb128 0x7
+ 956 045c 6C090000 		.4byte	.LASF94
+ 957 0460 04       		.byte	0x4
+ 958 0461 8F       		.byte	0x8f
+ 959 0462 CE000000 		.4byte	0xce
+ 960 0466 8C       		.byte	0x8c
+ 961 0467 07       		.uleb128 0x7
+ 962 0468 390D0000 		.4byte	.LASF95
+ 963 046c 04       		.byte	0x4
+ 964 046d 90       		.byte	0x90
+ 965 046e CE000000 		.4byte	0xce
+ 966 0472 90       		.byte	0x90
+ 967 0473 07       		.uleb128 0x7
+ 968 0474 370C0000 		.4byte	.LASF96
+ 969 0478 04       		.byte	0x4
+ 970 0479 91       		.byte	0x91
+ 971 047a CE000000 		.4byte	0xce
+ 972 047e 94       		.byte	0x94
+ 973 047f 07       		.uleb128 0x7
+ 974 0480 D4030000 		.4byte	.LASF97
+ 975 0484 04       		.byte	0x4
+ 976 0485 92       		.byte	0x92
+ 977 0486 CE000000 		.4byte	0xce
+ 978 048a 98       		.byte	0x98
+ 979 048b 07       		.uleb128 0x7
+ 980 048c AE0C0000 		.4byte	.LASF98
+ 981 0490 04       		.byte	0x4
+ 982 0491 93       		.byte	0x93
+ 983 0492 CE000000 		.4byte	0xce
+ 984 0496 9C       		.byte	0x9c
+ 985 0497 07       		.uleb128 0x7
+ 986 0498 95060000 		.4byte	.LASF99
+ 987 049c 04       		.byte	0x4
+ 988 049d 94       		.byte	0x94
+ 989 049e CE000000 		.4byte	0xce
+ 990 04a2 A0       		.byte	0xa0
+ 991 04a3 07       		.uleb128 0x7
+ 992 04a4 B6000000 		.4byte	.LASF100
+ 993 04a8 04       		.byte	0x4
+ 994 04a9 95       		.byte	0x95
+ 995 04aa B8000000 		.4byte	0xb8
+ 996 04ae A4       		.byte	0xa4
+ 997 04af 07       		.uleb128 0x7
+ 998 04b0 000B0000 		.4byte	.LASF101
+ 999 04b4 04       		.byte	0x4
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 20
+
+
+ 1000 04b5 96       		.byte	0x96
+ 1001 04b6 B8000000 		.4byte	0xb8
+ 1002 04ba A6       		.byte	0xa6
+ 1003 04bb 07       		.uleb128 0x7
+ 1004 04bc 100D0000 		.4byte	.LASF102
+ 1005 04c0 04       		.byte	0x4
+ 1006 04c1 97       		.byte	0x97
+ 1007 04c2 B8000000 		.4byte	0xb8
+ 1008 04c6 A8       		.byte	0xa8
+ 1009 04c7 07       		.uleb128 0x7
+ 1010 04c8 36080000 		.4byte	.LASF103
+ 1011 04cc 04       		.byte	0x4
+ 1012 04cd 98       		.byte	0x98
+ 1013 04ce B8000000 		.4byte	0xb8
+ 1014 04d2 AA       		.byte	0xaa
+ 1015 04d3 07       		.uleb128 0x7
+ 1016 04d4 58020000 		.4byte	.LASF104
+ 1017 04d8 04       		.byte	0x4
+ 1018 04d9 99       		.byte	0x99
+ 1019 04da B8000000 		.4byte	0xb8
+ 1020 04de AC       		.byte	0xac
+ 1021 04df 07       		.uleb128 0x7
+ 1022 04e0 A2090000 		.4byte	.LASF105
+ 1023 04e4 04       		.byte	0x4
+ 1024 04e5 9A       		.byte	0x9a
+ 1025 04e6 B8000000 		.4byte	0xb8
+ 1026 04ea AE       		.byte	0xae
+ 1027 04eb 07       		.uleb128 0x7
+ 1028 04ec 66020000 		.4byte	.LASF106
+ 1029 04f0 04       		.byte	0x4
+ 1030 04f1 9D       		.byte	0x9d
+ 1031 04f2 B8000000 		.4byte	0xb8
+ 1032 04f6 B0       		.byte	0xb0
+ 1033 04f7 07       		.uleb128 0x7
+ 1034 04f8 720D0000 		.4byte	.LASF107
+ 1035 04fc 04       		.byte	0x4
+ 1036 04fd 9E       		.byte	0x9e
+ 1037 04fe CE000000 		.4byte	0xce
+ 1038 0502 B4       		.byte	0xb4
+ 1039 0503 00       		.byte	0
+ 1040 0504 03       		.uleb128 0x3
+ 1041 0505 700E0000 		.4byte	.LASF108
+ 1042 0509 04       		.byte	0x4
+ 1043 050a 9F       		.byte	0x9f
+ 1044 050b F3000000 		.4byte	0xf3
+ 1045 050f 02       		.uleb128 0x2
+ 1046 0510 01       		.byte	0x1
+ 1047 0511 08       		.byte	0x8
+ 1048 0512 2E070000 		.4byte	.LASF109
+ 1049 0516 02       		.uleb128 0x2
+ 1050 0517 04       		.byte	0x4
+ 1051 0518 04       		.byte	0x4
+ 1052 0519 49040000 		.4byte	.LASF110
+ 1053 051d 08       		.uleb128 0x8
+ 1054 051e 04       		.byte	0x4
+ 1055 051f 02       		.uleb128 0x2
+ 1056 0520 01       		.byte	0x1
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 21
+
+
+ 1057 0521 02       		.byte	0x2
+ 1058 0522 36060000 		.4byte	.LASF111
+ 1059 0526 09       		.uleb128 0x9
+ 1060 0527 01       		.byte	0x1
+ 1061 0528 37000000 		.4byte	0x37
+ 1062 052c 05       		.byte	0x5
+ 1063 052d 1304     		.2byte	0x413
+ 1064 052f 4C050000 		.4byte	0x54c
+ 1065 0533 0A       		.uleb128 0xa
+ 1066 0534 87030000 		.4byte	.LASF112
+ 1067 0538 00       		.byte	0
+ 1068 0539 0A       		.uleb128 0xa
+ 1069 053a 5D050000 		.4byte	.LASF113
+ 1070 053e 01       		.byte	0x1
+ 1071 053f 0A       		.uleb128 0xa
+ 1072 0540 16070000 		.4byte	.LASF114
+ 1073 0544 02       		.byte	0x2
+ 1074 0545 0A       		.uleb128 0xa
+ 1075 0546 39010000 		.4byte	.LASF115
+ 1076 054a 03       		.byte	0x3
+ 1077 054b 00       		.byte	0
+ 1078 054c 0B       		.uleb128 0xb
+ 1079 054d 1F0F0000 		.4byte	.LASF116
+ 1080 0551 05       		.byte	0x5
+ 1081 0552 1804     		.2byte	0x418
+ 1082 0554 26050000 		.4byte	0x526
+ 1083 0558 0C       		.uleb128 0xc
+ 1084 0559 78       		.byte	0x78
+ 1085 055a 05       		.byte	0x5
+ 1086 055b 0205     		.2byte	0x502
+ 1087 055d 25060000 		.4byte	0x625
+ 1088 0561 0D       		.uleb128 0xd
+ 1089 0562 A8050000 		.4byte	.LASF117
+ 1090 0566 05       		.byte	0x5
+ 1091 0567 0405     		.2byte	0x504
+ 1092 0569 CE000000 		.4byte	0xce
+ 1093 056d 00       		.byte	0
+ 1094 056e 0D       		.uleb128 0xd
+ 1095 056f 4E0D0000 		.4byte	.LASF118
+ 1096 0573 05       		.byte	0x5
+ 1097 0574 0505     		.2byte	0x505
+ 1098 0576 CE000000 		.4byte	0xce
+ 1099 057a 04       		.byte	0x4
+ 1100 057b 0D       		.uleb128 0xd
+ 1101 057c A9000000 		.4byte	.LASF119
+ 1102 0580 05       		.byte	0x5
+ 1103 0581 0605     		.2byte	0x506
+ 1104 0583 CE000000 		.4byte	0xce
+ 1105 0587 08       		.byte	0x8
+ 1106 0588 0D       		.uleb128 0xd
+ 1107 0589 C40C0000 		.4byte	.LASF120
+ 1108 058d 05       		.byte	0x5
+ 1109 058e 0705     		.2byte	0x507
+ 1110 0590 CE000000 		.4byte	0xce
+ 1111 0594 0C       		.byte	0xc
+ 1112 0595 0D       		.uleb128 0xd
+ 1113 0596 38050000 		.4byte	.LASF121
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 22
+
+
+ 1114 059a 05       		.byte	0x5
+ 1115 059b 0805     		.2byte	0x508
+ 1116 059d CE000000 		.4byte	0xce
+ 1117 05a1 10       		.byte	0x10
+ 1118 05a2 0D       		.uleb128 0xd
+ 1119 05a3 2C080000 		.4byte	.LASF122
+ 1120 05a7 05       		.byte	0x5
+ 1121 05a8 0905     		.2byte	0x509
+ 1122 05aa 4C050000 		.4byte	0x54c
+ 1123 05ae 14       		.byte	0x14
+ 1124 05af 0D       		.uleb128 0xd
+ 1125 05b0 33070000 		.4byte	.LASF123
+ 1126 05b4 05       		.byte	0x5
+ 1127 05b5 0A05     		.2byte	0x50a
+ 1128 05b7 CE000000 		.4byte	0xce
+ 1129 05bb 18       		.byte	0x18
+ 1130 05bc 0D       		.uleb128 0xd
+ 1131 05bd 4C090000 		.4byte	.LASF124
+ 1132 05c1 05       		.byte	0x5
+ 1133 05c2 0B05     		.2byte	0x50b
+ 1134 05c4 25060000 		.4byte	0x625
+ 1135 05c8 1C       		.byte	0x1c
+ 1136 05c9 0D       		.uleb128 0xd
+ 1137 05ca 4D0F0000 		.4byte	.LASF125
+ 1138 05ce 05       		.byte	0x5
+ 1139 05cf 0C05     		.2byte	0x50c
+ 1140 05d1 CE000000 		.4byte	0xce
+ 1141 05d5 5C       		.byte	0x5c
+ 1142 05d6 0D       		.uleb128 0xd
+ 1143 05d7 4C020000 		.4byte	.LASF126
+ 1144 05db 05       		.byte	0x5
+ 1145 05dc 0D05     		.2byte	0x50d
+ 1146 05de CE000000 		.4byte	0xce
+ 1147 05e2 60       		.byte	0x60
+ 1148 05e3 0D       		.uleb128 0xd
+ 1149 05e4 F90E0000 		.4byte	.LASF127
+ 1150 05e8 05       		.byte	0x5
+ 1151 05e9 0E05     		.2byte	0x50e
+ 1152 05eb CE000000 		.4byte	0xce
+ 1153 05ef 64       		.byte	0x64
+ 1154 05f0 0D       		.uleb128 0xd
+ 1155 05f1 D90A0000 		.4byte	.LASF128
+ 1156 05f5 05       		.byte	0x5
+ 1157 05f6 0F05     		.2byte	0x50f
+ 1158 05f8 CE000000 		.4byte	0xce
+ 1159 05fc 68       		.byte	0x68
+ 1160 05fd 0D       		.uleb128 0xd
+ 1161 05fe F7070000 		.4byte	.LASF129
+ 1162 0602 05       		.byte	0x5
+ 1163 0603 1005     		.2byte	0x510
+ 1164 0605 CE000000 		.4byte	0xce
+ 1165 0609 6C       		.byte	0x6c
+ 1166 060a 0D       		.uleb128 0xd
+ 1167 060b A00E0000 		.4byte	.LASF130
+ 1168 060f 05       		.byte	0x5
+ 1169 0610 1105     		.2byte	0x511
+ 1170 0612 1F050000 		.4byte	0x51f
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 23
+
+
+ 1171 0616 70       		.byte	0x70
+ 1172 0617 0D       		.uleb128 0xd
+ 1173 0618 D2060000 		.4byte	.LASF131
+ 1174 061c 05       		.byte	0x5
+ 1175 061d 1205     		.2byte	0x512
+ 1176 061f CE000000 		.4byte	0xce
+ 1177 0623 74       		.byte	0x74
+ 1178 0624 00       		.byte	0
+ 1179 0625 0E       		.uleb128 0xe
+ 1180 0626 CE000000 		.4byte	0xce
+ 1181 062a 35060000 		.4byte	0x635
+ 1182 062e 0F       		.uleb128 0xf
+ 1183 062f E7000000 		.4byte	0xe7
+ 1184 0633 0F       		.byte	0xf
+ 1185 0634 00       		.byte	0
+ 1186 0635 0B       		.uleb128 0xb
+ 1187 0636 86050000 		.4byte	.LASF132
+ 1188 063a 05       		.byte	0x5
+ 1189 063b 1305     		.2byte	0x513
+ 1190 063d 58050000 		.4byte	0x558
+ 1191 0641 09       		.uleb128 0x9
+ 1192 0642 01       		.byte	0x1
+ 1193 0643 37000000 		.4byte	0x37
+ 1194 0647 06       		.byte	0x6
+ 1195 0648 2402     		.2byte	0x224
+ 1196 064a 5B060000 		.4byte	0x65b
+ 1197 064e 0A       		.uleb128 0xa
+ 1198 064f EC010000 		.4byte	.LASF133
+ 1199 0653 00       		.byte	0
+ 1200 0654 0A       		.uleb128 0xa
+ 1201 0655 74020000 		.4byte	.LASF134
+ 1202 0659 01       		.byte	0x1
+ 1203 065a 00       		.byte	0
+ 1204 065b 0B       		.uleb128 0xb
+ 1205 065c 910D0000 		.4byte	.LASF135
+ 1206 0660 06       		.byte	0x6
+ 1207 0661 2702     		.2byte	0x227
+ 1208 0663 41060000 		.4byte	0x641
+ 1209 0667 0B       		.uleb128 0xb
+ 1210 0668 FE000000 		.4byte	.LASF136
+ 1211 066c 06       		.byte	0x6
+ 1212 066d 3902     		.2byte	0x239
+ 1213 066f 73060000 		.4byte	0x673
+ 1214 0673 10       		.uleb128 0x10
+ 1215 0674 04       		.byte	0x4
+ 1216 0675 79060000 		.4byte	0x679
+ 1217 0679 11       		.uleb128 0x11
+ 1218 067a 84060000 		.4byte	0x684
+ 1219 067e 12       		.uleb128 0x12
+ 1220 067f CE000000 		.4byte	0xce
+ 1221 0683 00       		.byte	0
+ 1222 0684 0B       		.uleb128 0xb
+ 1223 0685 83020000 		.4byte	.LASF137
+ 1224 0689 06       		.byte	0x6
+ 1225 068a 4402     		.2byte	0x244
+ 1226 068c 90060000 		.4byte	0x690
+ 1227 0690 10       		.uleb128 0x10
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 24
+
+
+ 1228 0691 04       		.byte	0x4
+ 1229 0692 96060000 		.4byte	0x696
+ 1230 0696 13       		.uleb128 0x13
+ 1231 0697 5B060000 		.4byte	0x65b
+ 1232 069b A5060000 		.4byte	0x6a5
+ 1233 069f 12       		.uleb128 0x12
+ 1234 06a0 CE000000 		.4byte	0xce
+ 1235 06a4 00       		.byte	0
+ 1236 06a5 14       		.uleb128 0x14
+ 1237 06a6 70030000 		.4byte	.LASF161
+ 1238 06aa 4C       		.byte	0x4c
+ 1239 06ab 06       		.byte	0x6
+ 1240 06ac C302     		.2byte	0x2c3
+ 1241 06ae C4070000 		.4byte	0x7c4
+ 1242 06b2 0D       		.uleb128 0xd
+ 1243 06b3 5A060000 		.4byte	.LASF138
+ 1244 06b7 06       		.byte	0x6
+ 1245 06b8 C602     		.2byte	0x2c6
+ 1246 06ba 1F050000 		.4byte	0x51f
+ 1247 06be 00       		.byte	0
+ 1248 06bf 0D       		.uleb128 0xd
+ 1249 06c0 AF080000 		.4byte	.LASF139
+ 1250 06c4 06       		.byte	0x6
+ 1251 06c5 C702     		.2byte	0x2c7
+ 1252 06c7 1F050000 		.4byte	0x51f
+ 1253 06cb 01       		.byte	0x1
+ 1254 06cc 0D       		.uleb128 0xd
+ 1255 06cd C40D0000 		.4byte	.LASF140
+ 1256 06d1 06       		.byte	0x6
+ 1257 06d2 C902     		.2byte	0x2c9
+ 1258 06d4 EE000000 		.4byte	0xee
+ 1259 06d8 04       		.byte	0x4
+ 1260 06d9 0D       		.uleb128 0xd
+ 1261 06da 5D000000 		.4byte	.LASF141
+ 1262 06de 06       		.byte	0x6
+ 1263 06df CB02     		.2byte	0x2cb
+ 1264 06e1 EE000000 		.4byte	0xee
+ 1265 06e5 08       		.byte	0x8
+ 1266 06e6 0D       		.uleb128 0xd
+ 1267 06e7 B0090000 		.4byte	.LASF142
+ 1268 06eb 06       		.byte	0x6
+ 1269 06ec CC02     		.2byte	0x2cc
+ 1270 06ee 1F050000 		.4byte	0x51f
+ 1271 06f2 0C       		.byte	0xc
+ 1272 06f3 0D       		.uleb128 0xd
+ 1273 06f4 D9080000 		.4byte	.LASF143
+ 1274 06f8 06       		.byte	0x6
+ 1275 06f9 CD02     		.2byte	0x2cd
+ 1276 06fb 1F050000 		.4byte	0x51f
+ 1277 06ff 0D       		.byte	0xd
+ 1278 0700 0D       		.uleb128 0xd
+ 1279 0701 770A0000 		.4byte	.LASF144
+ 1280 0705 06       		.byte	0x6
+ 1281 0706 CF02     		.2byte	0x2cf
+ 1282 0708 C4070000 		.4byte	0x7c4
+ 1283 070c 10       		.byte	0x10
+ 1284 070d 0D       		.uleb128 0xd
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 25
+
+
+ 1285 070e 59070000 		.4byte	.LASF145
+ 1286 0712 06       		.byte	0x6
+ 1287 0713 D002     		.2byte	0x2d0
+ 1288 0715 CE000000 		.4byte	0xce
+ 1289 0719 14       		.byte	0x14
+ 1290 071a 0D       		.uleb128 0xd
+ 1291 071b 1C010000 		.4byte	.LASF146
+ 1292 071f 06       		.byte	0x6
+ 1293 0720 D102     		.2byte	0x2d1
+ 1294 0722 EE000000 		.4byte	0xee
+ 1295 0726 18       		.byte	0x18
+ 1296 0727 0D       		.uleb128 0xd
+ 1297 0728 E9060000 		.4byte	.LASF147
+ 1298 072c 06       		.byte	0x6
+ 1299 072d D202     		.2byte	0x2d2
+ 1300 072f EE000000 		.4byte	0xee
+ 1301 0733 1C       		.byte	0x1c
+ 1302 0734 0D       		.uleb128 0xd
+ 1303 0735 E5000000 		.4byte	.LASF148
+ 1304 0739 06       		.byte	0x6
+ 1305 073a D402     		.2byte	0x2d4
+ 1306 073c EE000000 		.4byte	0xee
+ 1307 0740 20       		.byte	0x20
+ 1308 0741 0D       		.uleb128 0xd
+ 1309 0742 76050000 		.4byte	.LASF149
+ 1310 0746 06       		.byte	0x6
+ 1311 0747 D502     		.2byte	0x2d5
+ 1312 0749 CA070000 		.4byte	0x7ca
+ 1313 074d 24       		.byte	0x24
+ 1314 074e 0D       		.uleb128 0xd
+ 1315 074f F9030000 		.4byte	.LASF150
+ 1316 0753 06       		.byte	0x6
+ 1317 0754 D702     		.2byte	0x2d7
+ 1318 0756 C4070000 		.4byte	0x7c4
+ 1319 075a 28       		.byte	0x28
+ 1320 075b 0D       		.uleb128 0xd
+ 1321 075c 4B050000 		.4byte	.LASF151
+ 1322 0760 06       		.byte	0x6
+ 1323 0761 D802     		.2byte	0x2d8
+ 1324 0763 CE000000 		.4byte	0xce
+ 1325 0767 2C       		.byte	0x2c
+ 1326 0768 0D       		.uleb128 0xd
+ 1327 0769 1B040000 		.4byte	.LASF152
+ 1328 076d 06       		.byte	0x6
+ 1329 076e D902     		.2byte	0x2d9
+ 1330 0770 EE000000 		.4byte	0xee
+ 1331 0774 30       		.byte	0x30
+ 1332 0775 0D       		.uleb128 0xd
+ 1333 0776 B3070000 		.4byte	.LASF153
+ 1334 077a 06       		.byte	0x6
+ 1335 077b DA02     		.2byte	0x2da
+ 1336 077d EE000000 		.4byte	0xee
+ 1337 0781 34       		.byte	0x34
+ 1338 0782 0D       		.uleb128 0xd
+ 1339 0783 AD010000 		.4byte	.LASF154
+ 1340 0787 06       		.byte	0x6
+ 1341 0788 DC02     		.2byte	0x2dc
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 26
+
+
+ 1342 078a C4070000 		.4byte	0x7c4
+ 1343 078e 38       		.byte	0x38
+ 1344 078f 0D       		.uleb128 0xd
+ 1345 0790 FF090000 		.4byte	.LASF155
+ 1346 0794 06       		.byte	0x6
+ 1347 0795 DD02     		.2byte	0x2dd
+ 1348 0797 CE000000 		.4byte	0xce
+ 1349 079b 3C       		.byte	0x3c
+ 1350 079c 0D       		.uleb128 0xd
+ 1351 079d 91090000 		.4byte	.LASF156
+ 1352 07a1 06       		.byte	0x6
+ 1353 07a2 DE02     		.2byte	0x2de
+ 1354 07a4 EE000000 		.4byte	0xee
+ 1355 07a8 40       		.byte	0x40
+ 1356 07a9 0D       		.uleb128 0xd
+ 1357 07aa 26060000 		.4byte	.LASF157
+ 1358 07ae 06       		.byte	0x6
+ 1359 07af E402     		.2byte	0x2e4
+ 1360 07b1 67060000 		.4byte	0x667
+ 1361 07b5 44       		.byte	0x44
+ 1362 07b6 0D       		.uleb128 0xd
+ 1363 07b7 E5010000 		.4byte	.LASF158
+ 1364 07bb 06       		.byte	0x6
+ 1365 07bc EB02     		.2byte	0x2eb
+ 1366 07be 84060000 		.4byte	0x684
+ 1367 07c2 48       		.byte	0x48
+ 1368 07c3 00       		.byte	0
+ 1369 07c4 10       		.uleb128 0x10
+ 1370 07c5 04       		.byte	0x4
+ 1371 07c6 A2000000 		.4byte	0xa2
+ 1372 07ca 05       		.uleb128 0x5
+ 1373 07cb 1F050000 		.4byte	0x51f
+ 1374 07cf 0B       		.uleb128 0xb
+ 1375 07d0 CC0E0000 		.4byte	.LASF159
+ 1376 07d4 06       		.byte	0x6
+ 1377 07d5 EE02     		.2byte	0x2ee
+ 1378 07d7 A5060000 		.4byte	0x6a5
+ 1379 07db 0B       		.uleb128 0xb
+ 1380 07dc 00000000 		.4byte	.LASF160
+ 1381 07e0 07       		.byte	0x7
+ 1382 07e1 F201     		.2byte	0x1f2
+ 1383 07e3 73060000 		.4byte	0x673
+ 1384 07e7 14       		.uleb128 0x14
+ 1385 07e8 8D0C0000 		.4byte	.LASF162
+ 1386 07ec 24       		.byte	0x24
+ 1387 07ed 07       		.byte	0x7
+ 1388 07ee 7402     		.2byte	0x274
+ 1389 07f0 6A080000 		.4byte	0x86a
+ 1390 07f4 0D       		.uleb128 0xd
+ 1391 07f5 A3070000 		.4byte	.LASF163
+ 1392 07f9 07       		.byte	0x7
+ 1393 07fa 7702     		.2byte	0x277
+ 1394 07fc EE000000 		.4byte	0xee
+ 1395 0800 00       		.byte	0
+ 1396 0801 0D       		.uleb128 0xd
+ 1397 0802 E3050000 		.4byte	.LASF164
+ 1398 0806 07       		.byte	0x7
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 27
+
+
+ 1399 0807 7902     		.2byte	0x279
+ 1400 0809 1D050000 		.4byte	0x51d
+ 1401 080d 04       		.byte	0x4
+ 1402 080e 0D       		.uleb128 0xd
+ 1403 080f 660F0000 		.4byte	.LASF165
+ 1404 0813 07       		.byte	0x7
+ 1405 0814 7A02     		.2byte	0x27a
+ 1406 0816 CE000000 		.4byte	0xce
+ 1407 081a 08       		.byte	0x8
+ 1408 081b 0D       		.uleb128 0xd
+ 1409 081c 79070000 		.4byte	.LASF166
+ 1410 0820 07       		.byte	0x7
+ 1411 0821 7B02     		.2byte	0x27b
+ 1412 0823 EE000000 		.4byte	0xee
+ 1413 0827 0C       		.byte	0xc
+ 1414 0828 0D       		.uleb128 0xd
+ 1415 0829 C7090000 		.4byte	.LASF167
+ 1416 082d 07       		.byte	0x7
+ 1417 082e 7D02     		.2byte	0x27d
+ 1418 0830 1D050000 		.4byte	0x51d
+ 1419 0834 10       		.byte	0x10
+ 1420 0835 0D       		.uleb128 0xd
+ 1421 0836 57090000 		.4byte	.LASF168
+ 1422 083a 07       		.byte	0x7
+ 1423 083b 7E02     		.2byte	0x27e
+ 1424 083d CE000000 		.4byte	0xce
+ 1425 0841 14       		.byte	0x14
+ 1426 0842 0D       		.uleb128 0xd
+ 1427 0843 6A010000 		.4byte	.LASF169
+ 1428 0847 07       		.byte	0x7
+ 1429 0848 7F02     		.2byte	0x27f
+ 1430 084a EE000000 		.4byte	0xee
+ 1431 084e 18       		.byte	0x18
+ 1432 084f 0D       		.uleb128 0xd
+ 1433 0850 26060000 		.4byte	.LASF157
+ 1434 0854 07       		.byte	0x7
+ 1435 0855 8502     		.2byte	0x285
+ 1436 0857 DB070000 		.4byte	0x7db
+ 1437 085b 1C       		.byte	0x1c
+ 1438 085c 0D       		.uleb128 0xd
+ 1439 085d 82070000 		.4byte	.LASF170
+ 1440 0861 07       		.byte	0x7
+ 1441 0862 8802     		.2byte	0x288
+ 1442 0864 CE000000 		.4byte	0xce
+ 1443 0868 20       		.byte	0x20
+ 1444 0869 00       		.byte	0
+ 1445 086a 0B       		.uleb128 0xb
+ 1446 086b 09090000 		.4byte	.LASF171
+ 1447 086f 07       		.byte	0x7
+ 1448 0870 8B02     		.2byte	0x28b
+ 1449 0872 E7070000 		.4byte	0x7e7
+ 1450 0876 0B       		.uleb128 0xb
+ 1451 0877 0D080000 		.4byte	.LASF172
+ 1452 087b 08       		.byte	0x8
+ 1453 087c D901     		.2byte	0x1d9
+ 1454 087e 73060000 		.4byte	0x673
+ 1455 0882 14       		.uleb128 0x14
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 28
+
+
+ 1456 0883 9C040000 		.4byte	.LASF173
+ 1457 0887 38       		.byte	0x38
+ 1458 0888 08       		.byte	0x8
+ 1459 0889 7502     		.2byte	0x275
+ 1460 088b 46090000 		.4byte	0x946
+ 1461 088f 0D       		.uleb128 0xd
+ 1462 0890 79000000 		.4byte	.LASF174
+ 1463 0894 08       		.byte	0x8
+ 1464 0895 7802     		.2byte	0x278
+ 1465 0897 EE000000 		.4byte	0xee
+ 1466 089b 00       		.byte	0
+ 1467 089c 0D       		.uleb128 0xd
+ 1468 089d DA050000 		.4byte	.LASF175
+ 1469 08a1 08       		.byte	0x8
+ 1470 08a2 7902     		.2byte	0x279
+ 1471 08a4 EE000000 		.4byte	0xee
+ 1472 08a8 04       		.byte	0x4
+ 1473 08a9 0D       		.uleb128 0xd
+ 1474 08aa 240A0000 		.4byte	.LASF176
+ 1475 08ae 08       		.byte	0x8
+ 1476 08af 7B02     		.2byte	0x27b
+ 1477 08b1 1D050000 		.4byte	0x51d
+ 1478 08b5 08       		.byte	0x8
+ 1479 08b6 0D       		.uleb128 0xd
+ 1480 08b7 05020000 		.4byte	.LASF177
+ 1481 08bb 08       		.byte	0x8
+ 1482 08bc 7C02     		.2byte	0x27c
+ 1483 08be CE000000 		.4byte	0xce
+ 1484 08c2 0C       		.byte	0xc
+ 1485 08c3 0D       		.uleb128 0xd
+ 1486 08c4 22090000 		.4byte	.LASF178
+ 1487 08c8 08       		.byte	0x8
+ 1488 08c9 7D02     		.2byte	0x27d
+ 1489 08cb EE000000 		.4byte	0xee
+ 1490 08cf 10       		.byte	0x10
+ 1491 08d0 0D       		.uleb128 0xd
+ 1492 08d1 3A070000 		.4byte	.LASF179
+ 1493 08d5 08       		.byte	0x8
+ 1494 08d6 7E02     		.2byte	0x27e
+ 1495 08d8 EE000000 		.4byte	0xee
+ 1496 08dc 14       		.byte	0x14
+ 1497 08dd 0D       		.uleb128 0xd
+ 1498 08de E3050000 		.4byte	.LASF164
+ 1499 08e2 08       		.byte	0x8
+ 1500 08e3 8002     		.2byte	0x280
+ 1501 08e5 1D050000 		.4byte	0x51d
+ 1502 08e9 18       		.byte	0x18
+ 1503 08ea 0D       		.uleb128 0xd
+ 1504 08eb 660F0000 		.4byte	.LASF165
+ 1505 08ef 08       		.byte	0x8
+ 1506 08f0 8102     		.2byte	0x281
+ 1507 08f2 CE000000 		.4byte	0xce
+ 1508 08f6 1C       		.byte	0x1c
+ 1509 08f7 0D       		.uleb128 0xd
+ 1510 08f8 79070000 		.4byte	.LASF166
+ 1511 08fc 08       		.byte	0x8
+ 1512 08fd 8202     		.2byte	0x282
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 29
+
+
+ 1513 08ff EE000000 		.4byte	0xee
+ 1514 0903 20       		.byte	0x20
+ 1515 0904 0D       		.uleb128 0xd
+ 1516 0905 C7090000 		.4byte	.LASF167
+ 1517 0909 08       		.byte	0x8
+ 1518 090a 8402     		.2byte	0x284
+ 1519 090c 1D050000 		.4byte	0x51d
+ 1520 0910 24       		.byte	0x24
+ 1521 0911 0D       		.uleb128 0xd
+ 1522 0912 57090000 		.4byte	.LASF168
+ 1523 0916 08       		.byte	0x8
+ 1524 0917 8502     		.2byte	0x285
+ 1525 0919 CE000000 		.4byte	0xce
+ 1526 091d 28       		.byte	0x28
+ 1527 091e 0D       		.uleb128 0xd
+ 1528 091f 210C0000 		.4byte	.LASF180
+ 1529 0923 08       		.byte	0x8
+ 1530 0924 8602     		.2byte	0x286
+ 1531 0926 EE000000 		.4byte	0xee
+ 1532 092a 2C       		.byte	0x2c
+ 1533 092b 0D       		.uleb128 0xd
+ 1534 092c 26060000 		.4byte	.LASF157
+ 1535 0930 08       		.byte	0x8
+ 1536 0931 8B02     		.2byte	0x28b
+ 1537 0933 76080000 		.4byte	0x876
+ 1538 0937 30       		.byte	0x30
+ 1539 0938 0D       		.uleb128 0xd
+ 1540 0939 82070000 		.4byte	.LASF170
+ 1541 093d 08       		.byte	0x8
+ 1542 093e 8E02     		.2byte	0x28e
+ 1543 0940 CE000000 		.4byte	0xce
+ 1544 0944 34       		.byte	0x34
+ 1545 0945 00       		.byte	0
+ 1546 0946 0B       		.uleb128 0xb
+ 1547 0947 5D040000 		.4byte	.LASF181
+ 1548 094b 08       		.byte	0x8
+ 1549 094c 9102     		.2byte	0x291
+ 1550 094e 82080000 		.4byte	0x882
+ 1551 0952 15       		.uleb128 0x15
+ 1552 0953 3E0E0000 		.4byte	.LASF182
+ 1553 0957 4C       		.byte	0x4c
+ 1554 0958 09       		.byte	0x9
+ 1555 0959 2F       		.byte	0x2f
+ 1556 095a 430A0000 		.4byte	0xa43
+ 1557 095e 07       		.uleb128 0x7
+ 1558 095f 1E0E0000 		.4byte	.LASF183
+ 1559 0963 09       		.byte	0x9
+ 1560 0964 31       		.byte	0x31
+ 1561 0965 CE000000 		.4byte	0xce
+ 1562 0969 00       		.byte	0
+ 1563 096a 07       		.uleb128 0x7
+ 1564 096b 6A070000 		.4byte	.LASF184
+ 1565 096f 09       		.byte	0x9
+ 1566 0970 33       		.byte	0x33
+ 1567 0971 CE000000 		.4byte	0xce
+ 1568 0975 04       		.byte	0x4
+ 1569 0976 07       		.uleb128 0x7
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 30
+
+
+ 1570 0977 5D0A0000 		.4byte	.LASF185
+ 1571 097b 09       		.byte	0x9
+ 1572 097c 34       		.byte	0x34
+ 1573 097d CE000000 		.4byte	0xce
+ 1574 0981 08       		.byte	0x8
+ 1575 0982 07       		.uleb128 0x7
+ 1576 0983 EB0B0000 		.4byte	.LASF186
+ 1577 0987 09       		.byte	0x9
+ 1578 0988 35       		.byte	0x35
+ 1579 0989 CE000000 		.4byte	0xce
+ 1580 098d 0C       		.byte	0xc
+ 1581 098e 07       		.uleb128 0x7
+ 1582 098f 150B0000 		.4byte	.LASF187
+ 1583 0993 09       		.byte	0x9
+ 1584 0994 37       		.byte	0x37
+ 1585 0995 CE000000 		.4byte	0xce
+ 1586 0999 10       		.byte	0x10
+ 1587 099a 07       		.uleb128 0x7
+ 1588 099b 9F020000 		.4byte	.LASF188
+ 1589 099f 09       		.byte	0x9
+ 1590 09a0 38       		.byte	0x38
+ 1591 09a1 CE000000 		.4byte	0xce
+ 1592 09a5 14       		.byte	0x14
+ 1593 09a6 07       		.uleb128 0x7
+ 1594 09a7 A8020000 		.4byte	.LASF189
+ 1595 09ab 09       		.byte	0x9
+ 1596 09ac 39       		.byte	0x39
+ 1597 09ad CE000000 		.4byte	0xce
+ 1598 09b1 18       		.byte	0x18
+ 1599 09b2 07       		.uleb128 0x7
+ 1600 09b3 760B0000 		.4byte	.LASF190
+ 1601 09b7 09       		.byte	0x9
+ 1602 09b8 3A       		.byte	0x3a
+ 1603 09b9 1F050000 		.4byte	0x51f
+ 1604 09bd 1C       		.byte	0x1c
+ 1605 09be 07       		.uleb128 0x7
+ 1606 09bf 650B0000 		.4byte	.LASF191
+ 1607 09c3 09       		.byte	0x9
+ 1608 09c4 3C       		.byte	0x3c
+ 1609 09c5 CE000000 		.4byte	0xce
+ 1610 09c9 20       		.byte	0x20
+ 1611 09ca 07       		.uleb128 0x7
+ 1612 09cb BC050000 		.4byte	.LASF192
+ 1613 09cf 09       		.byte	0x9
+ 1614 09d0 3D       		.byte	0x3d
+ 1615 09d1 CE000000 		.4byte	0xce
+ 1616 09d5 24       		.byte	0x24
+ 1617 09d6 07       		.uleb128 0x7
+ 1618 09d7 09070000 		.4byte	.LASF193
+ 1619 09db 09       		.byte	0x9
+ 1620 09dc 3F       		.byte	0x3f
+ 1621 09dd CE000000 		.4byte	0xce
+ 1622 09e1 28       		.byte	0x28
+ 1623 09e2 07       		.uleb128 0x7
+ 1624 09e3 3C090000 		.4byte	.LASF194
+ 1625 09e7 09       		.byte	0x9
+ 1626 09e8 40       		.byte	0x40
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 31
+
+
+ 1627 09e9 CE000000 		.4byte	0xce
+ 1628 09ed 2C       		.byte	0x2c
+ 1629 09ee 07       		.uleb128 0x7
+ 1630 09ef B4040000 		.4byte	.LASF195
+ 1631 09f3 09       		.byte	0x9
+ 1632 09f4 42       		.byte	0x42
+ 1633 09f5 CE000000 		.4byte	0xce
+ 1634 09f9 30       		.byte	0x30
+ 1635 09fa 07       		.uleb128 0x7
+ 1636 09fb AD050000 		.4byte	.LASF196
+ 1637 09ff 09       		.byte	0x9
+ 1638 0a00 43       		.byte	0x43
+ 1639 0a01 CE000000 		.4byte	0xce
+ 1640 0a05 34       		.byte	0x34
+ 1641 0a06 07       		.uleb128 0x7
+ 1642 0a07 73010000 		.4byte	.LASF197
+ 1643 0a0b 09       		.byte	0x9
+ 1644 0a0c 45       		.byte	0x45
+ 1645 0a0d CE000000 		.4byte	0xce
+ 1646 0a11 38       		.byte	0x38
+ 1647 0a12 07       		.uleb128 0x7
+ 1648 0a13 1E000000 		.4byte	.LASF198
+ 1649 0a17 09       		.byte	0x9
+ 1650 0a18 46       		.byte	0x46
+ 1651 0a19 CE000000 		.4byte	0xce
+ 1652 0a1d 3C       		.byte	0x3c
+ 1653 0a1e 07       		.uleb128 0x7
+ 1654 0a1f FB010000 		.4byte	.LASF199
+ 1655 0a23 09       		.byte	0x9
+ 1656 0a24 48       		.byte	0x48
+ 1657 0a25 CE000000 		.4byte	0xce
+ 1658 0a29 40       		.byte	0x40
+ 1659 0a2a 07       		.uleb128 0x7
+ 1660 0a2b A70B0000 		.4byte	.LASF200
+ 1661 0a2f 09       		.byte	0x9
+ 1662 0a30 49       		.byte	0x49
+ 1663 0a31 CE000000 		.4byte	0xce
+ 1664 0a35 44       		.byte	0x44
+ 1665 0a36 07       		.uleb128 0x7
+ 1666 0a37 860D0000 		.4byte	.LASF201
+ 1667 0a3b 09       		.byte	0x9
+ 1668 0a3c 4B       		.byte	0x4b
+ 1669 0a3d CE000000 		.4byte	0xce
+ 1670 0a41 48       		.byte	0x48
+ 1671 0a42 00       		.byte	0
+ 1672 0a43 03       		.uleb128 0x3
+ 1673 0a44 AB0A0000 		.4byte	.LASF202
+ 1674 0a48 09       		.byte	0x9
+ 1675 0a49 4C       		.byte	0x4c
+ 1676 0a4a 52090000 		.4byte	0x952
+ 1677 0a4e 15       		.uleb128 0x15
+ 1678 0a4f 070F0000 		.4byte	.LASF203
+ 1679 0a53 64       		.byte	0x64
+ 1680 0a54 0A       		.byte	0xa
+ 1681 0a55 2F       		.byte	0x2f
+ 1682 0a56 870B0000 		.4byte	0xb87
+ 1683 0a5a 07       		.uleb128 0x7
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 32
+
+
+ 1684 0a5b 13020000 		.4byte	.LASF204
+ 1685 0a5f 0A       		.byte	0xa
+ 1686 0a60 31       		.byte	0x31
+ 1687 0a61 CE000000 		.4byte	0xce
+ 1688 0a65 00       		.byte	0
+ 1689 0a66 07       		.uleb128 0x7
+ 1690 0a67 6A070000 		.4byte	.LASF184
+ 1691 0a6b 0A       		.byte	0xa
+ 1692 0a6c 33       		.byte	0x33
+ 1693 0a6d CE000000 		.4byte	0xce
+ 1694 0a71 04       		.byte	0x4
+ 1695 0a72 07       		.uleb128 0x7
+ 1696 0a73 6D060000 		.4byte	.LASF205
+ 1697 0a77 0A       		.byte	0xa
+ 1698 0a78 34       		.byte	0x34
+ 1699 0a79 CE000000 		.4byte	0xce
+ 1700 0a7d 08       		.byte	0x8
+ 1701 0a7e 07       		.uleb128 0x7
+ 1702 0a7f 7A080000 		.4byte	.LASF206
+ 1703 0a83 0A       		.byte	0xa
+ 1704 0a84 35       		.byte	0x35
+ 1705 0a85 CE000000 		.4byte	0xce
+ 1706 0a89 0C       		.byte	0xc
+ 1707 0a8a 07       		.uleb128 0x7
+ 1708 0a8b 5D0A0000 		.4byte	.LASF185
+ 1709 0a8f 0A       		.byte	0xa
+ 1710 0a90 36       		.byte	0x36
+ 1711 0a91 CE000000 		.4byte	0xce
+ 1712 0a95 10       		.byte	0x10
+ 1713 0a96 07       		.uleb128 0x7
+ 1714 0a97 A7080000 		.4byte	.LASF207
+ 1715 0a9b 0A       		.byte	0xa
+ 1716 0a9c 37       		.byte	0x37
+ 1717 0a9d CE000000 		.4byte	0xce
+ 1718 0aa1 14       		.byte	0x14
+ 1719 0aa2 07       		.uleb128 0x7
+ 1720 0aa3 30050000 		.4byte	.LASF208
+ 1721 0aa7 0A       		.byte	0xa
+ 1722 0aa8 38       		.byte	0x38
+ 1723 0aa9 CE000000 		.4byte	0xce
+ 1724 0aad 18       		.byte	0x18
+ 1725 0aae 07       		.uleb128 0x7
+ 1726 0aaf 69080000 		.4byte	.LASF209
+ 1727 0ab3 0A       		.byte	0xa
+ 1728 0ab4 39       		.byte	0x39
+ 1729 0ab5 1F050000 		.4byte	0x51f
+ 1730 0ab9 1C       		.byte	0x1c
+ 1731 0aba 07       		.uleb128 0x7
+ 1732 0abb 9F020000 		.4byte	.LASF188
+ 1733 0abf 0A       		.byte	0xa
+ 1734 0ac0 3A       		.byte	0x3a
+ 1735 0ac1 CE000000 		.4byte	0xce
+ 1736 0ac5 20       		.byte	0x20
+ 1737 0ac6 07       		.uleb128 0x7
+ 1738 0ac7 A8020000 		.4byte	.LASF189
+ 1739 0acb 0A       		.byte	0xa
+ 1740 0acc 3B       		.byte	0x3b
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 33
+
+
+ 1741 0acd CE000000 		.4byte	0xce
+ 1742 0ad1 24       		.byte	0x24
+ 1743 0ad2 07       		.uleb128 0x7
+ 1744 0ad3 760B0000 		.4byte	.LASF190
+ 1745 0ad7 0A       		.byte	0xa
+ 1746 0ad8 3C       		.byte	0x3c
+ 1747 0ad9 1F050000 		.4byte	0x51f
+ 1748 0add 28       		.byte	0x28
+ 1749 0ade 07       		.uleb128 0x7
+ 1750 0adf 650B0000 		.4byte	.LASF191
+ 1751 0ae3 0A       		.byte	0xa
+ 1752 0ae4 3E       		.byte	0x3e
+ 1753 0ae5 CE000000 		.4byte	0xce
+ 1754 0ae9 2C       		.byte	0x2c
+ 1755 0aea 07       		.uleb128 0x7
+ 1756 0aeb F2090000 		.4byte	.LASF210
+ 1757 0aef 0A       		.byte	0xa
+ 1758 0af0 3F       		.byte	0x3f
+ 1759 0af1 CE000000 		.4byte	0xce
+ 1760 0af5 30       		.byte	0x30
+ 1761 0af6 07       		.uleb128 0x7
+ 1762 0af7 9A050000 		.4byte	.LASF211
+ 1763 0afb 0A       		.byte	0xa
+ 1764 0afc 40       		.byte	0x40
+ 1765 0afd CE000000 		.4byte	0xce
+ 1766 0b01 34       		.byte	0x34
+ 1767 0b02 07       		.uleb128 0x7
+ 1768 0b03 5C0B0000 		.4byte	.LASF212
+ 1769 0b07 0A       		.byte	0xa
+ 1770 0b08 41       		.byte	0x41
+ 1771 0b09 CE000000 		.4byte	0xce
+ 1772 0b0d 38       		.byte	0x38
+ 1773 0b0e 07       		.uleb128 0x7
+ 1774 0b0f 89080000 		.4byte	.LASF213
+ 1775 0b13 0A       		.byte	0xa
+ 1776 0b14 42       		.byte	0x42
+ 1777 0b15 CE000000 		.4byte	0xce
+ 1778 0b19 3C       		.byte	0x3c
+ 1779 0b1a 07       		.uleb128 0x7
+ 1780 0b1b 50060000 		.4byte	.LASF214
+ 1781 0b1f 0A       		.byte	0xa
+ 1782 0b20 44       		.byte	0x44
+ 1783 0b21 CE000000 		.4byte	0xce
+ 1784 0b25 40       		.byte	0x40
+ 1785 0b26 07       		.uleb128 0x7
+ 1786 0b27 3C090000 		.4byte	.LASF194
+ 1787 0b2b 0A       		.byte	0xa
+ 1788 0b2c 45       		.byte	0x45
+ 1789 0b2d CE000000 		.4byte	0xce
+ 1790 0b31 44       		.byte	0x44
+ 1791 0b32 07       		.uleb128 0x7
+ 1792 0b33 B4040000 		.4byte	.LASF195
+ 1793 0b37 0A       		.byte	0xa
+ 1794 0b38 47       		.byte	0x47
+ 1795 0b39 CE000000 		.4byte	0xce
+ 1796 0b3d 48       		.byte	0x48
+ 1797 0b3e 07       		.uleb128 0x7
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 34
+
+
+ 1798 0b3f AD050000 		.4byte	.LASF196
+ 1799 0b43 0A       		.byte	0xa
+ 1800 0b44 48       		.byte	0x48
+ 1801 0b45 CE000000 		.4byte	0xce
+ 1802 0b49 4C       		.byte	0x4c
+ 1803 0b4a 07       		.uleb128 0x7
+ 1804 0b4b 73010000 		.4byte	.LASF197
+ 1805 0b4f 0A       		.byte	0xa
+ 1806 0b50 4A       		.byte	0x4a
+ 1807 0b51 CE000000 		.4byte	0xce
+ 1808 0b55 50       		.byte	0x50
+ 1809 0b56 07       		.uleb128 0x7
+ 1810 0b57 D10C0000 		.4byte	.LASF215
+ 1811 0b5b 0A       		.byte	0xa
+ 1812 0b5c 4B       		.byte	0x4b
+ 1813 0b5d CE000000 		.4byte	0xce
+ 1814 0b61 54       		.byte	0x54
+ 1815 0b62 07       		.uleb128 0x7
+ 1816 0b63 A40C0000 		.4byte	.LASF216
+ 1817 0b67 0A       		.byte	0xa
+ 1818 0b68 4D       		.byte	0x4d
+ 1819 0b69 CE000000 		.4byte	0xce
+ 1820 0b6d 58       		.byte	0x58
+ 1821 0b6e 07       		.uleb128 0x7
+ 1822 0b6f A70B0000 		.4byte	.LASF200
+ 1823 0b73 0A       		.byte	0xa
+ 1824 0b74 4E       		.byte	0x4e
+ 1825 0b75 CE000000 		.4byte	0xce
+ 1826 0b79 5C       		.byte	0x5c
+ 1827 0b7a 07       		.uleb128 0x7
+ 1828 0b7b 860D0000 		.4byte	.LASF201
+ 1829 0b7f 0A       		.byte	0xa
+ 1830 0b80 50       		.byte	0x50
+ 1831 0b81 CE000000 		.4byte	0xce
+ 1832 0b85 60       		.byte	0x60
+ 1833 0b86 00       		.byte	0
+ 1834 0b87 03       		.uleb128 0x3
+ 1835 0b88 430A0000 		.4byte	.LASF217
+ 1836 0b8c 0A       		.byte	0xa
+ 1837 0b8d 51       		.byte	0x51
+ 1838 0b8e 4E0A0000 		.4byte	0xa4e
+ 1839 0b92 06       		.uleb128 0x6
+ 1840 0b93 14       		.byte	0x14
+ 1841 0b94 0B       		.byte	0xb
+ 1842 0b95 3B       		.byte	0x3b
+ 1843 0b96 D70B0000 		.4byte	0xbd7
+ 1844 0b9a 07       		.uleb128 0x7
+ 1845 0b9b A1010000 		.4byte	.LASF218
+ 1846 0b9f 0B       		.byte	0xb
+ 1847 0ba0 3D       		.byte	0x3d
+ 1848 0ba1 CE000000 		.4byte	0xce
+ 1849 0ba5 00       		.byte	0
+ 1850 0ba6 07       		.uleb128 0x7
+ 1851 0ba7 DB040000 		.4byte	.LASF219
+ 1852 0bab 0B       		.byte	0xb
+ 1853 0bac 3E       		.byte	0x3e
+ 1854 0bad CE000000 		.4byte	0xce
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 35
+
+
+ 1855 0bb1 04       		.byte	0x4
+ 1856 0bb2 07       		.uleb128 0x7
+ 1857 0bb3 D9010000 		.4byte	.LASF220
+ 1858 0bb7 0B       		.byte	0xb
+ 1859 0bb8 3F       		.byte	0x3f
+ 1860 0bb9 D70B0000 		.4byte	0xbd7
+ 1861 0bbd 08       		.byte	0x8
+ 1862 0bbe 07       		.uleb128 0x7
+ 1863 0bbf 560C0000 		.4byte	.LASF221
+ 1864 0bc3 0B       		.byte	0xb
+ 1865 0bc4 40       		.byte	0x40
+ 1866 0bc5 CE000000 		.4byte	0xce
+ 1867 0bc9 0C       		.byte	0xc
+ 1868 0bca 07       		.uleb128 0x7
+ 1869 0bcb B90D0000 		.4byte	.LASF222
+ 1870 0bcf 0B       		.byte	0xb
+ 1871 0bd0 45       		.byte	0x45
+ 1872 0bd1 CE000000 		.4byte	0xce
+ 1873 0bd5 10       		.byte	0x10
+ 1874 0bd6 00       		.byte	0
+ 1875 0bd7 10       		.uleb128 0x10
+ 1876 0bd8 04       		.byte	0x4
+ 1877 0bd9 DD0B0000 		.4byte	0xbdd
+ 1878 0bdd 16       		.uleb128 0x16
+ 1879 0bde 35060000 		.4byte	0x635
+ 1880 0be2 03       		.uleb128 0x3
+ 1881 0be3 E5070000 		.4byte	.LASF223
+ 1882 0be7 0B       		.byte	0xb
+ 1883 0be8 48       		.byte	0x48
+ 1884 0be9 920B0000 		.4byte	0xb92
+ 1885 0bed 15       		.uleb128 0x15
+ 1886 0bee AA070000 		.4byte	.LASF224
+ 1887 0bf2 03       		.byte	0x3
+ 1888 0bf3 0C       		.byte	0xc
+ 1889 0bf4 26       		.byte	0x26
+ 1890 0bf5 180C0000 		.4byte	0xc18
+ 1891 0bf9 17       		.uleb128 0x17
+ 1892 0bfa 6700     		.ascii	"g\000"
+ 1893 0bfc 0C       		.byte	0xc
+ 1894 0bfd 28       		.byte	0x28
+ 1895 0bfe A2000000 		.4byte	0xa2
+ 1896 0c02 00       		.byte	0
+ 1897 0c03 17       		.uleb128 0x17
+ 1898 0c04 7200     		.ascii	"r\000"
+ 1899 0c06 0C       		.byte	0xc
+ 1900 0c07 29       		.byte	0x29
+ 1901 0c08 A2000000 		.4byte	0xa2
+ 1902 0c0c 01       		.byte	0x1
+ 1903 0c0d 17       		.uleb128 0x17
+ 1904 0c0e 6200     		.ascii	"b\000"
+ 1905 0c10 0C       		.byte	0xc
+ 1906 0c11 2A       		.byte	0x2a
+ 1907 0c12 A2000000 		.4byte	0xa2
+ 1908 0c16 02       		.byte	0x2
+ 1909 0c17 00       		.byte	0
+ 1910 0c18 18       		.uleb128 0x18
+ 1911 0c19 7A060000 		.4byte	.LASF229
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 36
+
+
+ 1912 0c1d 01       		.byte	0x1
+ 1913 0c1e 10       		.byte	0x10
+ 1914 0c1f 00000000 		.4byte	.LFB756
+ 1915 0c23 08000000 		.4byte	.LFE756-.LFB756
+ 1916 0c27 01       		.uleb128 0x1
+ 1917 0c28 9C       		.byte	0x9c
+ 1918 0c29 900C0000 		.4byte	0xc90
+ 1919 0c2d 19       		.uleb128 0x19
+ 1920 0c2e 93040000 		.4byte	.LASF225
+ 1921 0c32 01       		.byte	0x1
+ 1922 0c33 10       		.byte	0x10
+ 1923 0c34 94000000 		.4byte	0x94
+ 1924 0c38 00000000 		.4byte	.LLST0
+ 1925 0c3c 19       		.uleb128 0x19
+ 1926 0c3d 910B0000 		.4byte	.LASF226
+ 1927 0c41 01       		.byte	0x1
+ 1928 0c42 10       		.byte	0x10
+ 1929 0c43 94000000 		.4byte	0x94
+ 1930 0c47 21000000 		.4byte	.LLST1
+ 1931 0c4b 19       		.uleb128 0x19
+ 1932 0c4c 27050000 		.4byte	.LASF227
+ 1933 0c50 01       		.byte	0x1
+ 1934 0c51 10       		.byte	0x10
+ 1935 0c52 94000000 		.4byte	0x94
+ 1936 0c56 42000000 		.4byte	.LLST2
+ 1937 0c5a 19       		.uleb128 0x19
+ 1938 0c5b 300D0000 		.4byte	.LASF228
+ 1939 0c5f 01       		.byte	0x1
+ 1940 0c60 10       		.byte	0x10
+ 1941 0c61 94000000 		.4byte	0x94
+ 1942 0c65 63000000 		.4byte	.LLST3
+ 1943 0c69 1A       		.uleb128 0x1a
+ 1944 0c6a 06000000 		.4byte	.LVL1
+ 1945 0c6e 10110000 		.4byte	0x1110
+ 1946 0c72 1B       		.uleb128 0x1b
+ 1947 0c73 01       		.uleb128 0x1
+ 1948 0c74 50       		.byte	0x50
+ 1949 0c75 03       		.uleb128 0x3
+ 1950 0c76 F3       		.byte	0xf3
+ 1951 0c77 01       		.uleb128 0x1
+ 1952 0c78 50       		.byte	0x50
+ 1953 0c79 1B       		.uleb128 0x1b
+ 1954 0c7a 01       		.uleb128 0x1
+ 1955 0c7b 51       		.byte	0x51
+ 1956 0c7c 03       		.uleb128 0x3
+ 1957 0c7d F3       		.byte	0xf3
+ 1958 0c7e 01       		.uleb128 0x1
+ 1959 0c7f 51       		.byte	0x51
+ 1960 0c80 1B       		.uleb128 0x1b
+ 1961 0c81 01       		.uleb128 0x1
+ 1962 0c82 52       		.byte	0x52
+ 1963 0c83 03       		.uleb128 0x3
+ 1964 0c84 F3       		.byte	0xf3
+ 1965 0c85 01       		.uleb128 0x1
+ 1966 0c86 52       		.byte	0x52
+ 1967 0c87 1B       		.uleb128 0x1b
+ 1968 0c88 01       		.uleb128 0x1
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 37
+
+
+ 1969 0c89 53       		.byte	0x53
+ 1970 0c8a 03       		.uleb128 0x3
+ 1971 0c8b F3       		.byte	0xf3
+ 1972 0c8c 01       		.uleb128 0x1
+ 1973 0c8d 53       		.byte	0x53
+ 1974 0c8e 00       		.byte	0
+ 1975 0c8f 00       		.byte	0
+ 1976 0c90 18       		.uleb128 0x18
+ 1977 0c91 840A0000 		.4byte	.LASF230
+ 1978 0c95 01       		.byte	0x1
+ 1979 0c96 16       		.byte	0x16
+ 1980 0c97 00000000 		.4byte	.LFB757
+ 1981 0c9b 2C000000 		.4byte	.LFE757-.LFB757
+ 1982 0c9f 01       		.uleb128 0x1
+ 1983 0ca0 9C       		.byte	0x9c
+ 1984 0ca1 150D0000 		.4byte	0xd15
+ 1985 0ca5 1C       		.uleb128 0x1c
+ 1986 0ca6 0E000000 		.4byte	.LVL2
+ 1987 0caa 10110000 		.4byte	0x1110
+ 1988 0cae CF0C0000 		.4byte	0xccf
+ 1989 0cb2 1B       		.uleb128 0x1b
+ 1990 0cb3 01       		.uleb128 0x1
+ 1991 0cb4 50       		.byte	0x50
+ 1992 0cb5 03       		.uleb128 0x3
+ 1993 0cb6 0B       		.byte	0xb
+ 1994 0cb7 30F8     		.2byte	0xf830
+ 1995 0cb9 1B       		.uleb128 0x1b
+ 1996 0cba 01       		.uleb128 0x1
+ 1997 0cbb 51       		.byte	0x51
+ 1998 0cbc 03       		.uleb128 0x3
+ 1999 0cbd 0B       		.byte	0xb
+ 2000 0cbe 30F8     		.2byte	0xf830
+ 2001 0cc0 1B       		.uleb128 0x1b
+ 2002 0cc1 01       		.uleb128 0x1
+ 2003 0cc2 52       		.byte	0x52
+ 2004 0cc3 03       		.uleb128 0x3
+ 2005 0cc4 0B       		.byte	0xb
+ 2006 0cc5 30F8     		.2byte	0xf830
+ 2007 0cc7 1B       		.uleb128 0x1b
+ 2008 0cc8 01       		.uleb128 0x1
+ 2009 0cc9 53       		.byte	0x53
+ 2010 0cca 03       		.uleb128 0x3
+ 2011 0ccb 0B       		.byte	0xb
+ 2012 0ccc 30F8     		.2byte	0xf830
+ 2013 0cce 00       		.byte	0
+ 2014 0ccf 1C       		.uleb128 0x1c
+ 2015 0cd0 14000000 		.4byte	.LVL3
+ 2016 0cd4 1B110000 		.4byte	0x111b
+ 2017 0cd8 E30C0000 		.4byte	0xce3
+ 2018 0cdc 1B       		.uleb128 0x1b
+ 2019 0cdd 01       		.uleb128 0x1
+ 2020 0cde 50       		.byte	0x50
+ 2021 0cdf 02       		.uleb128 0x2
+ 2022 0ce0 08       		.byte	0x8
+ 2023 0ce1 64       		.byte	0x64
+ 2024 0ce2 00       		.byte	0
+ 2025 0ce3 1C       		.uleb128 0x1c
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 38
+
+
+ 2026 0ce4 20000000 		.4byte	.LVL4
+ 2027 0ce8 10110000 		.4byte	0x1110
+ 2028 0cec 050D0000 		.4byte	0xd05
+ 2029 0cf0 1B       		.uleb128 0x1b
+ 2030 0cf1 01       		.uleb128 0x1
+ 2031 0cf2 50       		.byte	0x50
+ 2032 0cf3 01       		.uleb128 0x1
+ 2033 0cf4 30       		.byte	0x30
+ 2034 0cf5 1B       		.uleb128 0x1b
+ 2035 0cf6 01       		.uleb128 0x1
+ 2036 0cf7 51       		.byte	0x51
+ 2037 0cf8 01       		.uleb128 0x1
+ 2038 0cf9 30       		.byte	0x30
+ 2039 0cfa 1B       		.uleb128 0x1b
+ 2040 0cfb 01       		.uleb128 0x1
+ 2041 0cfc 52       		.byte	0x52
+ 2042 0cfd 01       		.uleb128 0x1
+ 2043 0cfe 30       		.byte	0x30
+ 2044 0cff 1B       		.uleb128 0x1b
+ 2045 0d00 01       		.uleb128 0x1
+ 2046 0d01 53       		.byte	0x53
+ 2047 0d02 01       		.uleb128 0x1
+ 2048 0d03 30       		.byte	0x30
+ 2049 0d04 00       		.byte	0
+ 2050 0d05 1A       		.uleb128 0x1a
+ 2051 0d06 26000000 		.4byte	.LVL5
+ 2052 0d0a 1B110000 		.4byte	0x111b
+ 2053 0d0e 1B       		.uleb128 0x1b
+ 2054 0d0f 01       		.uleb128 0x1
+ 2055 0d10 50       		.byte	0x50
+ 2056 0d11 01       		.uleb128 0x1
+ 2057 0d12 3A       		.byte	0x3a
+ 2058 0d13 00       		.byte	0
+ 2059 0d14 00       		.byte	0
+ 2060 0d15 18       		.uleb128 0x18
+ 2061 0d16 6A000000 		.4byte	.LASF231
+ 2062 0d1a 01       		.byte	0x1
+ 2063 0d1b 1F       		.byte	0x1f
+ 2064 0d1c 00000000 		.4byte	.LFB758
+ 2065 0d20 2A000000 		.4byte	.LFE758-.LFB758
+ 2066 0d24 01       		.uleb128 0x1
+ 2067 0d25 9C       		.byte	0x9c
+ 2068 0d26 9A0D0000 		.4byte	0xd9a
+ 2069 0d2a 1C       		.uleb128 0x1c
+ 2070 0d2b 10000000 		.4byte	.LVL6
+ 2071 0d2f 10110000 		.4byte	0x1110
+ 2072 0d33 540D0000 		.4byte	0xd54
+ 2073 0d37 1B       		.uleb128 0x1b
+ 2074 0d38 01       		.uleb128 0x1
+ 2075 0d39 50       		.byte	0x50
+ 2076 0d3a 03       		.uleb128 0x3
+ 2077 0d3b 0A       		.byte	0xa
+ 2078 0d3c D007     		.2byte	0x7d0
+ 2079 0d3e 1B       		.uleb128 0x1b
+ 2080 0d3f 01       		.uleb128 0x1
+ 2081 0d40 51       		.byte	0x51
+ 2082 0d41 03       		.uleb128 0x3
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 39
+
+
+ 2083 0d42 0A       		.byte	0xa
+ 2084 0d43 D007     		.2byte	0x7d0
+ 2085 0d45 1B       		.uleb128 0x1b
+ 2086 0d46 01       		.uleb128 0x1
+ 2087 0d47 52       		.byte	0x52
+ 2088 0d48 03       		.uleb128 0x3
+ 2089 0d49 0A       		.byte	0xa
+ 2090 0d4a D007     		.2byte	0x7d0
+ 2091 0d4c 1B       		.uleb128 0x1b
+ 2092 0d4d 01       		.uleb128 0x1
+ 2093 0d4e 53       		.byte	0x53
+ 2094 0d4f 03       		.uleb128 0x3
+ 2095 0d50 0A       		.byte	0xa
+ 2096 0d51 D007     		.2byte	0x7d0
+ 2097 0d53 00       		.byte	0
+ 2098 0d54 1C       		.uleb128 0x1c
+ 2099 0d55 16000000 		.4byte	.LVL7
+ 2100 0d59 1B110000 		.4byte	0x111b
+ 2101 0d5d 680D0000 		.4byte	0xd68
+ 2102 0d61 1B       		.uleb128 0x1b
+ 2103 0d62 01       		.uleb128 0x1
+ 2104 0d63 50       		.byte	0x50
+ 2105 0d64 02       		.uleb128 0x2
+ 2106 0d65 08       		.byte	0x8
+ 2107 0d66 64       		.byte	0x64
+ 2108 0d67 00       		.byte	0
+ 2109 0d68 1C       		.uleb128 0x1c
+ 2110 0d69 22000000 		.4byte	.LVL8
+ 2111 0d6d 10110000 		.4byte	0x1110
+ 2112 0d71 8A0D0000 		.4byte	0xd8a
+ 2113 0d75 1B       		.uleb128 0x1b
+ 2114 0d76 01       		.uleb128 0x1
+ 2115 0d77 50       		.byte	0x50
+ 2116 0d78 01       		.uleb128 0x1
+ 2117 0d79 30       		.byte	0x30
+ 2118 0d7a 1B       		.uleb128 0x1b
+ 2119 0d7b 01       		.uleb128 0x1
+ 2120 0d7c 51       		.byte	0x51
+ 2121 0d7d 01       		.uleb128 0x1
+ 2122 0d7e 30       		.byte	0x30
+ 2123 0d7f 1B       		.uleb128 0x1b
+ 2124 0d80 01       		.uleb128 0x1
+ 2125 0d81 52       		.byte	0x52
+ 2126 0d82 01       		.uleb128 0x1
+ 2127 0d83 30       		.byte	0x30
+ 2128 0d84 1B       		.uleb128 0x1b
+ 2129 0d85 01       		.uleb128 0x1
+ 2130 0d86 53       		.byte	0x53
+ 2131 0d87 01       		.uleb128 0x1
+ 2132 0d88 30       		.byte	0x30
+ 2133 0d89 00       		.byte	0
+ 2134 0d8a 1A       		.uleb128 0x1a
+ 2135 0d8b 28000000 		.4byte	.LVL9
+ 2136 0d8f 1B110000 		.4byte	0x111b
+ 2137 0d93 1B       		.uleb128 0x1b
+ 2138 0d94 01       		.uleb128 0x1
+ 2139 0d95 50       		.byte	0x50
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 40
+
+
+ 2140 0d96 01       		.uleb128 0x1
+ 2141 0d97 3A       		.byte	0x3a
+ 2142 0d98 00       		.byte	0
+ 2143 0d99 00       		.byte	0
+ 2144 0d9a 18       		.uleb128 0x18
+ 2145 0d9b 920A0000 		.4byte	.LASF232
+ 2146 0d9f 01       		.byte	0x1
+ 2147 0da0 28       		.byte	0x28
+ 2148 0da1 00000000 		.4byte	.LFB759
+ 2149 0da5 16000000 		.4byte	.LFE759-.LFB759
+ 2150 0da9 01       		.uleb128 0x1
+ 2151 0daa 9C       		.byte	0x9c
+ 2152 0dab E10D0000 		.4byte	0xde1
+ 2153 0daf 1C       		.uleb128 0x1c
+ 2154 0db0 0E000000 		.4byte	.LVL10
+ 2155 0db4 10110000 		.4byte	0x1110
+ 2156 0db8 D10D0000 		.4byte	0xdd1
+ 2157 0dbc 1B       		.uleb128 0x1b
+ 2158 0dbd 01       		.uleb128 0x1
+ 2159 0dbe 50       		.byte	0x50
+ 2160 0dbf 01       		.uleb128 0x1
+ 2161 0dc0 30       		.byte	0x30
+ 2162 0dc1 1B       		.uleb128 0x1b
+ 2163 0dc2 01       		.uleb128 0x1
+ 2164 0dc3 51       		.byte	0x51
+ 2165 0dc4 01       		.uleb128 0x1
+ 2166 0dc5 30       		.byte	0x30
+ 2167 0dc6 1B       		.uleb128 0x1b
+ 2168 0dc7 01       		.uleb128 0x1
+ 2169 0dc8 52       		.byte	0x52
+ 2170 0dc9 01       		.uleb128 0x1
+ 2171 0dca 30       		.byte	0x30
+ 2172 0dcb 1B       		.uleb128 0x1b
+ 2173 0dcc 01       		.uleb128 0x1
+ 2174 0dcd 53       		.byte	0x53
+ 2175 0dce 01       		.uleb128 0x1
+ 2176 0dcf 30       		.byte	0x30
+ 2177 0dd0 00       		.byte	0
+ 2178 0dd1 1A       		.uleb128 0x1a
+ 2179 0dd2 14000000 		.4byte	.LVL11
+ 2180 0dd6 1B110000 		.4byte	0x111b
+ 2181 0dda 1B       		.uleb128 0x1b
+ 2182 0ddb 01       		.uleb128 0x1
+ 2183 0ddc 50       		.byte	0x50
+ 2184 0ddd 01       		.uleb128 0x1
+ 2185 0dde 3A       		.byte	0x3a
+ 2186 0ddf 00       		.byte	0
+ 2187 0de0 00       		.byte	0
+ 2188 0de1 18       		.uleb128 0x18
+ 2189 0de2 8B000000 		.4byte	.LASF233
+ 2190 0de6 01       		.byte	0x1
+ 2191 0de7 2F       		.byte	0x2f
+ 2192 0de8 00000000 		.4byte	.LFB760
+ 2193 0dec 30000000 		.4byte	.LFE760-.LFB760
+ 2194 0df0 01       		.uleb128 0x1
+ 2195 0df1 9C       		.byte	0x9c
+ 2196 0df2 660E0000 		.4byte	0xe66
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 41
+
+
+ 2197 0df6 1C       		.uleb128 0x1c
+ 2198 0df7 10000000 		.4byte	.LVL12
+ 2199 0dfb 10110000 		.4byte	0x1110
+ 2200 0dff 200E0000 		.4byte	0xe20
+ 2201 0e03 1B       		.uleb128 0x1b
+ 2202 0e04 01       		.uleb128 0x1
+ 2203 0e05 50       		.byte	0x50
+ 2204 0e06 03       		.uleb128 0x3
+ 2205 0e07 0B       		.byte	0xb
+ 2206 0e08 18FC     		.2byte	0xfc18
+ 2207 0e0a 1B       		.uleb128 0x1b
+ 2208 0e0b 01       		.uleb128 0x1
+ 2209 0e0c 51       		.byte	0x51
+ 2210 0e0d 03       		.uleb128 0x3
+ 2211 0e0e 0B       		.byte	0xb
+ 2212 0e0f 18FC     		.2byte	0xfc18
+ 2213 0e11 1B       		.uleb128 0x1b
+ 2214 0e12 01       		.uleb128 0x1
+ 2215 0e13 52       		.byte	0x52
+ 2216 0e14 03       		.uleb128 0x3
+ 2217 0e15 0A       		.byte	0xa
+ 2218 0e16 E803     		.2byte	0x3e8
+ 2219 0e18 1B       		.uleb128 0x1b
+ 2220 0e19 01       		.uleb128 0x1
+ 2221 0e1a 53       		.byte	0x53
+ 2222 0e1b 03       		.uleb128 0x3
+ 2223 0e1c 0A       		.byte	0xa
+ 2224 0e1d E803     		.2byte	0x3e8
+ 2225 0e1f 00       		.byte	0
+ 2226 0e20 1C       		.uleb128 0x1c
+ 2227 0e21 16000000 		.4byte	.LVL13
+ 2228 0e25 1B110000 		.4byte	0x111b
+ 2229 0e29 340E0000 		.4byte	0xe34
+ 2230 0e2d 1B       		.uleb128 0x1b
+ 2231 0e2e 01       		.uleb128 0x1
+ 2232 0e2f 50       		.byte	0x50
+ 2233 0e30 02       		.uleb128 0x2
+ 2234 0e31 08       		.byte	0x8
+ 2235 0e32 FA       		.byte	0xfa
+ 2236 0e33 00       		.byte	0
+ 2237 0e34 1C       		.uleb128 0x1c
+ 2238 0e35 22000000 		.4byte	.LVL14
+ 2239 0e39 10110000 		.4byte	0x1110
+ 2240 0e3d 560E0000 		.4byte	0xe56
+ 2241 0e41 1B       		.uleb128 0x1b
+ 2242 0e42 01       		.uleb128 0x1
+ 2243 0e43 50       		.byte	0x50
+ 2244 0e44 01       		.uleb128 0x1
+ 2245 0e45 30       		.byte	0x30
+ 2246 0e46 1B       		.uleb128 0x1b
+ 2247 0e47 01       		.uleb128 0x1
+ 2248 0e48 51       		.byte	0x51
+ 2249 0e49 01       		.uleb128 0x1
+ 2250 0e4a 30       		.byte	0x30
+ 2251 0e4b 1B       		.uleb128 0x1b
+ 2252 0e4c 01       		.uleb128 0x1
+ 2253 0e4d 52       		.byte	0x52
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 42
+
+
+ 2254 0e4e 01       		.uleb128 0x1
+ 2255 0e4f 30       		.byte	0x30
+ 2256 0e50 1B       		.uleb128 0x1b
+ 2257 0e51 01       		.uleb128 0x1
+ 2258 0e52 53       		.byte	0x53
+ 2259 0e53 01       		.uleb128 0x1
+ 2260 0e54 30       		.byte	0x30
+ 2261 0e55 00       		.byte	0
+ 2262 0e56 1A       		.uleb128 0x1a
+ 2263 0e57 28000000 		.4byte	.LVL15
+ 2264 0e5b 1B110000 		.4byte	0x111b
+ 2265 0e5f 1B       		.uleb128 0x1b
+ 2266 0e60 01       		.uleb128 0x1
+ 2267 0e61 50       		.byte	0x50
+ 2268 0e62 01       		.uleb128 0x1
+ 2269 0e63 3A       		.byte	0x3a
+ 2270 0e64 00       		.byte	0
+ 2271 0e65 00       		.byte	0
+ 2272 0e66 18       		.uleb128 0x18
+ 2273 0e67 9F030000 		.4byte	.LASF234
+ 2274 0e6b 01       		.byte	0x1
+ 2275 0e6c 38       		.byte	0x38
+ 2276 0e6d 00000000 		.4byte	.LFB761
+ 2277 0e71 30000000 		.4byte	.LFE761-.LFB761
+ 2278 0e75 01       		.uleb128 0x1
+ 2279 0e76 9C       		.byte	0x9c
+ 2280 0e77 EB0E0000 		.4byte	0xeeb
+ 2281 0e7b 1C       		.uleb128 0x1c
+ 2282 0e7c 10000000 		.4byte	.LVL16
+ 2283 0e80 10110000 		.4byte	0x1110
+ 2284 0e84 A50E0000 		.4byte	0xea5
+ 2285 0e88 1B       		.uleb128 0x1b
+ 2286 0e89 01       		.uleb128 0x1
+ 2287 0e8a 50       		.byte	0x50
+ 2288 0e8b 03       		.uleb128 0x3
+ 2289 0e8c 0B       		.byte	0xb
+ 2290 0e8d 18FC     		.2byte	0xfc18
+ 2291 0e8f 1B       		.uleb128 0x1b
+ 2292 0e90 01       		.uleb128 0x1
+ 2293 0e91 51       		.byte	0x51
+ 2294 0e92 03       		.uleb128 0x3
+ 2295 0e93 0B       		.byte	0xb
+ 2296 0e94 18FC     		.2byte	0xfc18
+ 2297 0e96 1B       		.uleb128 0x1b
+ 2298 0e97 01       		.uleb128 0x1
+ 2299 0e98 52       		.byte	0x52
+ 2300 0e99 03       		.uleb128 0x3
+ 2301 0e9a 0A       		.byte	0xa
+ 2302 0e9b E803     		.2byte	0x3e8
+ 2303 0e9d 1B       		.uleb128 0x1b
+ 2304 0e9e 01       		.uleb128 0x1
+ 2305 0e9f 53       		.byte	0x53
+ 2306 0ea0 03       		.uleb128 0x3
+ 2307 0ea1 0A       		.byte	0xa
+ 2308 0ea2 E803     		.2byte	0x3e8
+ 2309 0ea4 00       		.byte	0
+ 2310 0ea5 1C       		.uleb128 0x1c
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 43
+
+
+ 2311 0ea6 16000000 		.4byte	.LVL17
+ 2312 0eaa 1B110000 		.4byte	0x111b
+ 2313 0eae B90E0000 		.4byte	0xeb9
+ 2314 0eb2 1B       		.uleb128 0x1b
+ 2315 0eb3 01       		.uleb128 0x1
+ 2316 0eb4 50       		.byte	0x50
+ 2317 0eb5 02       		.uleb128 0x2
+ 2318 0eb6 08       		.byte	0x8
+ 2319 0eb7 FA       		.byte	0xfa
+ 2320 0eb8 00       		.byte	0
+ 2321 0eb9 1C       		.uleb128 0x1c
+ 2322 0eba 22000000 		.4byte	.LVL18
+ 2323 0ebe 10110000 		.4byte	0x1110
+ 2324 0ec2 DB0E0000 		.4byte	0xedb
+ 2325 0ec6 1B       		.uleb128 0x1b
+ 2326 0ec7 01       		.uleb128 0x1
+ 2327 0ec8 50       		.byte	0x50
+ 2328 0ec9 01       		.uleb128 0x1
+ 2329 0eca 30       		.byte	0x30
+ 2330 0ecb 1B       		.uleb128 0x1b
+ 2331 0ecc 01       		.uleb128 0x1
+ 2332 0ecd 51       		.byte	0x51
+ 2333 0ece 01       		.uleb128 0x1
+ 2334 0ecf 30       		.byte	0x30
+ 2335 0ed0 1B       		.uleb128 0x1b
+ 2336 0ed1 01       		.uleb128 0x1
+ 2337 0ed2 52       		.byte	0x52
+ 2338 0ed3 01       		.uleb128 0x1
+ 2339 0ed4 30       		.byte	0x30
+ 2340 0ed5 1B       		.uleb128 0x1b
+ 2341 0ed6 01       		.uleb128 0x1
+ 2342 0ed7 53       		.byte	0x53
+ 2343 0ed8 01       		.uleb128 0x1
+ 2344 0ed9 30       		.byte	0x30
+ 2345 0eda 00       		.byte	0
+ 2346 0edb 1A       		.uleb128 0x1a
+ 2347 0edc 28000000 		.4byte	.LVL19
+ 2348 0ee0 1B110000 		.4byte	0x111b
+ 2349 0ee4 1B       		.uleb128 0x1b
+ 2350 0ee5 01       		.uleb128 0x1
+ 2351 0ee6 50       		.byte	0x50
+ 2352 0ee7 01       		.uleb128 0x1
+ 2353 0ee8 3A       		.byte	0x3a
+ 2354 0ee9 00       		.byte	0
+ 2355 0eea 00       		.byte	0
+ 2356 0eeb 18       		.uleb128 0x18
+ 2357 0eec DF0C0000 		.4byte	.LASF235
+ 2358 0ef0 01       		.byte	0x1
+ 2359 0ef1 41       		.byte	0x41
+ 2360 0ef2 00000000 		.4byte	.LFB762
+ 2361 0ef6 30000000 		.4byte	.LFE762-.LFB762
+ 2362 0efa 01       		.uleb128 0x1
+ 2363 0efb 9C       		.byte	0x9c
+ 2364 0efc 700F0000 		.4byte	0xf70
+ 2365 0f00 1C       		.uleb128 0x1c
+ 2366 0f01 10000000 		.4byte	.LVL20
+ 2367 0f05 10110000 		.4byte	0x1110
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 44
+
+
+ 2368 0f09 2A0F0000 		.4byte	0xf2a
+ 2369 0f0d 1B       		.uleb128 0x1b
+ 2370 0f0e 01       		.uleb128 0x1
+ 2371 0f0f 50       		.byte	0x50
+ 2372 0f10 03       		.uleb128 0x3
+ 2373 0f11 0B       		.byte	0xb
+ 2374 0f12 18FC     		.2byte	0xfc18
+ 2375 0f14 1B       		.uleb128 0x1b
+ 2376 0f15 01       		.uleb128 0x1
+ 2377 0f16 51       		.byte	0x51
+ 2378 0f17 03       		.uleb128 0x3
+ 2379 0f18 0B       		.byte	0xb
+ 2380 0f19 18FC     		.2byte	0xfc18
+ 2381 0f1b 1B       		.uleb128 0x1b
+ 2382 0f1c 01       		.uleb128 0x1
+ 2383 0f1d 52       		.byte	0x52
+ 2384 0f1e 03       		.uleb128 0x3
+ 2385 0f1f 0A       		.byte	0xa
+ 2386 0f20 E803     		.2byte	0x3e8
+ 2387 0f22 1B       		.uleb128 0x1b
+ 2388 0f23 01       		.uleb128 0x1
+ 2389 0f24 53       		.byte	0x53
+ 2390 0f25 03       		.uleb128 0x3
+ 2391 0f26 0A       		.byte	0xa
+ 2392 0f27 E803     		.2byte	0x3e8
+ 2393 0f29 00       		.byte	0
+ 2394 0f2a 1C       		.uleb128 0x1c
+ 2395 0f2b 16000000 		.4byte	.LVL21
+ 2396 0f2f 1B110000 		.4byte	0x111b
+ 2397 0f33 3E0F0000 		.4byte	0xf3e
+ 2398 0f37 1B       		.uleb128 0x1b
+ 2399 0f38 01       		.uleb128 0x1
+ 2400 0f39 50       		.byte	0x50
+ 2401 0f3a 02       		.uleb128 0x2
+ 2402 0f3b 08       		.byte	0x8
+ 2403 0f3c FA       		.byte	0xfa
+ 2404 0f3d 00       		.byte	0
+ 2405 0f3e 1C       		.uleb128 0x1c
+ 2406 0f3f 22000000 		.4byte	.LVL22
+ 2407 0f43 10110000 		.4byte	0x1110
+ 2408 0f47 600F0000 		.4byte	0xf60
+ 2409 0f4b 1B       		.uleb128 0x1b
+ 2410 0f4c 01       		.uleb128 0x1
+ 2411 0f4d 50       		.byte	0x50
+ 2412 0f4e 01       		.uleb128 0x1
+ 2413 0f4f 30       		.byte	0x30
+ 2414 0f50 1B       		.uleb128 0x1b
+ 2415 0f51 01       		.uleb128 0x1
+ 2416 0f52 51       		.byte	0x51
+ 2417 0f53 01       		.uleb128 0x1
+ 2418 0f54 30       		.byte	0x30
+ 2419 0f55 1B       		.uleb128 0x1b
+ 2420 0f56 01       		.uleb128 0x1
+ 2421 0f57 52       		.byte	0x52
+ 2422 0f58 01       		.uleb128 0x1
+ 2423 0f59 30       		.byte	0x30
+ 2424 0f5a 1B       		.uleb128 0x1b
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 45
+
+
+ 2425 0f5b 01       		.uleb128 0x1
+ 2426 0f5c 53       		.byte	0x53
+ 2427 0f5d 01       		.uleb128 0x1
+ 2428 0f5e 30       		.byte	0x30
+ 2429 0f5f 00       		.byte	0
+ 2430 0f60 1A       		.uleb128 0x1a
+ 2431 0f61 28000000 		.4byte	.LVL23
+ 2432 0f65 1B110000 		.4byte	0x111b
+ 2433 0f69 1B       		.uleb128 0x1b
+ 2434 0f6a 01       		.uleb128 0x1
+ 2435 0f6b 50       		.byte	0x50
+ 2436 0f6c 01       		.uleb128 0x1
+ 2437 0f6d 3A       		.byte	0x3a
+ 2438 0f6e 00       		.byte	0
+ 2439 0f6f 00       		.byte	0
+ 2440 0f70 18       		.uleb128 0x18
+ 2441 0f71 C90A0000 		.4byte	.LASF236
+ 2442 0f75 01       		.byte	0x1
+ 2443 0f76 4A       		.byte	0x4a
+ 2444 0f77 00000000 		.4byte	.LFB763
+ 2445 0f7b 30000000 		.4byte	.LFE763-.LFB763
+ 2446 0f7f 01       		.uleb128 0x1
+ 2447 0f80 9C       		.byte	0x9c
+ 2448 0f81 F50F0000 		.4byte	0xff5
+ 2449 0f85 1C       		.uleb128 0x1c
+ 2450 0f86 10000000 		.4byte	.LVL24
+ 2451 0f8a 10110000 		.4byte	0x1110
+ 2452 0f8e AF0F0000 		.4byte	0xfaf
+ 2453 0f92 1B       		.uleb128 0x1b
+ 2454 0f93 01       		.uleb128 0x1
+ 2455 0f94 50       		.byte	0x50
+ 2456 0f95 03       		.uleb128 0x3
+ 2457 0f96 0B       		.byte	0xb
+ 2458 0f97 18FC     		.2byte	0xfc18
+ 2459 0f99 1B       		.uleb128 0x1b
+ 2460 0f9a 01       		.uleb128 0x1
+ 2461 0f9b 51       		.byte	0x51
+ 2462 0f9c 03       		.uleb128 0x3
+ 2463 0f9d 0B       		.byte	0xb
+ 2464 0f9e 18FC     		.2byte	0xfc18
+ 2465 0fa0 1B       		.uleb128 0x1b
+ 2466 0fa1 01       		.uleb128 0x1
+ 2467 0fa2 52       		.byte	0x52
+ 2468 0fa3 03       		.uleb128 0x3
+ 2469 0fa4 0A       		.byte	0xa
+ 2470 0fa5 E803     		.2byte	0x3e8
+ 2471 0fa7 1B       		.uleb128 0x1b
+ 2472 0fa8 01       		.uleb128 0x1
+ 2473 0fa9 53       		.byte	0x53
+ 2474 0faa 03       		.uleb128 0x3
+ 2475 0fab 0A       		.byte	0xa
+ 2476 0fac E803     		.2byte	0x3e8
+ 2477 0fae 00       		.byte	0
+ 2478 0faf 1C       		.uleb128 0x1c
+ 2479 0fb0 16000000 		.4byte	.LVL25
+ 2480 0fb4 1B110000 		.4byte	0x111b
+ 2481 0fb8 C30F0000 		.4byte	0xfc3
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 46
+
+
+ 2482 0fbc 1B       		.uleb128 0x1b
+ 2483 0fbd 01       		.uleb128 0x1
+ 2484 0fbe 50       		.byte	0x50
+ 2485 0fbf 02       		.uleb128 0x2
+ 2486 0fc0 08       		.byte	0x8
+ 2487 0fc1 FA       		.byte	0xfa
+ 2488 0fc2 00       		.byte	0
+ 2489 0fc3 1C       		.uleb128 0x1c
+ 2490 0fc4 22000000 		.4byte	.LVL26
+ 2491 0fc8 10110000 		.4byte	0x1110
+ 2492 0fcc E50F0000 		.4byte	0xfe5
+ 2493 0fd0 1B       		.uleb128 0x1b
+ 2494 0fd1 01       		.uleb128 0x1
+ 2495 0fd2 50       		.byte	0x50
+ 2496 0fd3 01       		.uleb128 0x1
+ 2497 0fd4 30       		.byte	0x30
+ 2498 0fd5 1B       		.uleb128 0x1b
+ 2499 0fd6 01       		.uleb128 0x1
+ 2500 0fd7 51       		.byte	0x51
+ 2501 0fd8 01       		.uleb128 0x1
+ 2502 0fd9 30       		.byte	0x30
+ 2503 0fda 1B       		.uleb128 0x1b
+ 2504 0fdb 01       		.uleb128 0x1
+ 2505 0fdc 52       		.byte	0x52
+ 2506 0fdd 01       		.uleb128 0x1
+ 2507 0fde 30       		.byte	0x30
+ 2508 0fdf 1B       		.uleb128 0x1b
+ 2509 0fe0 01       		.uleb128 0x1
+ 2510 0fe1 53       		.byte	0x53
+ 2511 0fe2 01       		.uleb128 0x1
+ 2512 0fe3 30       		.byte	0x30
+ 2513 0fe4 00       		.byte	0
+ 2514 0fe5 1A       		.uleb128 0x1a
+ 2515 0fe6 28000000 		.4byte	.LVL27
+ 2516 0fea 1B110000 		.4byte	0x111b
+ 2517 0fee 1B       		.uleb128 0x1b
+ 2518 0fef 01       		.uleb128 0x1
+ 2519 0ff0 50       		.byte	0x50
+ 2520 0ff1 01       		.uleb128 0x1
+ 2521 0ff2 3A       		.byte	0x3a
+ 2522 0ff3 00       		.byte	0
+ 2523 0ff4 00       		.byte	0
+ 2524 0ff5 18       		.uleb128 0x18
+ 2525 0ff6 B0030000 		.4byte	.LASF237
+ 2526 0ffa 01       		.byte	0x1
+ 2527 0ffb 52       		.byte	0x52
+ 2528 0ffc 00000000 		.4byte	.LFB764
+ 2529 1000 0E000000 		.4byte	.LFE764-.LFB764
+ 2530 1004 01       		.uleb128 0x1
+ 2531 1005 9C       		.byte	0x9c
+ 2532 1006 4F100000 		.4byte	0x104f
+ 2533 100a 19       		.uleb128 0x19
+ 2534 100b 320C0000 		.4byte	.LASF238
+ 2535 100f 01       		.byte	0x1
+ 2536 1010 52       		.byte	0x52
+ 2537 1011 94000000 		.4byte	0x94
+ 2538 1015 84000000 		.4byte	.LLST4
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 47
+
+
+ 2539 1019 19       		.uleb128 0x19
+ 2540 101a 07080000 		.4byte	.LASF239
+ 2541 101e 01       		.byte	0x1
+ 2542 101f 52       		.byte	0x52
+ 2543 1020 94000000 		.4byte	0x94
+ 2544 1024 A5000000 		.4byte	.LLST5
+ 2545 1028 1A       		.uleb128 0x1a
+ 2546 1029 0C000000 		.4byte	.LVL30
+ 2547 102d 10110000 		.4byte	0x1110
+ 2548 1031 1B       		.uleb128 0x1b
+ 2549 1032 01       		.uleb128 0x1
+ 2550 1033 50       		.byte	0x50
+ 2551 1034 03       		.uleb128 0x3
+ 2552 1035 F3       		.byte	0xf3
+ 2553 1036 01       		.uleb128 0x1
+ 2554 1037 50       		.byte	0x50
+ 2555 1038 1B       		.uleb128 0x1b
+ 2556 1039 01       		.uleb128 0x1
+ 2557 103a 51       		.byte	0x51
+ 2558 103b 03       		.uleb128 0x3
+ 2559 103c F3       		.byte	0xf3
+ 2560 103d 01       		.uleb128 0x1
+ 2561 103e 50       		.byte	0x50
+ 2562 103f 1B       		.uleb128 0x1b
+ 2563 1040 01       		.uleb128 0x1
+ 2564 1041 52       		.byte	0x52
+ 2565 1042 03       		.uleb128 0x3
+ 2566 1043 F3       		.byte	0xf3
+ 2567 1044 01       		.uleb128 0x1
+ 2568 1045 51       		.byte	0x51
+ 2569 1046 1B       		.uleb128 0x1b
+ 2570 1047 01       		.uleb128 0x1
+ 2571 1048 53       		.byte	0x53
+ 2572 1049 03       		.uleb128 0x3
+ 2573 104a F3       		.byte	0xf3
+ 2574 104b 01       		.uleb128 0x1
+ 2575 104c 51       		.byte	0x51
+ 2576 104d 00       		.byte	0
+ 2577 104e 00       		.byte	0
+ 2578 104f 1D       		.uleb128 0x1d
+ 2579 1050 9A0B0000 		.4byte	.LASF240
+ 2580 1054 0D       		.byte	0xd
+ 2581 1055 F907     		.2byte	0x7f9
+ 2582 1057 5B100000 		.4byte	0x105b
+ 2583 105b 05       		.uleb128 0x5
+ 2584 105c C3000000 		.4byte	0xc3
+ 2585 1060 1E       		.uleb128 0x1e
+ 2586 1061 2C000000 		.4byte	.LASF241
+ 2587 1065 04       		.byte	0x4
+ 2588 1066 A7       		.byte	0xa7
+ 2589 1067 6B100000 		.4byte	0x106b
+ 2590 106b 10       		.uleb128 0x10
+ 2591 106c 04       		.byte	0x4
+ 2592 106d 71100000 		.4byte	0x1071
+ 2593 1071 16       		.uleb128 0x16
+ 2594 1072 04050000 		.4byte	0x504
+ 2595 1076 1D       		.uleb128 0x1d
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 48
+
+
+ 2596 1077 CA0D0000 		.4byte	.LASF242
+ 2597 107b 0B       		.byte	0xb
+ 2598 107c 6001     		.2byte	0x160
+ 2599 107e CE000000 		.4byte	0xce
+ 2600 1082 0E       		.uleb128 0xe
+ 2601 1083 92100000 		.4byte	0x1092
+ 2602 1087 92100000 		.4byte	0x1092
+ 2603 108b 0F       		.uleb128 0xf
+ 2604 108c E7000000 		.4byte	0xe7
+ 2605 1090 00       		.byte	0
+ 2606 1091 00       		.byte	0
+ 2607 1092 16       		.uleb128 0x16
+ 2608 1093 E20B0000 		.4byte	0xbe2
+ 2609 1097 1D       		.uleb128 0x1d
+ 2610 1098 4D0B0000 		.4byte	.LASF243
+ 2611 109c 0B       		.byte	0xb
+ 2612 109d 6401     		.2byte	0x164
+ 2613 109f A3100000 		.4byte	0x10a3
+ 2614 10a3 16       		.uleb128 0x16
+ 2615 10a4 82100000 		.4byte	0x1082
+ 2616 10a8 1E       		.uleb128 0x1e
+ 2617 10a9 D4000000 		.4byte	.LASF244
+ 2618 10ad 0E       		.byte	0xe
+ 2619 10ae 7F       		.byte	0x7f
+ 2620 10af CF070000 		.4byte	0x7cf
+ 2621 10b3 1E       		.uleb128 0x1e
+ 2622 10b4 C6010000 		.4byte	.LASF245
+ 2623 10b8 0F       		.byte	0xf
+ 2624 10b9 87       		.byte	0x87
+ 2625 10ba 46090000 		.4byte	0x946
+ 2626 10be 1E       		.uleb128 0x1e
+ 2627 10bf 4D000000 		.4byte	.LASF246
+ 2628 10c3 10       		.byte	0x10
+ 2629 10c4 1F       		.byte	0x1f
+ 2630 10c5 C9100000 		.4byte	0x10c9
+ 2631 10c9 16       		.uleb128 0x16
+ 2632 10ca 870B0000 		.4byte	0xb87
+ 2633 10ce 1E       		.uleb128 0x1e
+ 2634 10cf 07040000 		.4byte	.LASF247
+ 2635 10d3 11       		.byte	0x11
+ 2636 10d4 1F       		.byte	0x1f
+ 2637 10d5 D9100000 		.4byte	0x10d9
+ 2638 10d9 16       		.uleb128 0x16
+ 2639 10da 430A0000 		.4byte	0xa43
+ 2640 10de 1E       		.uleb128 0x1e
+ 2641 10df 380B0000 		.4byte	.LASF248
+ 2642 10e3 12       		.byte	0x12
+ 2643 10e4 87       		.byte	0x87
+ 2644 10e5 46090000 		.4byte	0x946
+ 2645 10e9 1E       		.uleb128 0x1e
+ 2646 10ea EA030000 		.4byte	.LASF249
+ 2647 10ee 13       		.byte	0x13
+ 2648 10ef 1F       		.byte	0x1f
+ 2649 10f0 C9100000 		.4byte	0x10c9
+ 2650 10f4 1E       		.uleb128 0x1e
+ 2651 10f5 800E0000 		.4byte	.LASF250
+ 2652 10f9 14       		.byte	0x14
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 49
+
+
+ 2653 10fa 5E       		.byte	0x5e
+ 2654 10fb 6A080000 		.4byte	0x86a
+ 2655 10ff 1F       		.uleb128 0x1f
+ 2656 1100 08060000 		.4byte	.LASF251
+ 2657 1104 0C       		.byte	0xc
+ 2658 1105 2B       		.byte	0x2b
+ 2659 1106 ED0B0000 		.4byte	0xbed
+ 2660 110a 05       		.uleb128 0x5
+ 2661 110b 03       		.byte	0x3
+ 2662 110c 00000000 		.4byte	ledColorObj
+ 2663 1110 20       		.uleb128 0x20
+ 2664 1111 BC090000 		.4byte	.LASF252
+ 2665 1115 BC090000 		.4byte	.LASF252
+ 2666 1119 15       		.byte	0x15
+ 2667 111a 14       		.byte	0x14
+ 2668 111b 21       		.uleb128 0x21
+ 2669 111c 83040000 		.4byte	.LASF253
+ 2670 1120 83040000 		.4byte	.LASF253
+ 2671 1124 16       		.byte	0x16
+ 2672 1125 8903     		.2byte	0x389
+ 2673 1127 00       		.byte	0
+ 2674              		.section	.debug_abbrev,"",%progbits
+ 2675              	.Ldebug_abbrev0:
+ 2676 0000 01       		.uleb128 0x1
+ 2677 0001 11       		.uleb128 0x11
+ 2678 0002 01       		.byte	0x1
+ 2679 0003 25       		.uleb128 0x25
+ 2680 0004 0E       		.uleb128 0xe
+ 2681 0005 13       		.uleb128 0x13
+ 2682 0006 0B       		.uleb128 0xb
+ 2683 0007 03       		.uleb128 0x3
+ 2684 0008 0E       		.uleb128 0xe
+ 2685 0009 1B       		.uleb128 0x1b
+ 2686 000a 0E       		.uleb128 0xe
+ 2687 000b 55       		.uleb128 0x55
+ 2688 000c 17       		.uleb128 0x17
+ 2689 000d 11       		.uleb128 0x11
+ 2690 000e 01       		.uleb128 0x1
+ 2691 000f 10       		.uleb128 0x10
+ 2692 0010 17       		.uleb128 0x17
+ 2693 0011 00       		.byte	0
+ 2694 0012 00       		.byte	0
+ 2695 0013 02       		.uleb128 0x2
+ 2696 0014 24       		.uleb128 0x24
+ 2697 0015 00       		.byte	0
+ 2698 0016 0B       		.uleb128 0xb
+ 2699 0017 0B       		.uleb128 0xb
+ 2700 0018 3E       		.uleb128 0x3e
+ 2701 0019 0B       		.uleb128 0xb
+ 2702 001a 03       		.uleb128 0x3
+ 2703 001b 0E       		.uleb128 0xe
+ 2704 001c 00       		.byte	0
+ 2705 001d 00       		.byte	0
+ 2706 001e 03       		.uleb128 0x3
+ 2707 001f 16       		.uleb128 0x16
+ 2708 0020 00       		.byte	0
+ 2709 0021 03       		.uleb128 0x3
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 50
+
+
+ 2710 0022 0E       		.uleb128 0xe
+ 2711 0023 3A       		.uleb128 0x3a
+ 2712 0024 0B       		.uleb128 0xb
+ 2713 0025 3B       		.uleb128 0x3b
+ 2714 0026 0B       		.uleb128 0xb
+ 2715 0027 49       		.uleb128 0x49
+ 2716 0028 13       		.uleb128 0x13
+ 2717 0029 00       		.byte	0
+ 2718 002a 00       		.byte	0
+ 2719 002b 04       		.uleb128 0x4
+ 2720 002c 24       		.uleb128 0x24
+ 2721 002d 00       		.byte	0
+ 2722 002e 0B       		.uleb128 0xb
+ 2723 002f 0B       		.uleb128 0xb
+ 2724 0030 3E       		.uleb128 0x3e
+ 2725 0031 0B       		.uleb128 0xb
+ 2726 0032 03       		.uleb128 0x3
+ 2727 0033 08       		.uleb128 0x8
+ 2728 0034 00       		.byte	0
+ 2729 0035 00       		.byte	0
+ 2730 0036 05       		.uleb128 0x5
+ 2731 0037 35       		.uleb128 0x35
+ 2732 0038 00       		.byte	0
+ 2733 0039 49       		.uleb128 0x49
+ 2734 003a 13       		.uleb128 0x13
+ 2735 003b 00       		.byte	0
+ 2736 003c 00       		.byte	0
+ 2737 003d 06       		.uleb128 0x6
+ 2738 003e 13       		.uleb128 0x13
+ 2739 003f 01       		.byte	0x1
+ 2740 0040 0B       		.uleb128 0xb
+ 2741 0041 0B       		.uleb128 0xb
+ 2742 0042 3A       		.uleb128 0x3a
+ 2743 0043 0B       		.uleb128 0xb
+ 2744 0044 3B       		.uleb128 0x3b
+ 2745 0045 0B       		.uleb128 0xb
+ 2746 0046 01       		.uleb128 0x1
+ 2747 0047 13       		.uleb128 0x13
+ 2748 0048 00       		.byte	0
+ 2749 0049 00       		.byte	0
+ 2750 004a 07       		.uleb128 0x7
+ 2751 004b 0D       		.uleb128 0xd
+ 2752 004c 00       		.byte	0
+ 2753 004d 03       		.uleb128 0x3
+ 2754 004e 0E       		.uleb128 0xe
+ 2755 004f 3A       		.uleb128 0x3a
+ 2756 0050 0B       		.uleb128 0xb
+ 2757 0051 3B       		.uleb128 0x3b
+ 2758 0052 0B       		.uleb128 0xb
+ 2759 0053 49       		.uleb128 0x49
+ 2760 0054 13       		.uleb128 0x13
+ 2761 0055 38       		.uleb128 0x38
+ 2762 0056 0B       		.uleb128 0xb
+ 2763 0057 00       		.byte	0
+ 2764 0058 00       		.byte	0
+ 2765 0059 08       		.uleb128 0x8
+ 2766 005a 0F       		.uleb128 0xf
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 51
+
+
+ 2767 005b 00       		.byte	0
+ 2768 005c 0B       		.uleb128 0xb
+ 2769 005d 0B       		.uleb128 0xb
+ 2770 005e 00       		.byte	0
+ 2771 005f 00       		.byte	0
+ 2772 0060 09       		.uleb128 0x9
+ 2773 0061 04       		.uleb128 0x4
+ 2774 0062 01       		.byte	0x1
+ 2775 0063 0B       		.uleb128 0xb
+ 2776 0064 0B       		.uleb128 0xb
+ 2777 0065 49       		.uleb128 0x49
+ 2778 0066 13       		.uleb128 0x13
+ 2779 0067 3A       		.uleb128 0x3a
+ 2780 0068 0B       		.uleb128 0xb
+ 2781 0069 3B       		.uleb128 0x3b
+ 2782 006a 05       		.uleb128 0x5
+ 2783 006b 01       		.uleb128 0x1
+ 2784 006c 13       		.uleb128 0x13
+ 2785 006d 00       		.byte	0
+ 2786 006e 00       		.byte	0
+ 2787 006f 0A       		.uleb128 0xa
+ 2788 0070 28       		.uleb128 0x28
+ 2789 0071 00       		.byte	0
+ 2790 0072 03       		.uleb128 0x3
+ 2791 0073 0E       		.uleb128 0xe
+ 2792 0074 1C       		.uleb128 0x1c
+ 2793 0075 0B       		.uleb128 0xb
+ 2794 0076 00       		.byte	0
+ 2795 0077 00       		.byte	0
+ 2796 0078 0B       		.uleb128 0xb
+ 2797 0079 16       		.uleb128 0x16
+ 2798 007a 00       		.byte	0
+ 2799 007b 03       		.uleb128 0x3
+ 2800 007c 0E       		.uleb128 0xe
+ 2801 007d 3A       		.uleb128 0x3a
+ 2802 007e 0B       		.uleb128 0xb
+ 2803 007f 3B       		.uleb128 0x3b
+ 2804 0080 05       		.uleb128 0x5
+ 2805 0081 49       		.uleb128 0x49
+ 2806 0082 13       		.uleb128 0x13
+ 2807 0083 00       		.byte	0
+ 2808 0084 00       		.byte	0
+ 2809 0085 0C       		.uleb128 0xc
+ 2810 0086 13       		.uleb128 0x13
+ 2811 0087 01       		.byte	0x1
+ 2812 0088 0B       		.uleb128 0xb
+ 2813 0089 0B       		.uleb128 0xb
+ 2814 008a 3A       		.uleb128 0x3a
+ 2815 008b 0B       		.uleb128 0xb
+ 2816 008c 3B       		.uleb128 0x3b
+ 2817 008d 05       		.uleb128 0x5
+ 2818 008e 01       		.uleb128 0x1
+ 2819 008f 13       		.uleb128 0x13
+ 2820 0090 00       		.byte	0
+ 2821 0091 00       		.byte	0
+ 2822 0092 0D       		.uleb128 0xd
+ 2823 0093 0D       		.uleb128 0xd
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 52
+
+
+ 2824 0094 00       		.byte	0
+ 2825 0095 03       		.uleb128 0x3
+ 2826 0096 0E       		.uleb128 0xe
+ 2827 0097 3A       		.uleb128 0x3a
+ 2828 0098 0B       		.uleb128 0xb
+ 2829 0099 3B       		.uleb128 0x3b
+ 2830 009a 05       		.uleb128 0x5
+ 2831 009b 49       		.uleb128 0x49
+ 2832 009c 13       		.uleb128 0x13
+ 2833 009d 38       		.uleb128 0x38
+ 2834 009e 0B       		.uleb128 0xb
+ 2835 009f 00       		.byte	0
+ 2836 00a0 00       		.byte	0
+ 2837 00a1 0E       		.uleb128 0xe
+ 2838 00a2 01       		.uleb128 0x1
+ 2839 00a3 01       		.byte	0x1
+ 2840 00a4 49       		.uleb128 0x49
+ 2841 00a5 13       		.uleb128 0x13
+ 2842 00a6 01       		.uleb128 0x1
+ 2843 00a7 13       		.uleb128 0x13
+ 2844 00a8 00       		.byte	0
+ 2845 00a9 00       		.byte	0
+ 2846 00aa 0F       		.uleb128 0xf
+ 2847 00ab 21       		.uleb128 0x21
+ 2848 00ac 00       		.byte	0
+ 2849 00ad 49       		.uleb128 0x49
+ 2850 00ae 13       		.uleb128 0x13
+ 2851 00af 2F       		.uleb128 0x2f
+ 2852 00b0 0B       		.uleb128 0xb
+ 2853 00b1 00       		.byte	0
+ 2854 00b2 00       		.byte	0
+ 2855 00b3 10       		.uleb128 0x10
+ 2856 00b4 0F       		.uleb128 0xf
+ 2857 00b5 00       		.byte	0
+ 2858 00b6 0B       		.uleb128 0xb
+ 2859 00b7 0B       		.uleb128 0xb
+ 2860 00b8 49       		.uleb128 0x49
+ 2861 00b9 13       		.uleb128 0x13
+ 2862 00ba 00       		.byte	0
+ 2863 00bb 00       		.byte	0
+ 2864 00bc 11       		.uleb128 0x11
+ 2865 00bd 15       		.uleb128 0x15
+ 2866 00be 01       		.byte	0x1
+ 2867 00bf 27       		.uleb128 0x27
+ 2868 00c0 19       		.uleb128 0x19
+ 2869 00c1 01       		.uleb128 0x1
+ 2870 00c2 13       		.uleb128 0x13
+ 2871 00c3 00       		.byte	0
+ 2872 00c4 00       		.byte	0
+ 2873 00c5 12       		.uleb128 0x12
+ 2874 00c6 05       		.uleb128 0x5
+ 2875 00c7 00       		.byte	0
+ 2876 00c8 49       		.uleb128 0x49
+ 2877 00c9 13       		.uleb128 0x13
+ 2878 00ca 00       		.byte	0
+ 2879 00cb 00       		.byte	0
+ 2880 00cc 13       		.uleb128 0x13
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 53
+
+
+ 2881 00cd 15       		.uleb128 0x15
+ 2882 00ce 01       		.byte	0x1
+ 2883 00cf 27       		.uleb128 0x27
+ 2884 00d0 19       		.uleb128 0x19
+ 2885 00d1 49       		.uleb128 0x49
+ 2886 00d2 13       		.uleb128 0x13
+ 2887 00d3 01       		.uleb128 0x1
+ 2888 00d4 13       		.uleb128 0x13
+ 2889 00d5 00       		.byte	0
+ 2890 00d6 00       		.byte	0
+ 2891 00d7 14       		.uleb128 0x14
+ 2892 00d8 13       		.uleb128 0x13
+ 2893 00d9 01       		.byte	0x1
+ 2894 00da 03       		.uleb128 0x3
+ 2895 00db 0E       		.uleb128 0xe
+ 2896 00dc 0B       		.uleb128 0xb
+ 2897 00dd 0B       		.uleb128 0xb
+ 2898 00de 3A       		.uleb128 0x3a
+ 2899 00df 0B       		.uleb128 0xb
+ 2900 00e0 3B       		.uleb128 0x3b
+ 2901 00e1 05       		.uleb128 0x5
+ 2902 00e2 01       		.uleb128 0x1
+ 2903 00e3 13       		.uleb128 0x13
+ 2904 00e4 00       		.byte	0
+ 2905 00e5 00       		.byte	0
+ 2906 00e6 15       		.uleb128 0x15
+ 2907 00e7 13       		.uleb128 0x13
+ 2908 00e8 01       		.byte	0x1
+ 2909 00e9 03       		.uleb128 0x3
+ 2910 00ea 0E       		.uleb128 0xe
+ 2911 00eb 0B       		.uleb128 0xb
+ 2912 00ec 0B       		.uleb128 0xb
+ 2913 00ed 3A       		.uleb128 0x3a
+ 2914 00ee 0B       		.uleb128 0xb
+ 2915 00ef 3B       		.uleb128 0x3b
+ 2916 00f0 0B       		.uleb128 0xb
+ 2917 00f1 01       		.uleb128 0x1
+ 2918 00f2 13       		.uleb128 0x13
+ 2919 00f3 00       		.byte	0
+ 2920 00f4 00       		.byte	0
+ 2921 00f5 16       		.uleb128 0x16
+ 2922 00f6 26       		.uleb128 0x26
+ 2923 00f7 00       		.byte	0
+ 2924 00f8 49       		.uleb128 0x49
+ 2925 00f9 13       		.uleb128 0x13
+ 2926 00fa 00       		.byte	0
+ 2927 00fb 00       		.byte	0
+ 2928 00fc 17       		.uleb128 0x17
+ 2929 00fd 0D       		.uleb128 0xd
+ 2930 00fe 00       		.byte	0
+ 2931 00ff 03       		.uleb128 0x3
+ 2932 0100 08       		.uleb128 0x8
+ 2933 0101 3A       		.uleb128 0x3a
+ 2934 0102 0B       		.uleb128 0xb
+ 2935 0103 3B       		.uleb128 0x3b
+ 2936 0104 0B       		.uleb128 0xb
+ 2937 0105 49       		.uleb128 0x49
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 54
+
+
+ 2938 0106 13       		.uleb128 0x13
+ 2939 0107 38       		.uleb128 0x38
+ 2940 0108 0B       		.uleb128 0xb
+ 2941 0109 00       		.byte	0
+ 2942 010a 00       		.byte	0
+ 2943 010b 18       		.uleb128 0x18
+ 2944 010c 2E       		.uleb128 0x2e
+ 2945 010d 01       		.byte	0x1
+ 2946 010e 3F       		.uleb128 0x3f
+ 2947 010f 19       		.uleb128 0x19
+ 2948 0110 03       		.uleb128 0x3
+ 2949 0111 0E       		.uleb128 0xe
+ 2950 0112 3A       		.uleb128 0x3a
+ 2951 0113 0B       		.uleb128 0xb
+ 2952 0114 3B       		.uleb128 0x3b
+ 2953 0115 0B       		.uleb128 0xb
+ 2954 0116 27       		.uleb128 0x27
+ 2955 0117 19       		.uleb128 0x19
+ 2956 0118 11       		.uleb128 0x11
+ 2957 0119 01       		.uleb128 0x1
+ 2958 011a 12       		.uleb128 0x12
+ 2959 011b 06       		.uleb128 0x6
+ 2960 011c 40       		.uleb128 0x40
+ 2961 011d 18       		.uleb128 0x18
+ 2962 011e 9742     		.uleb128 0x2117
+ 2963 0120 19       		.uleb128 0x19
+ 2964 0121 01       		.uleb128 0x1
+ 2965 0122 13       		.uleb128 0x13
+ 2966 0123 00       		.byte	0
+ 2967 0124 00       		.byte	0
+ 2968 0125 19       		.uleb128 0x19
+ 2969 0126 05       		.uleb128 0x5
+ 2970 0127 00       		.byte	0
+ 2971 0128 03       		.uleb128 0x3
+ 2972 0129 0E       		.uleb128 0xe
+ 2973 012a 3A       		.uleb128 0x3a
+ 2974 012b 0B       		.uleb128 0xb
+ 2975 012c 3B       		.uleb128 0x3b
+ 2976 012d 0B       		.uleb128 0xb
+ 2977 012e 49       		.uleb128 0x49
+ 2978 012f 13       		.uleb128 0x13
+ 2979 0130 02       		.uleb128 0x2
+ 2980 0131 17       		.uleb128 0x17
+ 2981 0132 00       		.byte	0
+ 2982 0133 00       		.byte	0
+ 2983 0134 1A       		.uleb128 0x1a
+ 2984 0135 898201   		.uleb128 0x4109
+ 2985 0138 01       		.byte	0x1
+ 2986 0139 11       		.uleb128 0x11
+ 2987 013a 01       		.uleb128 0x1
+ 2988 013b 31       		.uleb128 0x31
+ 2989 013c 13       		.uleb128 0x13
+ 2990 013d 00       		.byte	0
+ 2991 013e 00       		.byte	0
+ 2992 013f 1B       		.uleb128 0x1b
+ 2993 0140 8A8201   		.uleb128 0x410a
+ 2994 0143 00       		.byte	0
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 55
+
+
+ 2995 0144 02       		.uleb128 0x2
+ 2996 0145 18       		.uleb128 0x18
+ 2997 0146 9142     		.uleb128 0x2111
+ 2998 0148 18       		.uleb128 0x18
+ 2999 0149 00       		.byte	0
+ 3000 014a 00       		.byte	0
+ 3001 014b 1C       		.uleb128 0x1c
+ 3002 014c 898201   		.uleb128 0x4109
+ 3003 014f 01       		.byte	0x1
+ 3004 0150 11       		.uleb128 0x11
+ 3005 0151 01       		.uleb128 0x1
+ 3006 0152 31       		.uleb128 0x31
+ 3007 0153 13       		.uleb128 0x13
+ 3008 0154 01       		.uleb128 0x1
+ 3009 0155 13       		.uleb128 0x13
+ 3010 0156 00       		.byte	0
+ 3011 0157 00       		.byte	0
+ 3012 0158 1D       		.uleb128 0x1d
+ 3013 0159 34       		.uleb128 0x34
+ 3014 015a 00       		.byte	0
+ 3015 015b 03       		.uleb128 0x3
+ 3016 015c 0E       		.uleb128 0xe
+ 3017 015d 3A       		.uleb128 0x3a
+ 3018 015e 0B       		.uleb128 0xb
+ 3019 015f 3B       		.uleb128 0x3b
+ 3020 0160 05       		.uleb128 0x5
+ 3021 0161 49       		.uleb128 0x49
+ 3022 0162 13       		.uleb128 0x13
+ 3023 0163 3F       		.uleb128 0x3f
+ 3024 0164 19       		.uleb128 0x19
+ 3025 0165 3C       		.uleb128 0x3c
+ 3026 0166 19       		.uleb128 0x19
+ 3027 0167 00       		.byte	0
+ 3028 0168 00       		.byte	0
+ 3029 0169 1E       		.uleb128 0x1e
+ 3030 016a 34       		.uleb128 0x34
+ 3031 016b 00       		.byte	0
+ 3032 016c 03       		.uleb128 0x3
+ 3033 016d 0E       		.uleb128 0xe
+ 3034 016e 3A       		.uleb128 0x3a
+ 3035 016f 0B       		.uleb128 0xb
+ 3036 0170 3B       		.uleb128 0x3b
+ 3037 0171 0B       		.uleb128 0xb
+ 3038 0172 49       		.uleb128 0x49
+ 3039 0173 13       		.uleb128 0x13
+ 3040 0174 3F       		.uleb128 0x3f
+ 3041 0175 19       		.uleb128 0x19
+ 3042 0176 3C       		.uleb128 0x3c
+ 3043 0177 19       		.uleb128 0x19
+ 3044 0178 00       		.byte	0
+ 3045 0179 00       		.byte	0
+ 3046 017a 1F       		.uleb128 0x1f
+ 3047 017b 34       		.uleb128 0x34
+ 3048 017c 00       		.byte	0
+ 3049 017d 03       		.uleb128 0x3
+ 3050 017e 0E       		.uleb128 0xe
+ 3051 017f 3A       		.uleb128 0x3a
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 56
+
+
+ 3052 0180 0B       		.uleb128 0xb
+ 3053 0181 3B       		.uleb128 0x3b
+ 3054 0182 0B       		.uleb128 0xb
+ 3055 0183 49       		.uleb128 0x49
+ 3056 0184 13       		.uleb128 0x13
+ 3057 0185 3F       		.uleb128 0x3f
+ 3058 0186 19       		.uleb128 0x19
+ 3059 0187 02       		.uleb128 0x2
+ 3060 0188 18       		.uleb128 0x18
+ 3061 0189 00       		.byte	0
+ 3062 018a 00       		.byte	0
+ 3063 018b 20       		.uleb128 0x20
+ 3064 018c 2E       		.uleb128 0x2e
+ 3065 018d 00       		.byte	0
+ 3066 018e 3F       		.uleb128 0x3f
+ 3067 018f 19       		.uleb128 0x19
+ 3068 0190 3C       		.uleb128 0x3c
+ 3069 0191 19       		.uleb128 0x19
+ 3070 0192 6E       		.uleb128 0x6e
+ 3071 0193 0E       		.uleb128 0xe
+ 3072 0194 03       		.uleb128 0x3
+ 3073 0195 0E       		.uleb128 0xe
+ 3074 0196 3A       		.uleb128 0x3a
+ 3075 0197 0B       		.uleb128 0xb
+ 3076 0198 3B       		.uleb128 0x3b
+ 3077 0199 0B       		.uleb128 0xb
+ 3078 019a 00       		.byte	0
+ 3079 019b 00       		.byte	0
+ 3080 019c 21       		.uleb128 0x21
+ 3081 019d 2E       		.uleb128 0x2e
+ 3082 019e 00       		.byte	0
+ 3083 019f 3F       		.uleb128 0x3f
+ 3084 01a0 19       		.uleb128 0x19
+ 3085 01a1 3C       		.uleb128 0x3c
+ 3086 01a2 19       		.uleb128 0x19
+ 3087 01a3 6E       		.uleb128 0x6e
+ 3088 01a4 0E       		.uleb128 0xe
+ 3089 01a5 03       		.uleb128 0x3
+ 3090 01a6 0E       		.uleb128 0xe
+ 3091 01a7 3A       		.uleb128 0x3a
+ 3092 01a8 0B       		.uleb128 0xb
+ 3093 01a9 3B       		.uleb128 0x3b
+ 3094 01aa 05       		.uleb128 0x5
+ 3095 01ab 00       		.byte	0
+ 3096 01ac 00       		.byte	0
+ 3097 01ad 00       		.byte	0
+ 3098              		.section	.debug_loc,"",%progbits
+ 3099              	.Ldebug_loc0:
+ 3100              	.LLST0:
+ 3101 0000 00000000 		.4byte	.LVL0
+ 3102 0004 05000000 		.4byte	.LVL1-1
+ 3103 0008 0100     		.2byte	0x1
+ 3104 000a 50       		.byte	0x50
+ 3105 000b 05000000 		.4byte	.LVL1-1
+ 3106 000f 08000000 		.4byte	.LFE756
+ 3107 0013 0400     		.2byte	0x4
+ 3108 0015 F3       		.byte	0xf3
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 57
+
+
+ 3109 0016 01       		.uleb128 0x1
+ 3110 0017 50       		.byte	0x50
+ 3111 0018 9F       		.byte	0x9f
+ 3112 0019 00000000 		.4byte	0
+ 3113 001d 00000000 		.4byte	0
+ 3114              	.LLST1:
+ 3115 0021 00000000 		.4byte	.LVL0
+ 3116 0025 05000000 		.4byte	.LVL1-1
+ 3117 0029 0100     		.2byte	0x1
+ 3118 002b 51       		.byte	0x51
+ 3119 002c 05000000 		.4byte	.LVL1-1
+ 3120 0030 08000000 		.4byte	.LFE756
+ 3121 0034 0400     		.2byte	0x4
+ 3122 0036 F3       		.byte	0xf3
+ 3123 0037 01       		.uleb128 0x1
+ 3124 0038 51       		.byte	0x51
+ 3125 0039 9F       		.byte	0x9f
+ 3126 003a 00000000 		.4byte	0
+ 3127 003e 00000000 		.4byte	0
+ 3128              	.LLST2:
+ 3129 0042 00000000 		.4byte	.LVL0
+ 3130 0046 05000000 		.4byte	.LVL1-1
+ 3131 004a 0100     		.2byte	0x1
+ 3132 004c 52       		.byte	0x52
+ 3133 004d 05000000 		.4byte	.LVL1-1
+ 3134 0051 08000000 		.4byte	.LFE756
+ 3135 0055 0400     		.2byte	0x4
+ 3136 0057 F3       		.byte	0xf3
+ 3137 0058 01       		.uleb128 0x1
+ 3138 0059 52       		.byte	0x52
+ 3139 005a 9F       		.byte	0x9f
+ 3140 005b 00000000 		.4byte	0
+ 3141 005f 00000000 		.4byte	0
+ 3142              	.LLST3:
+ 3143 0063 00000000 		.4byte	.LVL0
+ 3144 0067 05000000 		.4byte	.LVL1-1
+ 3145 006b 0100     		.2byte	0x1
+ 3146 006d 53       		.byte	0x53
+ 3147 006e 05000000 		.4byte	.LVL1-1
+ 3148 0072 08000000 		.4byte	.LFE756
+ 3149 0076 0400     		.2byte	0x4
+ 3150 0078 F3       		.byte	0xf3
+ 3151 0079 01       		.uleb128 0x1
+ 3152 007a 53       		.byte	0x53
+ 3153 007b 9F       		.byte	0x9f
+ 3154 007c 00000000 		.4byte	0
+ 3155 0080 00000000 		.4byte	0
+ 3156              	.LLST4:
+ 3157 0084 00000000 		.4byte	.LVL28
+ 3158 0088 0B000000 		.4byte	.LVL30-1
+ 3159 008c 0100     		.2byte	0x1
+ 3160 008e 50       		.byte	0x50
+ 3161 008f 0B000000 		.4byte	.LVL30-1
+ 3162 0093 0E000000 		.4byte	.LFE764
+ 3163 0097 0400     		.2byte	0x4
+ 3164 0099 F3       		.byte	0xf3
+ 3165 009a 01       		.uleb128 0x1
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 58
+
+
+ 3166 009b 50       		.byte	0x50
+ 3167 009c 9F       		.byte	0x9f
+ 3168 009d 00000000 		.4byte	0
+ 3169 00a1 00000000 		.4byte	0
+ 3170              	.LLST5:
+ 3171 00a5 00000000 		.4byte	.LVL28
+ 3172 00a9 08000000 		.4byte	.LVL29
+ 3173 00ad 0100     		.2byte	0x1
+ 3174 00af 51       		.byte	0x51
+ 3175 00b0 08000000 		.4byte	.LVL29
+ 3176 00b4 0B000000 		.4byte	.LVL30-1
+ 3177 00b8 0100     		.2byte	0x1
+ 3178 00ba 52       		.byte	0x52
+ 3179 00bb 0B000000 		.4byte	.LVL30-1
+ 3180 00bf 0E000000 		.4byte	.LFE764
+ 3181 00c3 0400     		.2byte	0x4
+ 3182 00c5 F3       		.byte	0xf3
+ 3183 00c6 01       		.uleb128 0x1
+ 3184 00c7 51       		.byte	0x51
+ 3185 00c8 9F       		.byte	0x9f
+ 3186 00c9 00000000 		.4byte	0
+ 3187 00cd 00000000 		.4byte	0
+ 3188              		.section	.debug_aranges,"",%progbits
+ 3189 0000 5C000000 		.4byte	0x5c
+ 3190 0004 0200     		.2byte	0x2
+ 3191 0006 00000000 		.4byte	.Ldebug_info0
+ 3192 000a 04       		.byte	0x4
+ 3193 000b 00       		.byte	0
+ 3194 000c 0000     		.2byte	0
+ 3195 000e 0000     		.2byte	0
+ 3196 0010 00000000 		.4byte	.LFB756
+ 3197 0014 08000000 		.4byte	.LFE756-.LFB756
+ 3198 0018 00000000 		.4byte	.LFB757
+ 3199 001c 2C000000 		.4byte	.LFE757-.LFB757
+ 3200 0020 00000000 		.4byte	.LFB758
+ 3201 0024 2A000000 		.4byte	.LFE758-.LFB758
+ 3202 0028 00000000 		.4byte	.LFB759
+ 3203 002c 16000000 		.4byte	.LFE759-.LFB759
+ 3204 0030 00000000 		.4byte	.LFB760
+ 3205 0034 30000000 		.4byte	.LFE760-.LFB760
+ 3206 0038 00000000 		.4byte	.LFB761
+ 3207 003c 30000000 		.4byte	.LFE761-.LFB761
+ 3208 0040 00000000 		.4byte	.LFB762
+ 3209 0044 30000000 		.4byte	.LFE762-.LFB762
+ 3210 0048 00000000 		.4byte	.LFB763
+ 3211 004c 30000000 		.4byte	.LFE763-.LFB763
+ 3212 0050 00000000 		.4byte	.LFB764
+ 3213 0054 0E000000 		.4byte	.LFE764-.LFB764
+ 3214 0058 00000000 		.4byte	0
+ 3215 005c 00000000 		.4byte	0
+ 3216              		.section	.debug_ranges,"",%progbits
+ 3217              	.Ldebug_ranges0:
+ 3218 0000 00000000 		.4byte	.LFB756
+ 3219 0004 08000000 		.4byte	.LFE756
+ 3220 0008 00000000 		.4byte	.LFB757
+ 3221 000c 2C000000 		.4byte	.LFE757
+ 3222 0010 00000000 		.4byte	.LFB758
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 59
+
+
+ 3223 0014 2A000000 		.4byte	.LFE758
+ 3224 0018 00000000 		.4byte	.LFB759
+ 3225 001c 16000000 		.4byte	.LFE759
+ 3226 0020 00000000 		.4byte	.LFB760
+ 3227 0024 30000000 		.4byte	.LFE760
+ 3228 0028 00000000 		.4byte	.LFB761
+ 3229 002c 30000000 		.4byte	.LFE761
+ 3230 0030 00000000 		.4byte	.LFB762
+ 3231 0034 30000000 		.4byte	.LFE762
+ 3232 0038 00000000 		.4byte	.LFB763
+ 3233 003c 30000000 		.4byte	.LFE763
+ 3234 0040 00000000 		.4byte	.LFB764
+ 3235 0044 0E000000 		.4byte	.LFE764
+ 3236 0048 00000000 		.4byte	0
+ 3237 004c 00000000 		.4byte	0
+ 3238              		.section	.debug_line,"",%progbits
+ 3239              	.Ldebug_line0:
+ 3240 0000 21040000 		.section	.debug_str,"MS",%progbits,1
+ 3240      02007503 
+ 3240      00000201 
+ 3240      FB0E0D00 
+ 3240      01010101 
+ 3241              	.LASF160:
+ 3242 0000 63795F63 		.ascii	"cy_cb_scb_spi_handle_events_t\000"
+ 3242      625F7363 
+ 3242      625F7370 
+ 3242      695F6861 
+ 3242      6E646C65 
+ 3243              	.LASF198:
+ 3244 001e 73746F70 		.ascii	"stopInputMode\000"
+ 3244      496E7075 
+ 3244      744D6F64 
+ 3244      6500
+ 3245              	.LASF241:
+ 3246 002c 63795F64 		.ascii	"cy_device\000"
+ 3246      65766963 
+ 3246      6500
+ 3247              	.LASF92:
+ 3248 0036 63707573 		.ascii	"cpussCm0ClockCtlOffset\000"
+ 3248      73436D30 
+ 3248      436C6F63 
+ 3248      6B43746C 
+ 3248      4F666673 
+ 3249              	.LASF246:
+ 3250 004d 50574D5F 		.ascii	"PWM_Trig_config\000"
+ 3250      54726967 
+ 3250      5F636F6E 
+ 3250      66696700 
+ 3251              	.LASF141:
+ 3252 005d 6D617374 		.ascii	"masterStatus\000"
+ 3252      65725374 
+ 3252      61747573 
+ 3252      00
+ 3253              	.LASF231:
+ 3254 006a 6D6F746F 		.ascii	"motor_backward\000"
+ 3254      725F6261 
+ 3254      636B7761 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 60
+
+
+ 3254      726400
+ 3255              	.LASF174:
+ 3256 0079 74785374 		.ascii	"txStatus\000"
+ 3256      61747573 
+ 3256      00
+ 3257              	.LASF24:
+ 3258 0082 70657269 		.ascii	"periBase\000"
+ 3258      42617365 
+ 3258      00
+ 3259              	.LASF233:
+ 3260 008b 6D6F746F 		.ascii	"motor_strong_right\000"
+ 3260      725F7374 
+ 3260      726F6E67 
+ 3260      5F726967 
+ 3260      687400
+ 3261              	.LASF23:
+ 3262 009e 666C6173 		.ascii	"flashcBase\000"
+ 3262      68634261 
+ 3262      736500
+ 3263              	.LASF119:
+ 3264 00a9 73616D70 		.ascii	"sampleTime01\000"
+ 3264      6C655469 
+ 3264      6D653031 
+ 3264      00
+ 3265              	.LASF100:
+ 3266 00b6 63707573 		.ascii	"cpussCm0NmiCtlOffset\000"
+ 3266      73436D30 
+ 3266      4E6D6943 
+ 3266      746C4F66 
+ 3266      66736574 
+ 3267              	.LASF70:
+ 3268 00cb 64774368 		.ascii	"dwChSize\000"
+ 3268      53697A65 
+ 3268      00
+ 3269              	.LASF244:
+ 3270 00d4 4932435F 		.ascii	"I2C_Main_context\000"
+ 3270      4D61696E 
+ 3270      5F636F6E 
+ 3270      74657874 
+ 3270      00
+ 3271              	.LASF148:
+ 3272 00e5 736C6176 		.ascii	"slaveStatus\000"
+ 3272      65537461 
+ 3272      74757300 
+ 3273              	.LASF13:
+ 3274 00f1 756E7369 		.ascii	"unsigned int\000"
+ 3274      676E6564 
+ 3274      20696E74 
+ 3274      00
+ 3275              	.LASF136:
+ 3276 00fe 63795F63 		.ascii	"cy_cb_scb_i2c_handle_events_t\000"
+ 3276      625F7363 
+ 3276      625F6932 
+ 3276      635F6861 
+ 3276      6E646C65 
+ 3277              	.LASF146:
+ 3278 011c 6D617374 		.ascii	"masterBufferIdx\000"
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 61
+
+
+ 3278      65724275 
+ 3278      66666572 
+ 3278      49647800 
+ 3279              	.LASF52:
+ 3280 012c 736D6966 		.ascii	"smifDeviceNr\000"
+ 3280      44657669 
+ 3280      63654E72 
+ 3280      00
+ 3281              	.LASF115:
+ 3282 0139 43595F53 		.ascii	"CY_SAR_RANGE_COND_OUTSIDE\000"
+ 3282      41525F52 
+ 3282      414E4745 
+ 3282      5F434F4E 
+ 3282      445F4F55 
+ 3283              	.LASF82:
+ 3284 0153 70657269 		.ascii	"periDivCmdPaTypeSelPos\000"
+ 3284      44697643 
+ 3284      6D645061 
+ 3284      54797065 
+ 3284      53656C50 
+ 3285              	.LASF169:
+ 3286 016a 74784275 		.ascii	"txBufIdx\000"
+ 3286      66496478 
+ 3286      00
+ 3287              	.LASF197:
+ 3288 0173 73746172 		.ascii	"startInput\000"
+ 3288      74496E70 
+ 3288      757400
+ 3289              	.LASF7:
+ 3290 017e 5F5F696E 		.ascii	"__int32_t\000"
+ 3290      7433325F 
+ 3290      7400
+ 3291              	.LASF48:
+ 3292 0188 73727373 		.ascii	"srssNumClkpath\000"
+ 3292      4E756D43 
+ 3292      6C6B7061 
+ 3292      746800
+ 3293              	.LASF22:
+ 3294 0197 63707573 		.ascii	"cpussBase\000"
+ 3294      73426173 
+ 3294      6500
+ 3295              	.LASF218:
+ 3296 01a1 6368616E 		.ascii	"channelBase\000"
+ 3296      6E656C42 
+ 3296      61736500 
+ 3297              	.LASF154:
+ 3298 01ad 736C6176 		.ascii	"slaveRxBuffer\000"
+ 3298      65527842 
+ 3298      75666665 
+ 3298      7200
+ 3299              	.LASF46:
+ 3300 01bb 63707573 		.ascii	"cpussFmIrq\000"
+ 3300      73466D49 
+ 3300      727100
+ 3301              	.LASF245:
+ 3302 01c6 55415254 		.ascii	"UART_Debug_context\000"
+ 3302      5F446562 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 62
+
+
+ 3302      75675F63 
+ 3302      6F6E7465 
+ 3302      787400
+ 3303              	.LASF220:
+ 3304 01d9 6877436F 		.ascii	"hwConfigStc\000"
+ 3304      6E666967 
+ 3304      53746300 
+ 3305              	.LASF158:
+ 3306 01e5 63624164 		.ascii	"cbAddr\000"
+ 3306      647200
+ 3307              	.LASF133:
+ 3308 01ec 43595F53 		.ascii	"CY_SCB_I2C_ACK\000"
+ 3308      43425F49 
+ 3308      32435F41 
+ 3308      434B00
+ 3309              	.LASF199:
+ 3310 01fb 73746F70 		.ascii	"stopInput\000"
+ 3310      496E7075 
+ 3310      7400
+ 3311              	.LASF177:
+ 3312 0205 72785269 		.ascii	"rxRingBufSize\000"
+ 3312      6E674275 
+ 3312      6653697A 
+ 3312      6500
+ 3313              	.LASF204:
+ 3314 0213 70776D4D 		.ascii	"pwmMode\000"
+ 3314      6F646500 
+ 3315              	.LASF78:
+ 3316 021b 70657269 		.ascii	"periTrGrSize\000"
+ 3316      54724772 
+ 3316      53697A65 
+ 3316      00
+ 3317              	.LASF81:
+ 3318 0228 70657269 		.ascii	"periDivCmdPaDivSelPos\000"
+ 3318      44697643 
+ 3318      6D645061 
+ 3318      44697653 
+ 3318      656C506F 
+ 3319              	.LASF58:
+ 3320 023e 63727970 		.ascii	"cryptoMemSize\000"
+ 3320      746F4D65 
+ 3320      6D53697A 
+ 3320      6500
+ 3321              	.LASF126:
+ 3322 024c 73617449 		.ascii	"satIntrMask\000"
+ 3322      6E74724D 
+ 3322      61736B00 
+ 3323              	.LASF104:
+ 3324 0258 63707573 		.ascii	"cpussRam1Ctl0\000"
+ 3324      7352616D 
+ 3324      3143746C 
+ 3324      3000
+ 3325              	.LASF106:
+ 3326 0266 69706353 		.ascii	"ipcStructSize\000"
+ 3326      74727563 
+ 3326      7453697A 
+ 3326      6500
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 63
+
+
+ 3327              	.LASF134:
+ 3328 0274 43595F53 		.ascii	"CY_SCB_I2C_NAK\000"
+ 3328      43425F49 
+ 3328      32435F4E 
+ 3328      414B00
+ 3329              	.LASF137:
+ 3330 0283 63795F63 		.ascii	"cy_cb_scb_i2c_handle_addr_t\000"
+ 3330      625F7363 
+ 3330      625F6932 
+ 3330      635F6861 
+ 3330      6E646C65 
+ 3331              	.LASF188:
+ 3332 029f 636F6D70 		.ascii	"compare0\000"
+ 3332      61726530 
+ 3332      00
+ 3333              	.LASF189:
+ 3334 02a8 636F6D70 		.ascii	"compare1\000"
+ 3334      61726531 
+ 3334      00
+ 3335              	.LASF254:
+ 3336 02b1 474E5520 		.ascii	"GNU C11 5.4.1 20160609 (release) [ARM/embedded-5-br"
+ 3336      43313120 
+ 3336      352E342E 
+ 3336      31203230 
+ 3336      31363036 
+ 3337 02e4 616E6368 		.ascii	"anch revision 237715] -mcpu=cortex-m4 -mfloat-abi=s"
+ 3337      20726576 
+ 3337      6973696F 
+ 3337      6E203233 
+ 3337      37373135 
+ 3338 0317 6F667466 		.ascii	"oftfp -mfpu=fpv4-sp-d16 -mthumb -g -Og -ffunction-s"
+ 3338      70202D6D 
+ 3338      6670753D 
+ 3338      66707634 
+ 3338      2D73702D 
+ 3339 034a 65637469 		.ascii	"ections -ffat-lto-objects\000"
+ 3339      6F6E7320 
+ 3339      2D666661 
+ 3339      742D6C74 
+ 3339      6F2D6F62 
+ 3340              	.LASF40:
+ 3341 0364 70726F74 		.ascii	"protVersion\000"
+ 3341      56657273 
+ 3341      696F6E00 
+ 3342              	.LASF161:
+ 3343 0370 63795F73 		.ascii	"cy_stc_scb_i2c_context\000"
+ 3343      74635F73 
+ 3343      63625F69 
+ 3343      32635F63 
+ 3343      6F6E7465 
+ 3344              	.LASF112:
+ 3345 0387 43595F53 		.ascii	"CY_SAR_RANGE_COND_BELOW\000"
+ 3345      41525F52 
+ 3345      414E4745 
+ 3345      5F434F4E 
+ 3345      445F4245 
+ 3346              	.LASF234:
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 64
+
+
+ 3347 039f 6D6F746F 		.ascii	"motor_lite_right\000"
+ 3347      725F6C69 
+ 3347      74655F72 
+ 3347      69676874 
+ 3347      00
+ 3348              	.LASF237:
+ 3349 03b0 6D6F746F 		.ascii	"motor_SetSpeed\000"
+ 3349      725F5365 
+ 3349      74537065 
+ 3349      656400
+ 3350              	.LASF80:
+ 3351 03bf 70657269 		.ascii	"periDivCmdTypeSelPos\000"
+ 3351      44697643 
+ 3351      6D645479 
+ 3351      70655365 
+ 3351      6C506F73 
+ 3352              	.LASF97:
+ 3353 03d4 63707573 		.ascii	"cpussTrimRamCtlOffset\000"
+ 3353      73547269 
+ 3353      6D52616D 
+ 3353      43746C4F 
+ 3353      66667365 
+ 3354              	.LASF249:
+ 3355 03ea 50574D5F 		.ascii	"PWM_Buz_config\000"
+ 3355      42757A5F 
+ 3355      636F6E66 
+ 3355      696700
+ 3356              	.LASF150:
+ 3357 03f9 736C6176 		.ascii	"slaveTxBuffer\000"
+ 3357      65547842 
+ 3357      75666665 
+ 3357      7200
+ 3358              	.LASF247:
+ 3359 0407 436F756E 		.ascii	"Counter_Echo_config\000"
+ 3359      7465725F 
+ 3359      4563686F 
+ 3359      5F636F6E 
+ 3359      66696700 
+ 3360              	.LASF152:
+ 3361 041b 736C6176 		.ascii	"slaveTxBufferIdx\000"
+ 3361      65547842 
+ 3361      75666665 
+ 3361      72496478 
+ 3361      00
+ 3362              	.LASF18:
+ 3363 042c 75696E74 		.ascii	"uint32_t\000"
+ 3363      33325F74 
+ 3363      00
+ 3364              	.LASF90:
+ 3365 0435 6770696F 		.ascii	"gpioPrtCfgOutOffset\000"
+ 3365      50727443 
+ 3365      66674F75 
+ 3365      744F6666 
+ 3365      73657400 
+ 3366              	.LASF110:
+ 3367 0449 666C6F61 		.ascii	"float\000"
+ 3367      7400
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 65
+
+
+ 3368              	.LASF33:
+ 3369 044f 63727970 		.ascii	"cryptoVersion\000"
+ 3369      746F5665 
+ 3369      7273696F 
+ 3369      6E00
+ 3370              	.LASF181:
+ 3371 045d 63795F73 		.ascii	"cy_stc_scb_uart_context_t\000"
+ 3371      74635F73 
+ 3371      63625F75 
+ 3371      6172745F 
+ 3371      636F6E74 
+ 3372              	.LASF54:
+ 3373 0477 65704D6F 		.ascii	"epMonitorNr\000"
+ 3373      6E69746F 
+ 3373      724E7200 
+ 3374              	.LASF253:
+ 3375 0483 43795F53 		.ascii	"Cy_SysLib_Delay\000"
+ 3375      79734C69 
+ 3375      625F4465 
+ 3375      6C617900 
+ 3376              	.LASF225:
+ 3377 0493 6D315F73 		.ascii	"m1_speed\000"
+ 3377      70656564 
+ 3377      00
+ 3378              	.LASF173:
+ 3379 049c 63795F73 		.ascii	"cy_stc_scb_uart_context\000"
+ 3379      74635F73 
+ 3379      63625F75 
+ 3379      6172745F 
+ 3379      636F6E74 
+ 3380              	.LASF195:
+ 3381 04b4 72656C6F 		.ascii	"reloadInput\000"
+ 3381      6164496E 
+ 3381      70757400 
+ 3382              	.LASF15:
+ 3383 04c0 696E7431 		.ascii	"int16_t\000"
+ 3383      365F7400 
+ 3384              	.LASF89:
+ 3385 04c8 6770696F 		.ascii	"gpioPrtCfgInOffset\000"
+ 3385      50727443 
+ 3385      6667496E 
+ 3385      4F666673 
+ 3385      657400
+ 3386              	.LASF219:
+ 3387 04db 6E756D43 		.ascii	"numChannels\000"
+ 3387      68616E6E 
+ 3387      656C7300 
+ 3388              	.LASF12:
+ 3389 04e7 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 3389      206C6F6E 
+ 3389      6720756E 
+ 3389      7369676E 
+ 3389      65642069 
+ 3390              	.LASF86:
+ 3391 04fe 70657269 		.ascii	"periDiv24_5CtlOffset\000"
+ 3391      44697632 
+ 3391      345F3543 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 66
+
+
+ 3391      746C4F66 
+ 3391      66736574 
+ 3392              	.LASF91:
+ 3393 0513 6770696F 		.ascii	"gpioPrtCfgSioOffset\000"
+ 3393      50727443 
+ 3393      66675369 
+ 3393      6F4F6666 
+ 3393      73657400 
+ 3394              	.LASF227:
+ 3395 0527 6D335F73 		.ascii	"m3_speed\000"
+ 3395      70656564 
+ 3395      00
+ 3396              	.LASF208:
+ 3397 0530 70657269 		.ascii	"period1\000"
+ 3397      6F643100 
+ 3398              	.LASF121:
+ 3399 0538 72616E67 		.ascii	"rangeThres\000"
+ 3399      65546872 
+ 3399      657300
+ 3400              	.LASF25:
+ 3401 0543 75646242 		.ascii	"udbBase\000"
+ 3401      61736500 
+ 3402              	.LASF151:
+ 3403 054b 736C6176 		.ascii	"slaveTxBufferSize\000"
+ 3403      65547842 
+ 3403      75666665 
+ 3403      7253697A 
+ 3403      6500
+ 3404              	.LASF113:
+ 3405 055d 43595F53 		.ascii	"CY_SAR_RANGE_COND_INSIDE\000"
+ 3405      41525F52 
+ 3405      414E4745 
+ 3405      5F434F4E 
+ 3405      445F494E 
+ 3406              	.LASF149:
+ 3407 0576 736C6176 		.ascii	"slaveRdBufEmpty\000"
+ 3407      65526442 
+ 3407      7566456D 
+ 3407      70747900 
+ 3408              	.LASF132:
+ 3409 0586 63795F73 		.ascii	"cy_stc_sar_config_t\000"
+ 3409      74635F73 
+ 3409      61725F63 
+ 3409      6F6E6669 
+ 3409      675F7400 
+ 3410              	.LASF211:
+ 3411 059a 696E7665 		.ascii	"invertPWMOutN\000"
+ 3411      72745057 
+ 3411      4D4F7574 
+ 3411      4E00
+ 3412              	.LASF117:
+ 3413 05a8 6374726C 		.ascii	"ctrl\000"
+ 3413      00
+ 3414              	.LASF196:
+ 3415 05ad 73746172 		.ascii	"startInputMode\000"
+ 3415      74496E70 
+ 3415      75744D6F 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 67
+
+
+ 3415      646500
+ 3416              	.LASF192:
+ 3417 05bc 63617074 		.ascii	"captureInputMode\000"
+ 3417      75726549 
+ 3417      6E707574 
+ 3417      4D6F6465 
+ 3417      00
+ 3418              	.LASF32:
+ 3419 05cd 63707573 		.ascii	"cpussVersion\000"
+ 3419      73566572 
+ 3419      73696F6E 
+ 3419      00
+ 3420              	.LASF175:
+ 3421 05da 72785374 		.ascii	"rxStatus\000"
+ 3421      61747573 
+ 3421      00
+ 3422              	.LASF164:
+ 3423 05e3 72784275 		.ascii	"rxBuf\000"
+ 3423      6600
+ 3424              	.LASF67:
+ 3425 05e9 666C6173 		.ascii	"flashCtlMainWs3Freq\000"
+ 3425      6843746C 
+ 3425      4D61696E 
+ 3425      57733346 
+ 3425      72657100 
+ 3426              	.LASF49:
+ 3427 05fd 73727373 		.ascii	"srssNumPll\000"
+ 3427      4E756D50 
+ 3427      6C6C00
+ 3428              	.LASF251:
+ 3429 0608 6C656443 		.ascii	"ledColorObj\000"
+ 3429      6F6C6F72 
+ 3429      4F626A00 
+ 3430              	.LASF60:
+ 3431 0614 666C6173 		.ascii	"flashPipeRequired\000"
+ 3431      68506970 
+ 3431      65526571 
+ 3431      75697265 
+ 3431      6400
+ 3432              	.LASF157:
+ 3433 0626 63624576 		.ascii	"cbEvents\000"
+ 3433      656E7473 
+ 3433      00
+ 3434              	.LASF20:
+ 3435 062f 646F7562 		.ascii	"double\000"
+ 3435      6C6500
+ 3436              	.LASF111:
+ 3437 0636 5F426F6F 		.ascii	"_Bool\000"
+ 3437      6C00
+ 3438              	.LASF64:
+ 3439 063c 666C6173 		.ascii	"flashCtlMainWs0Freq\000"
+ 3439      6843746C 
+ 3439      4D61696E 
+ 3439      57733046 
+ 3439      72657100 
+ 3440              	.LASF214:
+ 3441 0650 73776170 		.ascii	"swapInput\000"
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 68
+
+
+ 3441      496E7075 
+ 3441      7400
+ 3442              	.LASF138:
+ 3443 065a 75736552 		.ascii	"useRxFifo\000"
+ 3443      78466966 
+ 3443      6F00
+ 3444              	.LASF28:
+ 3445 0664 6770696F 		.ascii	"gpioBase\000"
+ 3445      42617365 
+ 3445      00
+ 3446              	.LASF205:
+ 3447 066d 70776D41 		.ascii	"pwmAlignment\000"
+ 3447      6C69676E 
+ 3447      6D656E74 
+ 3447      00
+ 3448              	.LASF229:
+ 3449 067a 6D6F746F 		.ascii	"motor_smooth_run\000"
+ 3449      725F736D 
+ 3449      6F6F7468 
+ 3449      5F72756E 
+ 3449      00
+ 3450              	.LASF34:
+ 3451 068b 64775665 		.ascii	"dwVersion\000"
+ 3451      7273696F 
+ 3451      6E00
+ 3452              	.LASF99:
+ 3453 0695 63707573 		.ascii	"cpussSysTickCtlOffset\000"
+ 3453      73537973 
+ 3453      5469636B 
+ 3453      43746C4F 
+ 3453      66667365 
+ 3454              	.LASF55:
+ 3455 06ab 75646250 		.ascii	"udbPresent\000"
+ 3455      72657365 
+ 3455      6E7400
+ 3456              	.LASF73:
+ 3457 06b6 64775374 		.ascii	"dwStatusChIdxPos\000"
+ 3457      61747573 
+ 3457      43684964 
+ 3457      78506F73 
+ 3457      00
+ 3458              	.LASF5:
+ 3459 06c7 5F5F7569 		.ascii	"__uint16_t\000"
+ 3459      6E743136 
+ 3459      5F7400
+ 3460              	.LASF131:
+ 3461 06d2 76726566 		.ascii	"vrefMvValue\000"
+ 3461      4D765661 
+ 3461      6C756500 
+ 3462              	.LASF31:
+ 3463 06de 63727970 		.ascii	"cryptoBase\000"
+ 3463      746F4261 
+ 3463      736500
+ 3464              	.LASF147:
+ 3465 06e9 6D617374 		.ascii	"masterNumBytes\000"
+ 3465      65724E75 
+ 3465      6D427974 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 69
+
+
+ 3465      657300
+ 3466              	.LASF44:
+ 3467 06f8 63707573 		.ascii	"cpussFlashPaSize\000"
+ 3467      73466C61 
+ 3467      73685061 
+ 3467      53697A65 
+ 3467      00
+ 3468              	.LASF193:
+ 3469 0709 63617074 		.ascii	"captureInput\000"
+ 3469      75726549 
+ 3469      6E707574 
+ 3469      00
+ 3470              	.LASF114:
+ 3471 0716 43595F53 		.ascii	"CY_SAR_RANGE_COND_ABOVE\000"
+ 3471      41525F52 
+ 3471      414E4745 
+ 3471      5F434F4E 
+ 3471      445F4142 
+ 3472              	.LASF109:
+ 3473 072e 63686172 		.ascii	"char\000"
+ 3473      00
+ 3474              	.LASF123:
+ 3475 0733 6368616E 		.ascii	"chanEn\000"
+ 3475      456E00
+ 3476              	.LASF179:
+ 3477 073a 72785269 		.ascii	"rxRingBufTail\000"
+ 3477      6E674275 
+ 3477      66546169 
+ 3477      6C00
+ 3478              	.LASF56:
+ 3479 0748 73797350 		.ascii	"sysPmSimoPresent\000"
+ 3479      6D53696D 
+ 3479      6F507265 
+ 3479      73656E74 
+ 3479      00
+ 3480              	.LASF145:
+ 3481 0759 6D617374 		.ascii	"masterBufferSize\000"
+ 3481      65724275 
+ 3481      66666572 
+ 3481      53697A65 
+ 3481      00
+ 3482              	.LASF184:
+ 3483 076a 636C6F63 		.ascii	"clockPrescaler\000"
+ 3483      6B507265 
+ 3483      7363616C 
+ 3483      657200
+ 3484              	.LASF166:
+ 3485 0779 72784275 		.ascii	"rxBufIdx\000"
+ 3485      66496478 
+ 3485      00
+ 3486              	.LASF170:
+ 3487 0782 696E6974 		.ascii	"initKey\000"
+ 3487      4B657900 
+ 3488              	.LASF74:
+ 3489 078a 64775374 		.ascii	"dwStatusChIdxMsk\000"
+ 3489      61747573 
+ 3489      43684964 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 70
+
+
+ 3489      784D736B 
+ 3489      00
+ 3490              	.LASF14:
+ 3491 079b 75696E74 		.ascii	"uint8_t\000"
+ 3491      385F7400 
+ 3492              	.LASF163:
+ 3493 07a3 73746174 		.ascii	"status\000"
+ 3493      757300
+ 3494              	.LASF224:
+ 3495 07aa 6C656443 		.ascii	"ledColor\000"
+ 3495      6F6C6F72 
+ 3495      00
+ 3496              	.LASF153:
+ 3497 07b3 736C6176 		.ascii	"slaveTxBufferCnt\000"
+ 3497      65547842 
+ 3497      75666665 
+ 3497      72436E74 
+ 3497      00
+ 3498              	.LASF79:
+ 3499 07c4 70657269 		.ascii	"periDivCmdDivSelMsk\000"
+ 3499      44697643 
+ 3499      6D644469 
+ 3499      7653656C 
+ 3499      4D736B00 
+ 3500              	.LASF45:
+ 3501 07d8 63707573 		.ascii	"cpussIpc0Irq\000"
+ 3501      73497063 
+ 3501      30497271 
+ 3501      00
+ 3502              	.LASF223:
+ 3503 07e5 4144435F 		.ascii	"ADC_CONFIG_STRUCT\000"
+ 3503      434F4E46 
+ 3503      49475F53 
+ 3503      54525543 
+ 3503      5400
+ 3504              	.LASF129:
+ 3505 07f7 6D757853 		.ascii	"muxSwitchSqCtrl\000"
+ 3505      77697463 
+ 3505      68537143 
+ 3505      74726C00 
+ 3506              	.LASF239:
+ 3507 0807 72696768 		.ascii	"right\000"
+ 3507      7400
+ 3508              	.LASF172:
+ 3509 080d 63795F63 		.ascii	"cy_cb_scb_uart_handle_events_t\000"
+ 3509      625F7363 
+ 3509      625F7561 
+ 3509      72745F68 
+ 3509      616E646C 
+ 3510              	.LASF122:
+ 3511 082c 72616E67 		.ascii	"rangeCond\000"
+ 3511      65436F6E 
+ 3511      6400
+ 3512              	.LASF103:
+ 3513 0836 63707573 		.ascii	"cpussRam0Ctl0\000"
+ 3513      7352616D 
+ 3513      3043746C 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 71
+
+
+ 3513      3000
+ 3514              	.LASF11:
+ 3515 0844 6C6F6E67 		.ascii	"long long int\000"
+ 3515      206C6F6E 
+ 3515      6720696E 
+ 3515      7400
+ 3516              	.LASF30:
+ 3517 0852 69706342 		.ascii	"ipcBase\000"
+ 3517      61736500 
+ 3518              	.LASF71:
+ 3519 085a 64774368 		.ascii	"dwChCtlPrioPos\000"
+ 3519      43746C50 
+ 3519      72696F50 
+ 3519      6F7300
+ 3520              	.LASF209:
+ 3521 0869 656E6162 		.ascii	"enablePeriodSwap\000"
+ 3521      6C655065 
+ 3521      72696F64 
+ 3521      53776170 
+ 3521      00
+ 3522              	.LASF206:
+ 3523 087a 64656164 		.ascii	"deadTimeClocks\000"
+ 3523      54696D65 
+ 3523      436C6F63 
+ 3523      6B7300
+ 3524              	.LASF213:
+ 3525 0889 73776170 		.ascii	"swapInputMode\000"
+ 3525      496E7075 
+ 3525      744D6F64 
+ 3525      6500
+ 3526              	.LASF61:
+ 3527 0897 666C6173 		.ascii	"flashWriteDelay\000"
+ 3527      68577269 
+ 3527      74654465 
+ 3527      6C617900 
+ 3528              	.LASF207:
+ 3529 08a7 70657269 		.ascii	"period0\000"
+ 3529      6F643000 
+ 3530              	.LASF139:
+ 3531 08af 75736554 		.ascii	"useTxFifo\000"
+ 3531      78466966 
+ 3531      6F00
+ 3532              	.LASF3:
+ 3533 08b9 5F5F696E 		.ascii	"__int16_t\000"
+ 3533      7431365F 
+ 3533      7400
+ 3534              	.LASF51:
+ 3535 08c3 70657269 		.ascii	"periClockNr\000"
+ 3535      436C6F63 
+ 3535      6B4E7200 
+ 3536              	.LASF27:
+ 3537 08cf 6873696F 		.ascii	"hsiomBase\000"
+ 3537      6D426173 
+ 3537      6500
+ 3538              	.LASF143:
+ 3539 08d9 6D617374 		.ascii	"masterRdDir\000"
+ 3539      65725264 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 72
+
+
+ 3539      44697200 
+ 3540              	.LASF77:
+ 3541 08e5 70657269 		.ascii	"periTrGrOffset\000"
+ 3541      54724772 
+ 3541      4F666673 
+ 3541      657400
+ 3542              	.LASF47:
+ 3543 08f4 63707573 		.ascii	"cpussNotConnectedIrq\000"
+ 3543      734E6F74 
+ 3543      436F6E6E 
+ 3543      65637465 
+ 3543      64497271 
+ 3544              	.LASF171:
+ 3545 0909 63795F73 		.ascii	"cy_stc_scb_spi_context_t\000"
+ 3545      74635F73 
+ 3545      63625F73 
+ 3545      70695F63 
+ 3545      6F6E7465 
+ 3546              	.LASF178:
+ 3547 0922 72785269 		.ascii	"rxRingBufHead\000"
+ 3547      6E674275 
+ 3547      66486561 
+ 3547      6400
+ 3548              	.LASF43:
+ 3549 0930 63707573 		.ascii	"cpussDwChNr\000"
+ 3549      73447743 
+ 3549      684E7200 
+ 3550              	.LASF194:
+ 3551 093c 72656C6F 		.ascii	"reloadInputMode\000"
+ 3551      6164496E 
+ 3551      7075744D 
+ 3551      6F646500 
+ 3552              	.LASF124:
+ 3553 094c 6368616E 		.ascii	"chanConfig\000"
+ 3553      436F6E66 
+ 3553      696700
+ 3554              	.LASF168:
+ 3555 0957 74784275 		.ascii	"txBufSize\000"
+ 3555      6653697A 
+ 3555      6500
+ 3556              	.LASF41:
+ 3557 0961 63707573 		.ascii	"cpussIpcNr\000"
+ 3557      73497063 
+ 3557      4E7200
+ 3558              	.LASF94:
+ 3559 096c 63707573 		.ascii	"cpussCm4StatusOffset\000"
+ 3559      73436D34 
+ 3559      53746174 
+ 3559      75734F66 
+ 3559      66736574 
+ 3560              	.LASF53:
+ 3561 0981 70617373 		.ascii	"passSarChannels\000"
+ 3561      53617243 
+ 3561      68616E6E 
+ 3561      656C7300 
+ 3562              	.LASF156:
+ 3563 0991 736C6176 		.ascii	"slaveRxBufferIdx\000"
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 73
+
+
+ 3563      65527842 
+ 3563      75666665 
+ 3563      72496478 
+ 3563      00
+ 3564              	.LASF105:
+ 3565 09a2 63707573 		.ascii	"cpussRam2Ctl0\000"
+ 3565      7352616D 
+ 3565      3243746C 
+ 3565      3000
+ 3566              	.LASF142:
+ 3567 09b0 6D617374 		.ascii	"masterPause\000"
+ 3567      65725061 
+ 3567      75736500 
+ 3568              	.LASF252:
+ 3569 09bc 4D6F746F 		.ascii	"Motor_Move\000"
+ 3569      725F4D6F 
+ 3569      766500
+ 3570              	.LASF167:
+ 3571 09c7 74784275 		.ascii	"txBuf\000"
+ 3571      6600
+ 3572              	.LASF62:
+ 3573 09cd 666C6173 		.ascii	"flashProgramDelay\000"
+ 3573      6850726F 
+ 3573      6772616D 
+ 3573      44656C61 
+ 3573      7900
+ 3574              	.LASF84:
+ 3575 09df 70657269 		.ascii	"periDiv16CtlOffset\000"
+ 3575      44697631 
+ 3575      3643746C 
+ 3575      4F666673 
+ 3575      657400
+ 3576              	.LASF210:
+ 3577 09f2 696E7665 		.ascii	"invertPWMOut\000"
+ 3577      72745057 
+ 3577      4D4F7574 
+ 3577      00
+ 3578              	.LASF155:
+ 3579 09ff 736C6176 		.ascii	"slaveRxBufferSize\000"
+ 3579      65527842 
+ 3579      75666665 
+ 3579      7253697A 
+ 3579      6500
+ 3580              	.LASF6:
+ 3581 0a11 73686F72 		.ascii	"short unsigned int\000"
+ 3581      7420756E 
+ 3581      7369676E 
+ 3581      65642069 
+ 3581      6E7400
+ 3582              	.LASF176:
+ 3583 0a24 72785269 		.ascii	"rxRingBuf\000"
+ 3583      6E674275 
+ 3583      6600
+ 3584              	.LASF19:
+ 3585 0a2e 6C6F6E67 		.ascii	"long double\000"
+ 3585      20646F75 
+ 3585      626C6500 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 74
+
+
+ 3586              	.LASF16:
+ 3587 0a3a 75696E74 		.ascii	"uint16_t\000"
+ 3587      31365F74 
+ 3587      00
+ 3588              	.LASF217:
+ 3589 0a43 63795F73 		.ascii	"cy_stc_tcpwm_pwm_config_t\000"
+ 3589      74635F74 
+ 3589      6370776D 
+ 3589      5F70776D 
+ 3589      5F636F6E 
+ 3590              	.LASF185:
+ 3591 0a5d 72756E4D 		.ascii	"runMode\000"
+ 3591      6F646500 
+ 3592              	.LASF76:
+ 3593 0a65 70657269 		.ascii	"periTrCmdGrSelMsk\000"
+ 3593      5472436D 
+ 3593      64477253 
+ 3593      656C4D73 
+ 3593      6B00
+ 3594              	.LASF144:
+ 3595 0a77 6D617374 		.ascii	"masterBuffer\000"
+ 3595      65724275 
+ 3595      66666572 
+ 3595      00
+ 3596              	.LASF230:
+ 3597 0a84 6D6F746F 		.ascii	"motor_forward\000"
+ 3597      725F666F 
+ 3597      72776172 
+ 3597      6400
+ 3598              	.LASF232:
+ 3599 0a92 6D6F746F 		.ascii	"motor_stop\000"
+ 3599      725F7374 
+ 3599      6F7000
+ 3600              	.LASF50:
+ 3601 0a9d 73727373 		.ascii	"srssNumHfroot\000"
+ 3601      4E756D48 
+ 3601      66726F6F 
+ 3601      7400
+ 3602              	.LASF202:
+ 3603 0aab 63795F73 		.ascii	"cy_stc_tcpwm_counter_config_t\000"
+ 3603      74635F74 
+ 3603      6370776D 
+ 3603      5F636F75 
+ 3603      6E746572 
+ 3604              	.LASF236:
+ 3605 0ac9 6D6F746F 		.ascii	"motor_lite_left\000"
+ 3605      725F6C69 
+ 3605      74655F6C 
+ 3605      65667400 
+ 3606              	.LASF128:
+ 3607 0ad9 6D757853 		.ascii	"muxSwitch\000"
+ 3607      77697463 
+ 3607      6800
+ 3608              	.LASF66:
+ 3609 0ae3 666C6173 		.ascii	"flashCtlMainWs2Freq\000"
+ 3609      6843746C 
+ 3609      4D61696E 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 75
+
+
+ 3609      57733246 
+ 3609      72657100 
+ 3610              	.LASF21:
+ 3611 0af7 73697A65 		.ascii	"sizetype\000"
+ 3611      74797065 
+ 3611      00
+ 3612              	.LASF101:
+ 3613 0b00 63707573 		.ascii	"cpussCm4NmiCtlOffset\000"
+ 3613      73436D34 
+ 3613      4E6D6943 
+ 3613      746C4F66 
+ 3613      66736574 
+ 3614              	.LASF187:
+ 3615 0b15 636F6D70 		.ascii	"compareOrCapture\000"
+ 3615      6172654F 
+ 3615      72436170 
+ 3615      74757265 
+ 3615      00
+ 3616              	.LASF83:
+ 3617 0b26 70657269 		.ascii	"periDiv8CtlOffset\000"
+ 3617      44697638 
+ 3617      43746C4F 
+ 3617      66667365 
+ 3617      7400
+ 3618              	.LASF248:
+ 3619 0b38 49525F63 		.ascii	"IR_context\000"
+ 3619      6F6E7465 
+ 3619      787400
+ 3620              	.LASF4:
+ 3621 0b43 73686F72 		.ascii	"short int\000"
+ 3621      7420696E 
+ 3621      7400
+ 3622              	.LASF243:
+ 3623 0b4d 4144435F 		.ascii	"ADC_allConfigs\000"
+ 3623      616C6C43 
+ 3623      6F6E6669 
+ 3623      677300
+ 3624              	.LASF212:
+ 3625 0b5c 6B696C6C 		.ascii	"killMode\000"
+ 3625      4D6F6465 
+ 3625      00
+ 3626              	.LASF191:
+ 3627 0b65 696E7465 		.ascii	"interruptSources\000"
+ 3627      72727570 
+ 3627      74536F75 
+ 3627      72636573 
+ 3627      00
+ 3628              	.LASF190:
+ 3629 0b76 656E6162 		.ascii	"enableCompareSwap\000"
+ 3629      6C65436F 
+ 3629      6D706172 
+ 3629      65537761 
+ 3629      7000
+ 3630              	.LASF8:
+ 3631 0b88 6C6F6E67 		.ascii	"long int\000"
+ 3631      20696E74 
+ 3631      00
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 76
+
+
+ 3632              	.LASF226:
+ 3633 0b91 6D325F73 		.ascii	"m2_speed\000"
+ 3633      70656564 
+ 3633      00
+ 3634              	.LASF240:
+ 3635 0b9a 49544D5F 		.ascii	"ITM_RxBuffer\000"
+ 3635      52784275 
+ 3635      66666572 
+ 3635      00
+ 3636              	.LASF200:
+ 3637 0ba7 636F756E 		.ascii	"countInputMode\000"
+ 3637      74496E70 
+ 3637      75744D6F 
+ 3637      646500
+ 3638              	.LASF36:
+ 3639 0bb6 6770696F 		.ascii	"gpioVersion\000"
+ 3639      56657273 
+ 3639      696F6E00 
+ 3640              	.LASF35:
+ 3641 0bc2 666C6173 		.ascii	"flashcVersion\000"
+ 3641      68635665 
+ 3641      7273696F 
+ 3641      6E00
+ 3642              	.LASF57:
+ 3643 0bd0 70726F74 		.ascii	"protBusMasterMask\000"
+ 3643      4275734D 
+ 3643      61737465 
+ 3643      724D6173 
+ 3643      6B00
+ 3644              	.LASF26:
+ 3645 0be2 70726F74 		.ascii	"protBase\000"
+ 3645      42617365 
+ 3645      00
+ 3646              	.LASF186:
+ 3647 0beb 636F756E 		.ascii	"countDirection\000"
+ 3647      74446972 
+ 3647      65637469 
+ 3647      6F6E00
+ 3648              	.LASF256:
+ 3649 0bfa 433A5C48 		.ascii	"C:\\Hackaton\\DemoProject\\Hackaton.cydsn\000"
+ 3649      61636B61 
+ 3649      746F6E5C 
+ 3649      44656D6F 
+ 3649      50726F6A 
+ 3650              	.LASF180:
+ 3651 0c21 74784C65 		.ascii	"txLeftToTransmit\000"
+ 3651      6674546F 
+ 3651      5472616E 
+ 3651      736D6974 
+ 3651      00
+ 3652              	.LASF238:
+ 3653 0c32 6C656674 		.ascii	"left\000"
+ 3653      00
+ 3654              	.LASF96:
+ 3655 0c37 63707573 		.ascii	"cpussCm4PwrCtlOffset\000"
+ 3655      73436D34 
+ 3655      50777243 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 77
+
+
+ 3655      746C4F66 
+ 3655      66736574 
+ 3656              	.LASF2:
+ 3657 0c4c 5F5F7569 		.ascii	"__uint8_t\000"
+ 3657      6E74385F 
+ 3657      7400
+ 3658              	.LASF221:
+ 3659 0c56 6D697363 		.ascii	"miscConfig\000"
+ 3659      436F6E66 
+ 3659      696700
+ 3660              	.LASF87:
+ 3661 0c61 6770696F 		.ascii	"gpioPrtIntrCfgOffset\000"
+ 3661      50727449 
+ 3661      6E747243 
+ 3661      66674F66 
+ 3661      66736574 
+ 3662              	.LASF93:
+ 3663 0c76 63707573 		.ascii	"cpussCm4ClockCtlOffset\000"
+ 3663      73436D34 
+ 3663      436C6F63 
+ 3663      6B43746C 
+ 3663      4F666673 
+ 3664              	.LASF162:
+ 3665 0c8d 63795F73 		.ascii	"cy_stc_scb_spi_context\000"
+ 3665      74635F73 
+ 3665      63625F73 
+ 3665      70695F63 
+ 3665      6F6E7465 
+ 3666              	.LASF216:
+ 3667 0ca4 6B696C6C 		.ascii	"killInput\000"
+ 3667      496E7075 
+ 3667      7400
+ 3668              	.LASF98:
+ 3669 0cae 63707573 		.ascii	"cpussTrimRomCtlOffset\000"
+ 3669      73547269 
+ 3669      6D526F6D 
+ 3669      43746C4F 
+ 3669      66667365 
+ 3670              	.LASF120:
+ 3671 0cc4 73616D70 		.ascii	"sampleTime23\000"
+ 3671      6C655469 
+ 3671      6D653233 
+ 3671      00
+ 3672              	.LASF215:
+ 3673 0cd1 6B696C6C 		.ascii	"killInputMode\000"
+ 3673      496E7075 
+ 3673      744D6F64 
+ 3673      6500
+ 3674              	.LASF235:
+ 3675 0cdf 6D6F746F 		.ascii	"motor_strong_left\000"
+ 3675      725F7374 
+ 3675      726F6E67 
+ 3675      5F6C6566 
+ 3675      7400
+ 3676              	.LASF37:
+ 3677 0cf1 6873696F 		.ascii	"hsiomVersion\000"
+ 3677      6D566572 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 78
+
+
+ 3677      73696F6E 
+ 3677      00
+ 3678              	.LASF10:
+ 3679 0cfe 6C6F6E67 		.ascii	"long unsigned int\000"
+ 3679      20756E73 
+ 3679      69676E65 
+ 3679      6420696E 
+ 3679      7400
+ 3680              	.LASF102:
+ 3681 0d10 63707573 		.ascii	"cpussRomCtl\000"
+ 3681      73526F6D 
+ 3681      43746C00 
+ 3682              	.LASF255:
+ 3683 0d1c 6D6F746F 		.ascii	"motor_lib.c\000"
+ 3683      725F6C69 
+ 3683      622E6300 
+ 3684              	.LASF17:
+ 3685 0d28 696E7433 		.ascii	"int32_t\000"
+ 3685      325F7400 
+ 3686              	.LASF228:
+ 3687 0d30 6D345F73 		.ascii	"m4_speed\000"
+ 3687      70656564 
+ 3687      00
+ 3688              	.LASF95:
+ 3689 0d39 63707573 		.ascii	"cpussCm0StatusOffset\000"
+ 3689      73436D30 
+ 3689      53746174 
+ 3689      75734F66 
+ 3689      66736574 
+ 3690              	.LASF118:
+ 3691 0d4e 73616D70 		.ascii	"sampleCtrl\000"
+ 3691      6C654374 
+ 3691      726C00
+ 3692              	.LASF1:
+ 3693 0d59 756E7369 		.ascii	"unsigned char\000"
+ 3693      676E6564 
+ 3693      20636861 
+ 3693      7200
+ 3694              	.LASF9:
+ 3695 0d67 5F5F7569 		.ascii	"__uint32_t\000"
+ 3695      6E743332 
+ 3695      5F7400
+ 3696              	.LASF107:
+ 3697 0d72 6970634C 		.ascii	"ipcLockStatusOffset\000"
+ 3697      6F636B53 
+ 3697      74617475 
+ 3697      734F6666 
+ 3697      73657400 
+ 3698              	.LASF201:
+ 3699 0d86 636F756E 		.ascii	"countInput\000"
+ 3699      74496E70 
+ 3699      757400
+ 3700              	.LASF135:
+ 3701 0d91 63795F65 		.ascii	"cy_en_scb_i2c_command_t\000"
+ 3701      6E5F7363 
+ 3701      625F6932 
+ 3701      635F636F 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 79
+
+
+ 3701      6D6D616E 
+ 3702              	.LASF63:
+ 3703 0da9 666C6173 		.ascii	"flashEraseDelay\000"
+ 3703      68457261 
+ 3703      73654465 
+ 3703      6C617900 
+ 3704              	.LASF222:
+ 3705 0db9 636C6B44 		.ascii	"clkDivider\000"
+ 3705      69766964 
+ 3705      657200
+ 3706              	.LASF140:
+ 3707 0dc4 73746174 		.ascii	"state\000"
+ 3707      6500
+ 3708              	.LASF242:
+ 3709 0dca 4144435F 		.ascii	"ADC_currentConfig\000"
+ 3709      63757272 
+ 3709      656E7443 
+ 3709      6F6E6669 
+ 3709      6700
+ 3710              	.LASF59:
+ 3711 0ddc 666C6173 		.ascii	"flashRwwRequired\000"
+ 3711      68527777 
+ 3711      52657175 
+ 3711      69726564 
+ 3711      00
+ 3712              	.LASF88:
+ 3713 0ded 6770696F 		.ascii	"gpioPrtCfgOffset\000"
+ 3713      50727443 
+ 3713      66674F66 
+ 3713      66736574 
+ 3713      00
+ 3714              	.LASF65:
+ 3715 0dfe 666C6173 		.ascii	"flashCtlMainWs1Freq\000"
+ 3715      6843746C 
+ 3715      4D61696E 
+ 3715      57733146 
+ 3715      72657100 
+ 3716              	.LASF0:
+ 3717 0e12 7369676E 		.ascii	"signed char\000"
+ 3717      65642063 
+ 3717      68617200 
+ 3718              	.LASF183:
+ 3719 0e1e 70657269 		.ascii	"period\000"
+ 3719      6F6400
+ 3720              	.LASF69:
+ 3721 0e25 64774368 		.ascii	"dwChOffset\000"
+ 3721      4F666673 
+ 3721      657400
+ 3722              	.LASF42:
+ 3723 0e30 63707573 		.ascii	"cpussIpcIrqNr\000"
+ 3723      73497063 
+ 3723      4972714E 
+ 3723      7200
+ 3724              	.LASF182:
+ 3725 0e3e 63795F73 		.ascii	"cy_stc_tcpwm_counter_config\000"
+ 3725      74635F74 
+ 3725      6370776D 
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 80
+
+
+ 3725      5F636F75 
+ 3725      6E746572 
+ 3726              	.LASF72:
+ 3727 0e5a 64774368 		.ascii	"dwChCtlPreemptablePos\000"
+ 3727      43746C50 
+ 3727      7265656D 
+ 3727      70746162 
+ 3727      6C65506F 
+ 3728              	.LASF108:
+ 3729 0e70 63795F73 		.ascii	"cy_stc_device_t\000"
+ 3729      74635F64 
+ 3729      65766963 
+ 3729      655F7400 
+ 3730              	.LASF250:
+ 3731 0e80 5350495F 		.ascii	"SPI_LEDCTRL_context\000"
+ 3731      4C454443 
+ 3731      54524C5F 
+ 3731      636F6E74 
+ 3731      65787400 
+ 3732              	.LASF39:
+ 3733 0e94 70657269 		.ascii	"periVersion\000"
+ 3733      56657273 
+ 3733      696F6E00 
+ 3734              	.LASF130:
+ 3735 0ea0 636F6E66 		.ascii	"configRouting\000"
+ 3735      6967526F 
+ 3735      7574696E 
+ 3735      6700
+ 3736              	.LASF29:
+ 3737 0eae 70617373 		.ascii	"passBase\000"
+ 3737      42617365 
+ 3737      00
+ 3738              	.LASF85:
+ 3739 0eb7 70657269 		.ascii	"periDiv16_5CtlOffset\000"
+ 3739      44697631 
+ 3739      365F3543 
+ 3739      746C4F66 
+ 3739      66736574 
+ 3740              	.LASF159:
+ 3741 0ecc 63795F73 		.ascii	"cy_stc_scb_i2c_context_t\000"
+ 3741      74635F73 
+ 3741      63625F69 
+ 3741      32635F63 
+ 3741      6F6E7465 
+ 3742              	.LASF68:
+ 3743 0ee5 666C6173 		.ascii	"flashCtlMainWs4Freq\000"
+ 3743      6843746C 
+ 3743      4D61696E 
+ 3743      57733446 
+ 3743      72657100 
+ 3744              	.LASF127:
+ 3745 0ef9 72616E67 		.ascii	"rangeIntrMask\000"
+ 3745      65496E74 
+ 3745      724D6173 
+ 3745      6B00
+ 3746              	.LASF203:
+ 3747 0f07 63795F73 		.ascii	"cy_stc_tcpwm_pwm_config\000"
+ARM GAS  C:\Users\Max\AppData\Local\Temp\ccZvAFPa.s 			page 81
+
+
+ 3747      74635F74 
+ 3747      6370776D 
+ 3747      5F70776D 
+ 3747      5F636F6E 
+ 3748              	.LASF116:
+ 3749 0f1f 63795F65 		.ascii	"cy_en_sar_range_detect_condition_t\000"
+ 3749      6E5F7361 
+ 3749      725F7261 
+ 3749      6E67655F 
+ 3749      64657465 
+ 3750              	.LASF38:
+ 3751 0f42 69706356 		.ascii	"ipcVersion\000"
+ 3751      65727369 
+ 3751      6F6E00
+ 3752              	.LASF125:
+ 3753 0f4d 696E7472 		.ascii	"intrMask\000"
+ 3753      4D61736B 
+ 3753      00
+ 3754              	.LASF75:
+ 3755 0f56 70657269 		.ascii	"periTrCmdOffset\000"
+ 3755      5472436D 
+ 3755      644F6666 
+ 3755      73657400 
+ 3756              	.LASF165:
+ 3757 0f66 72784275 		.ascii	"rxBufSize\000"
+ 3757      6653697A 
+ 3757      6500
+ 3758              		.ident	"GCC: (GNU Tools for ARM Embedded Processors) 5.4.1 20160609 (release) [ARM/embedded-5-bran
