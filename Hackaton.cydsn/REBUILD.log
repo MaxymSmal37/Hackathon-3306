@@ -1,0 +1,7 @@
+--------------- Rebuild Started: 11/06/2025 11:55:07 Project: Hackaton, Configuration: ARM GCC 5.4-2016-q2-update Debug ---------------
+Deleting file ".\Hackaton.rpt"
+Deleting file ".\Hackaton_timing.html"
+cydsfit.exe -.appdatapath "C:\Users\Max\AppData\Local\Cypress Semiconductor\PSoC Creator\4.4" -.fdsnotice -.fdswarpdepfile=warp_dependencies.txt -.fdselabdepfile=elab_dependencies.txt -.fdsbldfile=generated_files.txt -.fdsreffile=referenced_files.txt -p C:\Hackaton\DemoProject\Hackaton.cydsn\Hackaton.cyprj -d CYBLE-416045-02 -s C:\Hackaton\DemoProject\Hackaton.cydsn\Generated_Source\PSoC6 -- -yv2 -q10 -ygs -o2 -v3 -.fftcfgtype=LE
+Error: fit.M0051: The given PDL path 'C:\Program Files (x86)\Cypress\PDL\3.1.7' is invalid. Unable to find required PDSC file.
+Error: fit.M0050: The fitter aborted due to errors, please address all errors and rebuild. (App=cydsfit)
+--------------- Rebuild Failed: 11/06/2025 11:55:08 ---------------

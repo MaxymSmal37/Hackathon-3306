@@ -1,0 +1,5 @@
+Loading plugins phase: Elapsed time ==> 0s.158ms
+<CYPRESSTAG name="CyDsfit arguments...">
+cydsfit arguments: -.fdsnotice -.fdswarpdepfile=warp_dependencies.txt -.fdselabdepfile=elab_dependencies.txt -.fdsbldfile=generated_files.txt -.fdsreffile=referenced_files.txt -p C:\Hackaton\DemoProject\Hackaton.cydsn\Hackaton.cyprj -d CYBLE-416045-02 -s C:\Hackaton\DemoProject\Hackaton.cydsn\Generated_Source\PSoC6 -- -yv2 -q10 -ygs -o2 -v3 -.fftcfgtype=LE
+</CYPRESSTAG>
+Error: fit.M0051: The given PDL path 'C:\Program Files (x86)\Cypress\PDL\3.1.7' is invalid. Unable to find required PDSC file.
